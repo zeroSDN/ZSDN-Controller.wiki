@@ -143,8 +143,8 @@ Module Implementations
 
 Currently there exist module implementations for the following [[ZSDN Core-Modules]]:
 
-|/2.*Name*|\2=.*ModuleTypeID*|/2=.*Summary*|
-|*HEX*|*Decimal*|
+|*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
+--- | --- | --- | ---
 |[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
 |[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network                            |
 |[[DeviceModule]]           |0x0002|2| Knows about all devices in the network (excluding switches).                               |
@@ -156,16 +156,16 @@ Furthermore we created these [[ZSDN Additional and Example Modules| additional (
 
 *ZSDN C++ Modules:*
 
-|/2.*Name*|\2=.*ModuleTypeID*|/2=.*Summary*|
-|*HEX*|*Decimal*|
+|*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
+--- | --- | --- | ---
 |[[ARPModule]]              |0x0003|3| Answers ARP-Requests directly to reduce flooding in the network.                           |
 |[[SimpleForwardingModule]] |0x0004|4| Packets are forwarded to their destinations using PacketOut messages. (Layer 2 forwarding) |
 |[[ForwardingModule]]       |0x0009|9| Installs routes based on layer-2 info(dst-mac).                                            |
 
 *Other Modules:*
 
-|/2.*Name*|\2=.*ModuleTypeID*|/2=.*Summary*|
-|*HEX*|*Decimal*|
+|*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
+--- | --- | --- | ---
 |[[Administration_and_Logging_Design|LoggingModule]]|0x0010|16| Logs all zmf pub/sub traffic.                                     |
 |[[Administration_and_Logging_Design|RestAdminModule]]|0x0011|17| provides REST-interface for enabling and disabling modules in the network |
 | Reserved for TeamZero |0x001*|16-31|Reserved for TeamZero |
