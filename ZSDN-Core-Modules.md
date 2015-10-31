@@ -1,14 +1,14 @@
 # Modules
 
 
-|/2.*Name*|\2=.*ModuleTypeID*|/2=.*Summary*|
-|*HEX*|*Decimal*|
-|[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
-|[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network.                           |
-|[[DeviceModule]]           |0x0002|2| Knows about all devices in the network (excluding switches).                               |
-|[[LinkDiscoveryModule]]    |0x0005|5| Finds out about links between switches.                                                    |
-|[[TopologyModule]]         |0x0006|6| Provides a full topology of the network, including switches and links between them.        |
-|[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches.                                          |
+ | /2.*Name* | \2=.*ModuleTypeID* | /2=.*Summary* | 
+ | *HEX* | *Decimal* | 
+ | [[SwitchAdapter]]           | 0x0000 | 0 |  Wraps an OpenFlow switch as a module.                                                       | 
+ | [[SwitchRegistryModule]]    | 0x0001 | 1 |  Provides detailed information about all switches in the network.                            | 
+ | [[DeviceModule]]            | 0x0002 | 2 |  Knows about all devices in the network (excluding switches).                                | 
+ | [[LinkDiscoveryModule]]     | 0x0005 | 5 |  Finds out about links between switches.                                                     | 
+ | [[TopologyModule]]          | 0x0006 | 6 |  Provides a full topology of the network, including switches and links between them.         | 
+ | [[StatisticsModule]]        | 0x0008 | 8 |  Collects port- and tablestatistics from Switches.                                           | 
 
 
 !zsdn_dependencies_v6_modules.png!
@@ -17,14 +17,14 @@
 
 # Common Data Structures
 
-|*Name*|*Summary*|
-|[[CommonTopology]]|Contains topology related data structures used by multiple topology discovery related modules.| 
+ | *Name* | *Summary* | 
+ | [[CommonTopology]] | Contains topology related data structures used by multiple topology discovery related modules. |  
 
 
 # Brief Architectural Summary
 
 All Modules share a common pattern for MessageTypes and protobuf message formats. This is explained in more detail here:  
-[[Design_Document#Topics|MessageType and protobuf format]]
+[[Design_Document#Topics | MessageType and protobuf format]]
 
 ## MessageTypes
 
