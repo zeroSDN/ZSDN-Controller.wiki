@@ -16,6 +16,7 @@ The ZMF is used by controller modules and switch adapter modules.
 
 The following ZSDN modules are currently available:
 |*Name*|*Summary*|*Dependencies on modules*|
+--- | --- | ---
 |SwitchAdapter          | Wraps an OpenFlow switch as a module.                                                      | - |
 |SwitchRegistryModule  | Provides detailed information about all switches in the network                            | - |
 |DeviceModule           | Knows about all devices in the network (excluding switches).                               | - |
