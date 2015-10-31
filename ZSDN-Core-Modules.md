@@ -1,8 +1,7 @@
 # Modules
 
 
-|/2.*Name*|\2=.*ModuleTypeID*|/2=.*Summary*|
-|*HEX*|*Decimal*|
+|*Name*|*ModuleTypeID-Hex*|*ModuleTypeID-Decimal*||*Summary*|
 --- | --- 
 |[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
 |[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network.                           |
