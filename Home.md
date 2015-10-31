@@ -1,10 +1,8 @@
-Welcome to the ZSDN-Controller wiki!
-
 {{toc}}
 
-# User Documentation
+h1. User Documentation
 
-## What is ZSDN?
+h2. What is ZSDN?
 
 Zero Software Defined Networking(ZSDN) is a component based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
 Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The excecution of each module is controlled by an instance of the *Zero Module Framework*.
@@ -42,15 +40,15 @@ h2. Installation
 h3. Prerequisites
 
 * Install cmake
-* * sudo apt-get install software-properties-common
+** sudo apt-get install software-properties-common
 ** sudo add-apt-repository ppa:george-edison55/cmake-3.x
 ** sudo apt-get update
 ** sudo apt-get install cmake build-essential
 
 * Install Java 8
-** sudo add-apt-repository ppa:webupd8team/java
-** sudo apt-get update
-** sudo apt-get install oracle-java8-installer
+ * sudo add-apt-repository ppa:webupd8team/java
+ * sudo apt-get update
+ * sudo apt-get install oracle-java8-installer
 
 * Install Maven
 ** sudo apt-get install maven
