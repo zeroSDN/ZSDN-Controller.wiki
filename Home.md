@@ -1,8 +1,6 @@
-{{toc}}
+Welcome to the ZeroSDN wiki!
 
-# User Documentation
-
-## What is ZSDN?
+# What is ZSDN?
 
 Zero Software Defined Networking(ZSDN) is a component based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
 Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The excecution of each module is controlled by an instance of the *Zero Module Framework*.
@@ -11,7 +9,7 @@ Both of them support the OpenFlow versions 1.0 und 1.3.
 
 ZSDN is published under the Apache License Version 2.0.
 
-## Overview
+# Overview
 
 The *ZSDN ModuleFramework* controls the execution of a ZSDN module and connects it to the ZSDN system via ZMQ.
 The ZMF is used by controller modules and switch adapter modules. 
@@ -35,9 +33,9 @@ The following ZSDN modules are currently available:
 
 As a developer, you may also be interested in the implementation details of these [[ZSDN Core-Modules]].
 
-## Installation
+# Installation
 
-### Prerequisites
+## Prerequisites
 
 * Install cmake
  * sudo apt-get install software-properties-common
@@ -63,7 +61,7 @@ As a developer, you may also be interested in the implementation details of thes
  * git clone <url>
 
 
-### Setup
+## Setup
 
 Once you have downloaded or cloned the ZSDN repository to your local machine, switch to its root directory and run the _init-zsdn.sh_ script.
 You can do this by opening an console in this folder and type the following:
@@ -72,11 +70,11 @@ You can do this by opening an console in this folder and type the following:
 
 This starts the installation process of ZSDN which may take some time. You will need to confirm several steps and to enter your sudo-password in the second half of the process. When the installation was succesfull you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
 
-### Cross Compilation
+## Cross Compilation
 
 See [[_Crosscompiling_for_ARMRaspberry_Pi_|Cross Compiling for ARM RaspberryPi]]
 
-## Quick Start
+# Quick Start
 
 We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under /util/StartUpSelector
 Once the program is started you should see the UI with the following functions:
@@ -121,9 +119,9 @@ Additionally you can save the current module list over the _File_ menu on top. I
 
 We provide a default list containing all currently available core modules with their configurations named exampleSet.xml.
 
-## Working With ZSDN
+# Working With ZSDN
 
-### Structure Of The Framework
+## Structure Of The Framework
 
 
 
@@ -171,7 +169,7 @@ Furthermore we created these [[ZSDN Additional and Example Modules| additional (
 | Reserved for TeamZero |0x001*|16-31|Reserved for TeamZero |
 | Reserved for HPMOM    |0x002*|32-47|Reserved for HPMOM |
 
-### How To Write Your Own Module
+## How To Write Your Own Module
 
 All modules are derived from the _AbstractModule_-class. It provides a basic frame for each module.
 In the /util folder you find the script _createNewModule.sh_ which you can run to create a new raw implementation of a module which you can extend afterwards.
@@ -183,7 +181,7 @@ Every module can define prototype-topics, information can be found [[Module_Inte
 There will be some methods you may want to overwrite to achieve a desired behaviour.
 Here are some proposals and examples how to do this:
 
-#### startup (enable())
+### startup (enable())
 
 First there is the enable()-method. This method is called when the module is enabled, meaning here is where code for start-up will have to be inserted.
 Here you can subscribe to another module if you want to react to their (specific) messages. As an example the subscription to an IPV4 message from an SwitchAdapter:
@@ -205,13 +203,13 @@ std::list<std::shared_ptr<zmf::data::ModuleHandle>> moduleList = getZmf()->getPe
             zsdn::MODULE_TYPE_ID_SwitchAdapter, true);
 </pre>
 
-#### stopping the module (disable())
+### stopping the module (disable())
 
 The disable()-method is called when the instance is disabled or stopped permanently. Every used memory space should be released in this method and running threads should be terminated for a clean shutdown.
 
-### reacting to other modules
+## reacting to other modules
 
-#### publish/subscribe
+### publish/subscribe
 
 You can subscribe to certain messages of other modules. The method you define will then be called every time u receive the message type you subscribed to.
 For an example on how to subscribe refer to [[Public Documentation#startup (enable())|this]].
@@ -246,7 +244,7 @@ void YourModule::handleIPv4SubscriptionMethod(const zmf::data::ZmfMessage& messa
 
 </pre>
 
-##### state changes (handleModuleStateChange())
+#### state changes (handleModuleStateChange())
 
 The handleModuleStateChange()-method is called, when an other modules changes LifecycleState (meaning it is disabled, enabled or stopped). In this method one can define how to react to other modules.
 As an example we print a message every time any instance of SwitchAdapter changes its LifecycleState.
@@ -260,7 +258,7 @@ void YourModule::handleModuleStateChange(std::shared_ptr<zmf::data::ModuleHandle
 }
 </pre>
 
-##### request/reply (handleRequest())
+#### request/reply (handleRequest())
 
 The handleRequest()-method is called when an other module sends a request to your module. Here you have to parse the request and act depending on the request type.
 As an example here the processing of a dummy request:
@@ -286,9 +284,9 @@ zmf::data::ZmfOutReply YourModule::handleRequest(const zmf::data::ZmfMessage& me
 }
 </pre>
 
-#### communicating with other modules
+### communicating with other modules
 
-##### publish/subscribe
+#### publish/subscribe
 
 You can publish messages through the ZMF. Every module that is subscribed to your message type under which the message is published will automatically receive the message.
 Here an example of a module publishing a message:
@@ -305,7 +303,7 @@ Here an example of a module publishing a message:
             zmf::data::ZmfMessage(topic_, messageContainer.SerializeAsString()));
 </pre>
 
-##### request/reply
+#### request/reply
 
 You can use requests to get information directly from a specific other module. Therefore you have to create a request and check read the data from the reply, which you receive.
 Here an example of a module doing a request:
@@ -347,12 +345,12 @@ Here an example of a module doing a request:
     }
 </pre>
 
-## Support
+# Support
 
 If you need help, don't hesitate to contact us:
 contact.zsdn@gmail.com
 
-## Participate
+# Participate
 
 You have own ideas or plans concerning ZSDN? Share them with us!
 Under the following links you may commit your pull requests:
