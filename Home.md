@@ -2,9 +2,9 @@ Welcome to the ZSDN-Controller wiki!
 
 {{toc}}
 
-h1. User Documentation
+# User Documentation
 
-h2. What is ZSDN?
+## What is ZSDN?
 
 Zero Software Defined Networking(ZSDN) is a component based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
 Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The excecution of each module is controlled by an instance of the *Zero Module Framework*.
