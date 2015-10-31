@@ -2,7 +2,7 @@
 
 
 |*Name*|*ModuleTypeID-Hex*|*ModuleTypeID-Decimal*|*Summary*|
---- | --- 
+--- | --- | --- | ---
 |[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
 |[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network.                           |
 |[[DeviceModule]]           |0x0002|2| Knows about all devices in the network (excluding switches).                               |
