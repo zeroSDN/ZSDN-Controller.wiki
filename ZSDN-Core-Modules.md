@@ -31,19 +31,19 @@ All Modules share a common pattern for MessageTypes and protobuf message formats
 ## MessageTypes
 
 *These MessageTypes are reserved and all modules define their own MessageTypes as subtypes of these top-level types:* 
-<pre>
+```
 FROM.<MODULE>
 TO.<MODULE>
 REQUEST
 REPLY
-</pre>
+```
 
 ## Container
 
 Protobuf messages relating to these top-level types *always use a top-level protobuf message*. for example, all Messages *FROM* a specific module are bundled up like this:
 
 
-<pre>
+```
 message From {
     oneof FromMsg {
         <FromMsg_1_Type> <fromMsg_1_Name> = 1;
@@ -52,7 +52,7 @@ message From {
         <FromMsg_n_Type> <fromMsg_n_Name> = n;
     }
 }
-</pre>
+```
 The same is true for TO, REQUEST and REPLY. This pattern allows easy extensions which can be handled at runtime - modules can depend on parsing the respective top-level message first, then check the actual Message they are interested in.
 
 **ALL COMMUNICATION BASED ON PROTOBUFFERS IS HANDLED THIS WAY. NEVER TRY TO DIRECTLY PARSE A SUBMESSAGE!**
