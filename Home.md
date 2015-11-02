@@ -81,7 +81,8 @@ See [[_Crosscompiling_for_ARMRaspberry_Pi_|Cross Compiling for ARM RaspberryPi]]
 We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under /util/StartUpSelector
 Once the program is started you should see the UI with the following functions:
 
-!{width:70%}start1.png!
+
+![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/start1.png)
 
 *1. _Load Modules_*
 Here you can specify a path to a folder from which then all executables of ZSDN Modules are loaded into the application recursively (lists also modules in subdirectories).
