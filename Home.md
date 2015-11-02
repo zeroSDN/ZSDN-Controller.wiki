@@ -91,7 +91,7 @@ Here you can specify a path to a folder from which then all executables of ZSDN 
 If you click the button 'add' you also have the possibility to add another module to the list manually. You need to add the additional information on your own. For details see also how to edit an existing module.
 
 
-!{width:70%}start2.png!
+![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/start2.png)
 
 *3. _Edit_*
 In the picture above you can see the windows that appears if you want to edit existing module. It looks the same if you want to add a new one. As you can see you can add/change here the following configurations:
@@ -128,7 +128,7 @@ We provide a default list containing all currently available core modules with t
 
 
 
-!{width:50%}ZMF.png!
+![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/ZMF.png)
 
 As the figure shows, the framework consists of several units: the _ZMFCore_, which encapsulates the main functionality of the framework such as starting and stopping of modules. Also it provides an interface that modules can use for accessing the framework and for connecting to other modules through it. These modules are always derived from the _AbstractModule_-class.
 
