@@ -40,17 +40,11 @@ The configuration file for this module must define the following variables:
 
 This enables batch processing of openFlow actions. All openFlow messages contained in the request will be sequentially executed as if they were received by the publish/subscribe api. This allows guaranteed and uninfluenced in-order delivery of the contained messages.
 
-|_.Request-MessageType|[[SwitchAdapter#MessageTypes|REQUEST.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE]]|
+| _.Request-MessageType_ | [[SwitchAdapter#MessageTypes|REQUEST.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE]] |
 --- | --- 
-|_.Request-Payload|[[ZSDN_Core-Modules#Container|Request-Container]] +<pre>
-message HandleOpenflowMessagesRequest {}
-</pre>|
-|_.Reply-MessageType|[[SwitchAdapter#MessageTypes|REPLY.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE]]|
-|_.Reply-Payload|[[ZSDN_Core-Modules#Container|Reply-Container]] +<pre> 
-message HandleOpenflowMessagesReply {
-    repeated bytes open_flow_message = 1;
-}
-</pre>|
+| _.Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] + ``` message HandleOpenflowMessagesRequest {} ``` |
+| _.Reply-MessageType_ | [[SwitchAdapter#MessageTypes|REPLY.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE]] |
+| _.Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] + ``` message HandleOpenflowMessagesReply { repeated bytes open_flow_message = 1; } ``` |
 
 ----
 
@@ -62,9 +56,9 @@ Any OpenFlow message the SwitchAdapter receives from the actual switch (with the
 
 *IMPORTANT: The OpenFlow frame is published as-is, do not use protobuffers to parse Messages sent to this MessageType.* 
 
-|_.From-MessageType|[[SwitchAdapter#MessageTypes|FROM.SWITCH_ADAPTER.OPENFLOW.*]]|
+| _.From-MessageTyp | [[SwitchAdapter#MessageTypes|FROM.SWITCH_ADAPTER.OPENFLOW.*]]|
 --- | --- 
-|_.From-Payload| _raw OpenFlow frame_|
+| _.From-Payload | _raw OpenFlow frame_ |
 
 &nbsp;
 
@@ -95,8 +89,8 @@ The Identifiers for OpenFlow, Ethertype and Protocol, are the same as the IDs in
 Through using that, we can just read the Headers and append the ID for the ZMF messages.
 Custom types are available for further OpenFlow, Ethertype or Protocol extensions.
 
-{{collapse(View all MessageTypes...)
-<pre>
+
+```protobuf
 TO = 0x01
 	SWITCH_ADAPTER = 0x0000
 		SWITCH_INSTANCE = 0x????????????????
@@ -525,8 +519,7 @@ REPLY = 0x04
 			HANDLE_OPENFLOW_MESSAGE = 0x00
 
 
-</pre>
-}}
+```
 
 &nbsp;
 
