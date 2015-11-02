@@ -31,7 +31,7 @@ All Modules share a common pattern for MessageTypes and protobuf message formats
 ## MessageTypes
 
 *These MessageTypes are reserved and all modules define their own MessageTypes as subtypes of these top-level types:* 
-```
+```protobuf
 FROM.<MODULE>
 TO.<MODULE>
 REQUEST
@@ -43,7 +43,7 @@ REPLY
 Protobuf messages relating to these top-level types *always use a top-level protobuf message*. for example, all Messages *FROM* a specific module are bundled up like this:
 
 
-```
+```protobuf
 message From {
     oneof FromMsg {
         <FromMsg_1_Type> <fromMsg_1_Name> = 1;
