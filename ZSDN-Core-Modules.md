@@ -1,7 +1,7 @@
 # Modules
 
 
-|*Name*|*ModuleTypeID-Hex*|*ModuleTypeID-Decimal*|*Summary*|
+|*Name*|*ModuleTypeID Hex*|*ModuleTypeID Decimal*|*Summary*|
 --- | --- | --- | ---
 |[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
 |[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network.                           |
@@ -11,7 +11,8 @@
 |[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches.                                          |
 
 
-!zsdn_dependencies_v6_modules.png!
+![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/zsdn_dependencies_v6_modules.png)
+
 
 &nbsp;
 
