@@ -10,6 +10,10 @@
 |[[TopologyModule]]         |0x0006|6| Provides a full topology of the network, including switches and links between them.        |
 |[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches.                                          |
 
+&nbsp;
+
+### Module dependencies:
+
 ![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/zsdn_dependencies_v6_modules.png)
 
 &nbsp;
