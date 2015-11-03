@@ -22,7 +22,7 @@ The SwitchAdapter basically only acts as a relay. For any more advanced function
 
 # Configuration
 
-Note: as the instanceId of a SwitchAdapter is equal to the SwitchId, the creation of a serverSocket and the OpenFlow handshake is conducted BEFORE the SwitchAdapter module is started. therefore, the SwitchAdapter runnable actually acts as a Launcher, which will start a SwitchAdapter for each incoming connection. For this to work, the runner has to be started with two additional parameters - OpenFlow version ("1.0" or "1.3) and OpenFlow port (e.g. 6633).
+Note: as the instanceId of a SwitchAdapter is equal to the SwitchId, the creation of a serverSocket and the OpenFlow handshake is conducted BEFORE the SwitchAdapter module is started. Therefore, the SwitchAdapter runnable actually acts as a Launcher, which will start a SwitchAdapter for each incoming connection. For this to work, the runner has to be started with two additional parameters - The OpenFlow version used for communicatingwith switches ("1.0" or "1.3) and the port to listen for incoming OpenFlow connections (e.g. 6633).
 
 The configuration file for this module must define the following variables:
 
@@ -40,11 +40,11 @@ The configuration file for this module must define the following variables:
 
 This enables batch processing of openFlow actions. All openFlow messages contained in the request will be sequentially executed as if they were received by the publish/subscribe api. This allows guaranteed and uninfluenced in-order delivery of the contained messages.
 
-| _.Request-MessageType_ | [[SwitchAdapter#MessageTypes|REQUEST.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE]] |
+| _.Request-MessageType_ | [[REQUEST.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]] |
 --- | --- 
-| _.Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] + ``` message HandleOpenflowMessagesRequest {} ``` |
-| _.Reply-MessageType_ | [[SwitchAdapter#MessageTypes|REPLY.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE]] |
-| _.Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] + ``` message HandleOpenflowMessagesReply { repeated bytes open_flow_message = 1; } ``` |
+| _.Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] + ``` message HandleOpenflowMessagesRequest {} ``` |
+| _.Reply-MessageType_ | [[REPLY.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]] |
+| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] + ``` message HandleOpenflowMessagesReply { repeated bytes open_flow_message = 1; } ``` |
 
 ----
 
@@ -56,9 +56,9 @@ Any OpenFlow message the SwitchAdapter receives from the actual switch (with the
 
 *IMPORTANT: The OpenFlow frame is published as-is, do not use protobuffers to parse Messages sent to this MessageType.* 
 
-| _.From-MessageTyp | [[SwitchAdapter#MessageTypes|FROM.SWITCH_ADAPTER.OPENFLOW.*]]|
+| _.From-MessageTyp_ | [[FROM.SWITCH_ADAPTER.OPENFLOW.*|SwitchAdapter#MessageTypes]]|
 --- | --- 
-| _.From-Payload | _raw OpenFlow frame_ |
+| _.From-Payload_ | _raw OpenFlow frame_ |
 
 &nbsp;
 
@@ -70,7 +70,7 @@ The SwitchAdapter will forward any messages received for this MessageType (with 
 
 *IMPORTANT: The payload has to be a raw OpenFlow frame - do not use protobuf to serialize Messages sent to this MessageType.* 
 
-|_.To-MessageType|[[SwitchAdapter#MessageTypes|TO.SWITCH_ADAPTER.SWITCH_INSTANCE(switchID).OPENFLOW.*]]|
+|_.To-MessageType|[[TO.SWITCH_ADAPTER.SWITCH_INSTANCE(switchID).OPENFLOW.*|SwitchAdapter#MessageTypes]]|
 --- | --- 
 |_.To-Payload| _raw OpenFlow frame_|
 
