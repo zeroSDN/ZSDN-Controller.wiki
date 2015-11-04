@@ -29,11 +29,12 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or more Switches.
 
+| | |
+--- | ---
 |_.Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|
 |_.Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesRequest {}```|
 |_.Reply-MessageType|[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|
 |_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesReply { repeated "Switch":[[Switch|CommonTopology#Switch]] switches = 1;}```|
---- | ---
 
 ----
 
@@ -43,11 +44,13 @@ Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or mor
 
 Query for a single switch. Request must contain the switchId (datapath id) of the switch. Reply contains the switch with that switchId, or nothing, if the SwitchRegistryModule does not know any switch with that switchId.
 
-|_.Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
-|_.Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdRequest {required uint64 switch_dpid = 1;}```|
-|_.Reply-MessageType|[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
-|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdReply {optional [["Switch"CommonTopology#Switch]]: switch = 1; }```|
+| | |
 --- | ---
+|_.Request-MessageType_|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
+|_.Request-Payload_|[[Request-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdRequest {required uint64 switch_dpid = 1;}```|
+|_.Reply-MessageType_|[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
+|_.Reply-Payload_|[[Reply-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdReply {optional [["Switch"|CommonTopology#Switch]]: switch = 1; }```|
+
 
 ----
 
@@ -59,17 +62,10 @@ Query for a single switch. Request must contain the switchId (datapath id) of th
 
 When a switch is added, removed, or changed one of its attributes, an event of this type is published.
 
-|_.From-MessageType|[[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED)|SwitchRegistryModule#MessageTypes]]|
-|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] + ``` message SwitchEvent{
-    oneof SwitchEventType { [["Switch":|CommonTopology#Switch]] switch_added = 1;
-    [["Switch":|CommonTopology#Switch]] switch_removed = 2;
-    SwitchChanged switch_changed = 3; }
-    message SwitchChanged {
-        required <notextile></notextile>"Switch":https://ipvs.informatik.uni-stuttgart.de/redmine/projects/zerosdn/wiki/CommonTopology#Switch switch_before = 1;
-        required <notextile></notextile>"Switch":https://ipvs.informatik.uni-stuttgart.de/redmine/projects/zerosdn/wiki/CommonTopology#Switch switch_now = 2;
-    }
-}```|
+| | |
 --- | ---
+|_.From-MessageType|[[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED)|SwitchRegistryModule#MessageTypes]]|
+|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] + ``` message SwitchEvent{ ```<br>```    oneof SwitchEventType { [["Switch":|CommonTopology#Switch]] switch_added = 1; ```<br>    ``` [["Switch":|CommonTopology#Switch]] switch_removed = 2; ```<br>```    SwitchChanged switch_changed = 3; } ```<br>```    message SwitchChanged { ```<br>```        required [["Switch":|CommonTopology#Switch]] switch_before = 1; ```<br>```        required [["Switch":|CommonTopology#Switch]] switch_now = 2;```<br>```    } ```<br>``` }```|
 
 &nbsp;
 
@@ -102,11 +98,11 @@ REPLY = 0x04
 ###  Overview
 start Module:
 * do the Subscriptions (we need: the own types AND Switch-Adapter types, that give information about the Switch)
-* look for for existing Switches(in case this was not started before Switch-Adapter (maybe with V. 1.2)
+* look for for existing Switches (in case this module was started after some Switch-Adapters were already running (maybe with V. 1.2))
 
 
 After Startup:
-here we wait for messages from other parties, since we got nothing else to do.
+Module waits for messages from other parties, since there is nothing else to do.
 * new Switch in ZMF:
        send requests to the Switch, so every information is available.
 * Switch-Reply or Switch Status message(e.g. Port-Status):
