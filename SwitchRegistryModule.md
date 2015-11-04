@@ -29,20 +29,20 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or more Switches.
 
-#### .Request-MessageType
+##### .Request-MessageType:
 
 [[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES_|SwitchRegistryModule#MessageTypes]]
 
-#### .Request-Payload
+##### .Request-Payload:
 
 [[Request-Container|ZSDN_Core-Modules#Container]] +
 ```message GetAllSwitchesRequest {}```
 
-#### .Reply-MessageType
+##### .Reply-MessageType:
 
 [[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]
 
-#### .Reply-Payload
+##### .Reply-Payload:
 
 [[Reply-Container|ZSDN_Core-Modules#Container]] +
 
