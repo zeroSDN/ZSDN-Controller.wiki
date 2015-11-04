@@ -47,7 +47,7 @@ Query all Devices known to the DeviceModule. Reply can contain 0 or more devices
 | _.Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
 | _.Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesRequest {}``` |
 | _.Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
-| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesReply {```<br>```    repeated  "```Device|CommonTopology#Device```|": devices = 1; ```<br>```}``` |
+| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesReply {```<br>```    repeated  "```[[Device|CommonTopology#Device]]```": devices = 1; ```<br>```}``` |
 
 ----
 
@@ -62,7 +62,7 @@ Query for a single device. Request must contain MAC address of target device. Re
 |_.Request-MessageType|[[REQUEST.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
 |_.Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressRequest ```<br>```{```<br>```    required uint64 mac_address_of_device = 1;```<br>```}```|
 |_.Reply-MessageType|[[REPLY.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
-|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressReply {```<br>```    optional  ```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}```|
+|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressReply {```<br>```    optional  "```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}```|
 
 ----
 
@@ -77,7 +77,7 @@ Queries all devices matching the filters provided in the request. A device has t
 | _.Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_DEVICES_BY_FILTER | DeviceModule#MessageTypes]] |
 | _.Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterRequest {```<br>```    optional uint64 MAC_address_filter = 1;```<br>```    optional uint32 IPv4_address_filter = 2;```<br>```    optional bytes IPv6_address_filter = 3; // 16 bytes```<br>```    optional uint64 max_millis_since_last_seen_filter = 4;```<br>```    optional uint64 switch_dpid_filter = 5;```<br>```    optional "```[[AttachmentPoint|CommonTopology#AttachmentPoint]]```": attachment_point_filter = 6;```<br>```}``` |
 | _.Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_DEVICES_BY_FILTER|DeviceModule#MessageTypes]]|
-| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterReply {```<br>```    repeated  "[[Device|CommonTopology#Device]]```": device = 1;```<br>```}``` |
+| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterReply {```<br>```    repeated  "```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}``` |
 
 ----
 
