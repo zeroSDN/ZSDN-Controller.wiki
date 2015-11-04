@@ -34,7 +34,7 @@ Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or mor
 |_.Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|
 |_.Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesRequest {}```|
 |_.Reply-MessageType|[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|
-|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesReply { repeated "Switch":[[Switch|CommonTopology#Switch]] switches = 1;}```|
+|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesReply {```<br>``` repeated "Switch":```[[Switch|CommonTopology#Switch]]``` switches = 1;```<br>```}```|
 
 ----
 
@@ -49,7 +49,7 @@ Query for a single switch. Request must contain the switchId (datapath id) of th
 |_.Request-MessageType_|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
 |_.Request-Payload_|[[Request-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdRequest {required uint64 switch_dpid = 1;}```|
 |_.Reply-MessageType_|[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
-|_.Reply-Payload_|[[Reply-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdReply {optional [["Switch"|CommonTopology#Switch]]: switch = 1; }```|
+|_.Reply-Payload_|[[Reply-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdReply { ```<br>``` optional "```[[Switch|CommonTopology#Switch]]```": switch = 1;```<br>``` }```|
 
 
 ----
@@ -65,7 +65,7 @@ When a switch is added, removed, or changed one of its attributes, an event of t
 | | |
 --- | ---
 |_.From-MessageType|[[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED)|SwitchRegistryModule#MessageTypes]]|
-|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] + ``` message SwitchEvent{ ```<br>```    oneof SwitchEventType { [["Switch":|CommonTopology#Switch]] switch_added = 1; ```<br>    ``` [["Switch":|CommonTopology#Switch]] switch_removed = 2; ```<br>```    SwitchChanged switch_changed = 3; } ```<br>```    message SwitchChanged { ```<br>```        required [["Switch":|CommonTopology#Switch]] switch_before = 1; ```<br>```        required [["Switch":|CommonTopology#Switch]] switch_now = 2;```<br>```    } ```<br>``` }```|
+|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] + ``` message SwitchEvent{ ```<br>```    oneof SwitchEventType { "```[[Switch|CommonTopology#Switch]]```": switch_added = 1; ```<br>     ```"```[[Switch|CommonTopology#Switch]]```": switch_removed = 2; ```<br>```    SwitchChanged switch_changed = 3; } ```<br>```    message SwitchChanged { ```<br>```        required "```[[Switch|CommonTopology#Switch]]```": switch_before = 1; ```<br>```        required "```[[Switch|CommonTopology#Switch]]```": switch_now = 2;```<br>```    } ```<br>``` }```|
 
 &nbsp;
 
