@@ -118,26 +118,7 @@ message SwitchEvent{
 
 ##  MessageTypes
 
-```properties
-FROM = 0x02
-    SWITCH_REGISTRY_MODULE = 0x0001
-        SWITCH_EVENT = 0x00
-            ADDED = 0x00
-            REMOVED = 0x01
-            CHANGED = 0x02
-	
-REQUEST = 0x03
-    SWITCH_REGISTRY_MODULE = 0x0001
-        GET_ALL_SWITCHES = 0x00
-        GET_SWITCH_BY_ID = 0x01
-
-REPLY = 0x04
-    SWITCH_REGISTRY_MODULE = 0x0001
-        GET_ALL_SWITCHES = 0x00
-        GET_SWITCH_BY_ID = 0x01
-```
-
-
+For a detailed list of all supported topics, see the [[SwitchAdapter.topics|https://github.com/zeroSDN/ZSDN-Controller/blob/master/modules/cpp/SwitchRegistryModule/SwitchRegistryModule.topics]] file.
 &nbsp;
 
 ##  Implementation Details
