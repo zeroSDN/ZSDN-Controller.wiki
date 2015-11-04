@@ -29,12 +29,23 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or more Switches.
 
-| | |
---- | ---
-|_.Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|
-|_.Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesRequest {}```|
-|_.Reply-MessageType|[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|
-|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesReply {```<br>``` repeated "Switch":```[[Switch|CommonTopology#Switch]]``` switches = 1;```<br>```}```|
+#### .Request-MessageType
+
+[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES_|SwitchRegistryModule#MessageTypes]]
+
+#### .Request-Payload
+
+[[Request-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesRequest {}
+
+#### .Reply-MessageType
+
+[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]
+
+#### .Reply-Payload
+
+[[Reply-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesReply {
+    repeated "Switch": Switch switches = 1;
+}```
 
 ----
 
