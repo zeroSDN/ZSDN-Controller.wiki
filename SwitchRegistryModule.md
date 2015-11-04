@@ -35,7 +35,8 @@ Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or mor
 
 #### .Request-Payload
 
-[[Request-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesRequest {}
+[[Request-Container|ZSDN_Core-Modules#Container]] +
+```message GetAllSwitchesRequest {}```
 
 #### .Reply-MessageType
 
@@ -43,9 +44,13 @@ Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or mor
 
 #### .Reply-Payload
 
-[[Reply-Container|ZSDN_Core-Modules#Container]] + ```message GetAllSwitchesReply {
-    repeated "Switch": Switch switches = 1;
-}```
+[[Reply-Container|ZSDN_Core-Modules#Container]] +
+
+```protobuf
+message GetAllSwitchesReply {
+    repeated Switch switches = 1;
+}
+```
 
 ----
 
@@ -55,13 +60,27 @@ Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or mor
 
 Query for a single switch. Request must contain the switchId (datapath id) of the switch. Reply contains the switch with that switchId, or nothing, if the SwitchRegistryModule does not know any switch with that switchId.
 
-| | |
---- | ---
-|_.Request-MessageType_|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
-|_.Request-Payload_|[[Request-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdRequest {required uint64 switch_dpid = 1;}```|
-|_.Reply-MessageType_|[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
-|_.Reply-Payload_|[[Reply-Container|ZSDN_Core-Modules#Container]] + ``` message GetSwitchByIdReply { ```<br>``` optional "```[[Switch|CommonTopology#Switch]]```": switch = 1;```<br>``` }```|
+##### .Request-MessageType:
+[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]
 
+##### .Request-Payload:
+[[Request-Container|ZSDN_Core-Modules#Container]] + 
+```protobuf
+message GetSwitchByIdRequest {
+  required uint64 switch_dpid = 1;
+}```
+
+##### .Reply-MessageType:
+[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
+
+
+##### .Reply-Payload:
+[[Reply-Container|ZSDN_Core-Modules#Container]] +
+```protobuf
+message GetSwitchByIdReply { 
+ optional Switch switch = 1;
+}
+```
 
 ----
 
