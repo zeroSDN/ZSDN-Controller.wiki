@@ -92,9 +92,7 @@ When a device is added, removed, or changed one of its attributes, an event of t
 | | |
 --- | ---
 |_.From-MessageType|[[FROM.DEVICE_MODULE.DEVICE_EVENT.*(ADDED/REMOVED/CHANGED)|DeviceModule#MessageTypes]]|
-|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] +```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        ```"```[[Device|CommonTopology#Device]]```": device_added = 1;
-        ```"```[[Device|CommonTopology#Device]]```": device_removed = 2;
-        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        ```"```[[Device|CommonTopology#Device]]```": device_before = 1;```<br>```        required ```"```[[Device|CommonTopology#Device]]```": device_now = 2;```<br>```    }```<br>```}```|
+|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] +```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        "```[[Device|CommonTopology#Device]]```": device_added = 1;```<br>```        "```[[Device|CommonTopology#Device]]```": device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        "```[[Device|CommonTopology#Device]]```": device_before = 1;```<br>```        required "```[[Device|CommonTopology#Device]]```": device_now = 2;```<br>```    }```<br>```}```|
 
 
 &nbsp;
