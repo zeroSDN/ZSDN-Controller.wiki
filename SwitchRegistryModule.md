@@ -29,20 +29,22 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or more Switches.
 
-##### .Request-MessageType:
+##### Request-MessageType:
 
-[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES_|SwitchRegistryModule#MessageTypes]]
+[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]
 
-##### .Request-Payload:
+##### Request-Payload:
 
 [[Request-Container|ZSDN_Core-Modules#Container]] +
-```message GetAllSwitchesRequest {}```
+```protobuf
+message GetAllSwitchesRequest {}
+```
 
-##### .Reply-MessageType:
+##### Reply-MessageType:
 
 [[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]
 
-##### .Reply-Payload:
+##### Reply-Payload:
 
 [[Reply-Container|ZSDN_Core-Modules#Container]] +
 
@@ -60,21 +62,21 @@ message GetAllSwitchesReply {
 
 Query for a single switch. Request must contain the switchId (datapath id) of the switch. Reply contains the switch with that switchId, or nothing, if the SwitchRegistryModule does not know any switch with that switchId.
 
-##### .Request-MessageType:
+##### Request-MessageType:
 [[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]
 
-##### .Request-Payload:
+##### Request-Payload:
 [[Request-Container|ZSDN_Core-Modules#Container]] + 
 ```protobuf
 message GetSwitchByIdRequest {
   required uint64 switch_dpid = 1;
 }```
 
-##### .Reply-MessageType:
+##### Reply-MessageType:
 [[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
 
 
-##### .Reply-Payload:
+##### Reply-Payload:
 [[Reply-Container|ZSDN_Core-Modules#Container]] +
 ```protobuf
 message GetSwitchByIdReply { 
