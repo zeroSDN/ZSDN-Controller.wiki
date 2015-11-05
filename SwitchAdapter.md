@@ -26,11 +26,26 @@ Note: as the instanceId of a SwitchAdapter is equal to the SwitchId, the creatio
 
 The configuration file for this module must define the following variables:
 
-|*Config*|*Type*|*Description*|
---- | --- | ---
-|<sub>ZSDN_SWITCH_ADAPTER_PACKET_IN_MULTICAST_GROUPS</sub>|Integer| SwitchAdapters will evenly distribute their packetIns to each multicast group(see [SwitchAdapter#MulticastGroups]. This allows for load balancing (each PacketIn consumer module can subscribe to one or more multicast-groups). There can be [1,256] multicast groups.|
-|<sub>ZSDN_SWITCH_ADAPTER_FLUSH_STREAM_AFTER_EVERY_MESSAGE</sub>|Boolean|if true, the socket to the switches is flushed after every message. may decrease performance but may decrease latency and avoid stuck messages (not enough to auto-flush, remains in buffer indefinitely) |
-|<sub>ZSDN_SWITCH_ADAPTER_EXPERIMENTAL_FAST_TOPIC_GENERATION</sub>|Boolean|if true, the, Switch will use a faster, but untested topic generation method. Should be set false by default.|
+
+----
+
+**Config variable:** ZSDN_SWITCH_ADAPTER_PACKET_IN_MULTICAST_GROUPS
+**Type:** Integer
+**Description:** SwitchAdapters will evenly distribute their packetIns to each multicast group(see [SwitchAdapter#MulticastGroups]. This allows for load balancing (each PacketIn consumer module can subscribe to one or more multicast-groups). There can be 1,256 multicast groups.
+
+----
+
+**Config variable:** ZSDN_SWITCH_ADAPTER_FLUSH_STREAM_AFTER_EVERY_MESSAGE
+**Type:** Boolean
+**Description:** If true, the socket to the switches is flushed after every message. may decrease performance but may decrease latency and avoid stuck messages (not enough to auto-flush, remains in buffer indefinitely)
+
+----
+
+**Config variable:** ZSDN_SWITCH_ADAPTER_EXPERIMENTAL_FAST_TOPIC_GENERATION
+**Type:** Boolean
+**Description:** If true, the, Switch will use a faster, but untested topic generation method. Should be set false by default.|
+
+----
 
 &nbsp;
 
