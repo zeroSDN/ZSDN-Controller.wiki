@@ -176,17 +176,25 @@ If a specific Switch is requested, we look up, whether it is available and 'acti
 
 
 ----
+
 **MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.FEATURES_REPLY|SwitchAdapter#OpenFlow-from-Switch]]  
 **Comment:** Finding out detailed information about the switches (and if OF 1.0 Port-Descriptions).  
+
 ----
+
 **MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.MULTIPART_REPLY|SwitchAdapter#OpenFlow-from-Switch]]  
 **Comment:** Finding out Ports and their Descriptions for the switches  
+
 ----
+
 **MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PORT_STATUS|SwitchAdapter#OpenFlow-from-Switch]]  
 **Comment:** Updating a Port for one Switch (ports can be added, removed or their data was changed)  
+
 ----
+
 **MessageType:**[[FROM.SWITCH_ADAPTER.OPENFLOW.ECHO_REQUEST|SwitchAdapter#OpenFlow-from-Switch]]  
 **Comment:** Adding a Switch if unknown, if known and no reply received yet: resend requests  
+
 ----
 
 Here the activity diagrams for used subscriptions:
