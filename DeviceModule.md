@@ -44,10 +44,10 @@ Query all Devices known to the DeviceModule. Reply can contain 0 or more devices
 
 | | |
 --- | --- | ---
-| _.Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
-| _.Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesRequest {}``` |
-| _.Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
-| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesReply {```<br>```    repeated  "```[[Device|CommonTopology#Device]]```": devices = 1; ```<br>```}``` |
+| _Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
+| _Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesRequest {}``` |
+| _Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
+| _Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetAllDevicesReply {```<br>```    repeated  "```[[Device|CommonTopology#Device]]```": devices = 1; ```<br>```}``` |
 
 ----
 
@@ -59,10 +59,10 @@ Query for a single device. Request must contain MAC address of target device. Re
 
 | | |
 --- | ---
-|_.Request-MessageType|[[REQUEST.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
-|_.Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressRequest ```<br>```{```<br>```    required uint64 mac_address_of_device = 1;```<br>```}```|
-|_.Reply-MessageType|[[REPLY.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
-|_.Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressReply {```<br>```    optional  "```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}```|
+| _Request-MessageType_ |[[REQUEST.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
+| _Request-Payload_ |[[Request-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressRequest ```<br>```{```<br>```    required uint64 mac_address_of_device = 1;```<br>```}```|
+| _Reply-MessageType_ |[[REPLY.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
+| _Reply-Payload_ |[[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDeviceByMACaddressReply {```<br>```    optional  "```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}```|
 
 ----
 
@@ -91,8 +91,8 @@ When a device is added, removed, or changed one of its attributes, an event of t
 
 | | |
 --- | ---
-|_From-MessageType_|[[FROM.DEVICE_MODULE.DEVICE_EVENT.*(ADDED/REMOVED/CHANGED)|DeviceModule#MessageTypes]]|
-|_From-Payload_|[[From-Container|ZSDN_Core-Modules#Container]] +```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        "```[[Device|CommonTopology#Device]]```": device_added = 1;```<br>```        "```[[Device|CommonTopology#Device]]```": device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        "```[[Device|CommonTopology#Device]]```": device_before = 1;```<br>```        required "```[[Device|CommonTopology#Device]]```": device_now = 2;```<br>```    }```<br>```}```|
+| _From-MessageType_ |[[FROM.DEVICE_MODULE.DEVICE_EVENT.*(ADDED/REMOVED/CHANGED)|DeviceModule#MessageTypes]]|
+| _From-Payload_ |[[From-Container|ZSDN_Core-Modules#Container]] +```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        "```[[Device|CommonTopology#Device]]```": device_added = 1;```<br>```        "```[[Device|CommonTopology#Device]]```": device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        "```[[Device|CommonTopology#Device]]```": device_before = 1;```<br>```        required "```[[Device|CommonTopology#Device]]```": device_now = 2;```<br>```    }```<br>```}```|
 
 
 &nbsp;
@@ -160,7 +160,7 @@ All Devices registered by the above describes method are stored in a Map. This M
 ----
 
 **MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.IPv6|SwitchAdapter#OpenFlow-from-Switch]]  
-**Comment:* Receiving IPv6-packets to find out about IPv6 based devices.  
+**Comment:** Receiving IPv6-packets to find out about IPv6 based devices.  
 
 ----
 
