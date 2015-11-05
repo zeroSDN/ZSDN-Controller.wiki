@@ -25,9 +25,9 @@ The DeviceModule knows what devices are connected to the SDN-network. A device i
 
 The configuration file for this module must define the following variable:
 
-|*Config*|*Type*|*Description*|
---- | --- | ---
-| ZSDN_DEVICE_MODULE_PROTOCOLS_TO_USE | comma separated list | The devicemodule can use ARP, IPv4 and IPv6 packets to learn about devices in the network. If performance is required, enabling only ARP is recommended. possible config value=ARP,IPv4,IPv6 (casing does not matter) |
+**Config variable:** ZSDN_DEVICE_MODULE_PROTOCOLS_TO_USE  
+**Type:** comma separated list  
+**Description:** The devicemodule can use ARP, IPv4 and IPv6 packets to learn about devices in the network. If performance is required, enabling only ARP is recommended. possible config value=ARP,IPv4,IPv6 (casing does not matter)
 
 &nbsp;
 
