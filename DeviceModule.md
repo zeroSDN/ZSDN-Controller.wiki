@@ -100,26 +100,7 @@ When a device is added, removed, or changed one of its attributes, an event of t
 ## MessageTypes
 
 
-```
-FROM = 0x02
-    DEVICE_MODULE = 0x0002
-        DEVICE_EVENT = 0x00
-            ADDED = 0x00
-            REMOVED = 0x01
-            CHANGED = 0x02
-	
-REQUEST = 0x03
-    DEVICE_MODULE = 0x0002
-        GET_ALL_DEVICES = 0x00
-        GET_DEVICE_BY_MAC_ADDRESS = 0x01
-        GET_DEVICES_BY_FILTER = 0x02
-
-REPLY = 0x04
-    DEVICE_MODULE = 0x0002
-        GET_ALL_DEVICES = 0x00
-        GET_DEVICE_BY_MAC_ADDRESS = 0x01
-        GET_DEVICES_BY_FILTER = 0x02
-```
+For a detailed list of all supported topics, see the [[SwitchAdapter.topics|https://github.com/zeroSDN/ZSDN-Controller/blob/master/modules/cpp/DeviceModule/DeviceModule.topics]] file.
 
 
 &nbsp;
