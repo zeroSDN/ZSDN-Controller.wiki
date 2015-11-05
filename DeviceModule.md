@@ -74,10 +74,10 @@ Queries all devices matching the filters provided in the request. A device has t
 
 | | |
 --- | ---
-| _.Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_DEVICES_BY_FILTER | DeviceModule#MessageTypes]] |
-| _.Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterRequest {```<br>```    optional uint64 MAC_address_filter = 1;```<br>```    optional uint32 IPv4_address_filter = 2;```<br>```    optional bytes IPv6_address_filter = 3; // 16 bytes```<br>```    optional uint64 max_millis_since_last_seen_filter = 4;```<br>```    optional uint64 switch_dpid_filter = 5;```<br>```    optional "```[[AttachmentPoint|CommonTopology#AttachmentPoint]]```": attachment_point_filter = 6;```<br>```}``` |
-| _.Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_DEVICES_BY_FILTER|DeviceModule#MessageTypes]]|
-| _.Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterReply {```<br>```    repeated  "```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}``` |
+| _Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_DEVICES_BY_FILTER | DeviceModule#MessageTypes]] |
+| _Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterRequest {```<br>```    optional uint64 MAC_address_filter = 1;```<br>```    optional uint32 IPv4_address_filter = 2;```<br>```    optional bytes IPv6_address_filter = 3; // 16 bytes```<br>```    optional uint64 max_millis_since_last_seen_filter = 4;```<br>```    optional uint64 switch_dpid_filter = 5;```<br>```    optional "```[[AttachmentPoint|CommonTopology#AttachmentPoint]]```": attachment_point_filter = 6;```<br>```}``` |
+| _Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_DEVICES_BY_FILTER|DeviceModule#MessageTypes]]|
+| _Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +```message GetDevicesByFilterReply {```<br>```    repeated  "```[[Device|CommonTopology#Device]]```": device = 1;```<br>```}``` |
 
 ----
 
@@ -91,8 +91,8 @@ When a device is added, removed, or changed one of its attributes, an event of t
 
 | | |
 --- | ---
-|_.From-MessageType|[[FROM.DEVICE_MODULE.DEVICE_EVENT.*(ADDED/REMOVED/CHANGED)|DeviceModule#MessageTypes]]|
-|_.From-Payload|[[From-Container|ZSDN_Core-Modules#Container]] +```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        "```[[Device|CommonTopology#Device]]```": device_added = 1;```<br>```        "```[[Device|CommonTopology#Device]]```": device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        "```[[Device|CommonTopology#Device]]```": device_before = 1;```<br>```        required "```[[Device|CommonTopology#Device]]```": device_now = 2;```<br>```    }```<br>```}```|
+|_From-MessageType_|[[FROM.DEVICE_MODULE.DEVICE_EVENT.*(ADDED/REMOVED/CHANGED)|DeviceModule#MessageTypes]]|
+|_From-Payload_|[[From-Container|ZSDN_Core-Modules#Container]] +```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        "```[[Device|CommonTopology#Device]]```": device_added = 1;```<br>```        "```[[Device|CommonTopology#Device]]```": device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        "```[[Device|CommonTopology#Device]]```": device_before = 1;```<br>```        required "```[[Device|CommonTopology#Device]]```": device_now = 2;```<br>```    }```<br>```}```|
 
 
 &nbsp;
@@ -100,7 +100,7 @@ When a device is added, removed, or changed one of its attributes, an event of t
 ## MessageTypes
 
 
-For a detailed list of all supported topics, see the [[SwitchAdapter.topics|https://github.com/zeroSDN/ZSDN-Controller/blob/master/modules/cpp/DeviceModule/DeviceModule.topics]] file.
+For a detailed list of all supported topics, see the [[DeviceModule.topics|https://github.com/zeroSDN/ZSDN-Controller/blob/master/modules/cpp/DeviceModule/DeviceModule.topics]] file.
 
 
 &nbsp;
@@ -146,15 +146,23 @@ All Devices registered by the above describes method are stored in a Map. This M
 * Incoming requests are handled internally to the specific request type. According to these types the correct replies are generated and returned.
 * If the given request type was unknown a reply with ReplyType NO_REPLY is returned.
 
-### Subscriptions used (FROM)
+### Subscriptions used: (FROM)
 
+----
 
-| | |
---- | ---
-|*MessageType*|*Comment*|
-|[[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.ARP|SwitchAdapter#OpenFlow-from-Switch]]|Receiving ARP-packets to find out about IPv4 based devices.|
-|[[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.IPv4|SwitchAdapter#OpenFlow-from-Switch]]|Receiving IPv4-packets to find out about IPv4 based devices.|
-|[[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.IPv6|SwitchAdapter#OpenFlow-from-Switch]]|Receiving IPv6-packets to find out about IPv6 based devices.|
+**MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.ARP|SwitchAdapter#OpenFlow-from-Switch]]  
+**Comment:** Receiving ARP-packets to find out about IPv4 based devices.  
+
+----
+**MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.IPv4|SwitchAdapter#OpenFlow-from-Switch]]  
+**Comment:** Receiving IPv4-packets to find out about IPv4 based devices.  
+
+----
+
+**MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.IPv6|SwitchAdapter#OpenFlow-from-Switch]]  
+**Comment:* Receiving IPv6-packets to find out about IPv6 based devices.  
+
+----
 
 &nbsp;
 
