@@ -169,8 +169,8 @@ If a specific Switch is requested, we look up, whether it is available and 'acti
 **MessageType:** [[FROM.SWITCH_REGISTRY_MODULE.SWITCHEVENT.CHANGED|SwitchRegistryModule#SwitchEvent]]  
 **Description:** The data for a specific Switch was changed (e.g. a port was deleted due to not working)  
 
-----
-
+----  
+   
 
 ####  Subscriptions used (FROM other modules)
 
