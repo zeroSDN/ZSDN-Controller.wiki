@@ -38,6 +38,8 @@ This results in a [[Topology|CommonTopology#Topology]] which contains _*at most*
 
 Queries the latest consistent topology from the TopologyModule.
 
+| | |
+--- | ---
 | _Request-MessageType_ | [[TopologyModule#MessageTypes|REQUEST.TOPOLOGY_MODULE.GET_TOPOLOGY]] |
 | _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetTopologyRequest {}```|
 | _Reply-MessageType_ | [[TopologyModule#MessageTypes|REPLY.TOPOLOGY_MODULE.GET_TOPOLOGY]] |
@@ -53,6 +55,8 @@ Queries the latest consistent topology from the TopologyModule.
 
 This event is published when an updated consistent topology is available, which is different from the last published topology. 
  
+| | |
+--- | ---
 | _From-MessageType_ | [[TopologyModule#MessageTypes|FROM.TOPOLOGY_MODULE.TOPOLOGY_CHANGED_EVENT]] |
 | _From-Payload_ | [[From-Container|ZSDN_Core-Modules#Container]] +<br>``` message TopologyChangedEvent{```<br>```   required Topology topology = 1;```<br>```}``` |
 
