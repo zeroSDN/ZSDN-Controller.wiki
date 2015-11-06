@@ -179,7 +179,7 @@ In the /util folder you find the script _createNewModule.sh_ which you can run t
 The script will ask you for the name the module should carry and the unique id it should have, which must be given as hex, e.g. 0x0042.
 Afterwards a folder with the provided module name will be created in the /modules/default folder. This folder will already contain a buildable project for your previously created module. 
 
-Every module can define prototype-topics, information can be found [[Module_Interface|here]]
+Every module can define prototype-topics, information can be found [[here|Module_Interface]]
 
 There will be some methods you may want to overwrite to achieve a desired behaviour.
 Here are some proposals and examples how to do this:
@@ -215,7 +215,7 @@ The disable()-method is called when the instance is disabled or stopped permanen
 ### publish/subscribe
 
 You can subscribe to certain messages of other modules. The method you define will then be called every time u receive the message type you subscribed to.
-For an example on how to subscribe refer to [[Public Documentation#startup (enable())|this]].
+For an example on how to subscribe refer to [[this|Public-Documentation#startup (enable())]].
 The following example will show how to process an IPv4 message:
 <pre>
 void YourModule::handleIPv4SubscriptionMethod(const zmf::data::ZmfMessage& message, const zmf::data::ModuleUniqueId& id) {
