@@ -110,11 +110,17 @@ New Switches will get requests after a few seconds though.
 
 ### Subscriptions used (FROM)
 
+---
 
 **MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.OF_1_0_BARRIER_REPLY_OF_1_3_MULTIPART_REPLY|SwitchAdapter#OpenFlow-from-Switch]]  
 **Comment:** Receiving multipart messages containing statistics from Switches using Openflow Version 1.3.  
+
+---
+
 **MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.OF_1_0_STATS_REPLY_OF_1_3_TABLE_MOD|SwitchAdapter#OpenFlow-from-Switch]]  
 **Comment:** Receiving Stats_reply messages receiving statistics from Switches using Openflow Version 1.0.
+
+---
 
 &nbsp;
 
