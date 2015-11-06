@@ -40,9 +40,9 @@ Queries the latest consistent topology from the TopologyModule.
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.TOPOLOGY_MODULE.GET_TOPOLOGY|TopologyModule#MessageTypes]] |
-| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetTopologyRequest {}```|
+| _Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br>``` message GetTopologyRequest {}```|
 | _Reply-MessageType_ | [[REPLY.TOPOLOGY_MODULE.GET_TOPOLOGY|TopologyModule#MessageTypes]] |
-| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetTopologyReply {```<br>```    required Topology topology = 1;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +<br>``` message GetTopologyReply {```<br>```    required Topology topology = 1;```<br>```}``` |
 
 ----
 
