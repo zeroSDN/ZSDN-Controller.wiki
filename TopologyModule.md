@@ -72,7 +72,7 @@ For a detailed list of all supported topics, see the [[TopologyModule.topics|htt
 
 ## Implementation Details
 
-*Enabling:*
+**Enabling:**
 
 On enabling this module subscribes itself to topics of the [[SwitchRegistryModule]] for SwitchEvents and to topics of the [[LinkDiscoveryModule]] for SwitchLinkEvents.
 
@@ -80,11 +80,11 @@ The information contained is used for building a Topology.
 
 Additionally the TopologyModule initially requests all Switches from the [[SwitchRegistryModule]] and all Links between Switche from the [[LinkDiscoveryModule]].
 
-*Building a stable Topology:*
+**Building a stable Topology:**
 
 The TopologyModule ensures that it will only publish a stable (hence valid) Topology. Stable in this context means that the delivered Topology only contains Links between Switches that are already known by the TopologyModule. Therefore it is not possible that the returned Topology will contain any Links that lead to no Switch.
 
-*Request handling:*
+**Request handling:**
 
 * Incoming requests are handled internally to the specific request type. According to these types the correct replies are generated and returned.
 * If the given request type was unknown a reply with ReplyType NO_REPLY is returned.
