@@ -74,7 +74,7 @@ This starts the installation process of ZSDN which may take some time. You will 
 
 ## Cross Compilation
 
-See [[_Crosscompiling_for_ARMRaspberry_Pi_|Cross Compiling for ARM RaspberryPi]]
+See __[[Crosscompiling_for_ARMRaspberry_Pi|Cross Compiling for ARM RaspberryPi]]__
 
 # Quick Start
 
