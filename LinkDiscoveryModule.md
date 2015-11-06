@@ -23,10 +23,13 @@ The LinkDiscoveryModule detects and knows all links between switches in the SDN-
 
 The configuration file for this module must define the following variable:
 
+---
+
 **Config variable:** ZSDN_LINK_DISCOVERY_MODULE_UPDATE_CYCLE  
 **Type:** Integer  
 **Description:** Frequency of link discovery messages sent to the network (milliseconds). A higher value increases link establish/failure detection rate but may impact performance.
 
+---
 
 &nbsp;
 
@@ -163,16 +166,27 @@ Further versions may also subscribe to openflow-port-status events sent by switc
 
 ### Subscriptions used (FROM)
 
-**MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.CUSTOM\(0x511F\)|SwitchAdapter#OpenFlow-from-Switch]]
-**Comment:** Receiving 0x511F-packets send by this module to the switches.
-**MessageType:** [[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED|SwitchRegistryModule#SwitchEvent)]]
+---
+
+**MessageType:** [[FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.CUSTOM\(0x511F\)|SwitchAdapter#OpenFlow-from-Switch]]  
+**Comment:** Receiving 0x511F-packets send by this module to the switches.  
+
+---
+
+**MessageType:** [[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED|SwitchRegistryModule#SwitchEvent)]]  
 **Comment:** Update local Switch cache.
+
+---
 
 &nbsp;
 
 ### Publishes (TO)
 
-**MessageType:** [[TO.SWITCH_ADAPTER.SWITCH_INSTANCE(switchID).OPENFLOW.PACKET_OUT|SwitchAdapter#OpenFlow-to-Switch]]
-**Comment:** Flooding LLDP-packets into the network to discover links between switches.
+---
+
+**MessageType:** [[TO.SWITCH_ADAPTER.SWITCH_INSTANCE(switchID).OPENFLOW.PACKET_OUT|SwitchAdapter#OpenFlow-to-Switch]]  
+**Comment:** Flooding LLDP-packets into the network to discover links between switches.  
+
+---
 
 &nbsp;
