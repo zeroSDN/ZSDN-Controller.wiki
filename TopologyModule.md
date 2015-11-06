@@ -16,7 +16,7 @@
 
 ## Description
 
-The TopologyModule combines the data provided by the [[SwitchRegistryModule]] and the [[LinkDiscoveryModule]]. This yields a datastructure representing the [[Topology|CommonTopology#Topology]] of the whole network, including [[Switches|CommonTopology#Switch]] and links between switches. [[Devices|CommonTopology#Device]] are _*NOT*_ part of the [[Topology|CommonTopology#Topology]]. Devices can be acquired from the [[DeviceModule]]. This module will publish changes in the [[TopologyCommonTopology#Topology]], and other modules can also request the current topology any time.
+The TopologyModule combines the data provided by the [[SwitchRegistryModule]] and the [[LinkDiscoveryModule]]. This yields a datastructure representing the [[Topology|CommonTopology#Topology]] of the whole network, including [[Switches|CommonTopology#Switch]] and links between switches. [[Devices|CommonTopology#Device]] are _*NOT*_ part of the [[Topology|CommonTopology#Topology]]. Devices can be acquired from the [[DeviceModule]]. This module will publish changes in the [[Topology|CommonTopology#Topology]], and other modules can also request the current topology any time.
 The [[Topology|CommonTopology#Topology]] is guaranteed to be consistent.
 This guarantee comprises:
 
