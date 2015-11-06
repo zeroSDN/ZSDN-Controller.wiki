@@ -52,7 +52,7 @@ For a detailed list of all supported topics, see the [[StatisticsModule.topics|h
 ## Implementation Details
 
 
-*Enabling:*
+**Enabling:**
 
 On enabling this Module subscribes itself to SwitchAdapter multipart replies. From all possible multipart replies, only two the following messagetypes are interesting for this module:
 * Table Stats Reply
@@ -63,11 +63,11 @@ The information contained in these packet_in messages is used for collecting dat
 After subscribing successfully, a polling thread will be started.
 This thread is sending requests for table- and portstatistics to all Switchadapters in the network. The time between each request is set to 5 seconds by default.
 
-*Thread Behaviour:*
+**Thread Behaviour:**
 
 ![ZeroSDN SwitchRegistry main methods](http://alki.square7.de/zsdn/PollingThread.jpg)
 
-*Packet_in handling:*
+**Packet_in handling:**
 
 Upon receiving a packet_in the module checks the ZmfMessage for the messagetype.
 If the received message is a *Table_stats_reply* message, the StatisticsModule gathers the following informations:
@@ -97,13 +97,13 @@ If the received message is a *Port_stats_reply* message, the StatisticsModule ga
 tx_*_err values (none currently defined.) |
 | collisions | Number of collisions. |
 
-*Data Management:*
+**Data Management:**
 
 Table- and portstatistics received are stored in a map. After a switch sent both, table- and portstatistics, the statistics will be published and removed from the map.
 The unique ID of a switch provides an easy way to add statistics to a map.
 
 
-*Switch Detection:*
+**Switch Detection:**
 
 This Module uses the peerRegistry of Zmf to receive all active Switches. Before sending new statistic requests, the module checks if there were switches added to the network.
 New Switches will get requests after a few seconds though.
