@@ -1,4 +1,4 @@
-# Administration and Logging Design
+# Administration and Logging
 
 ![ZeroSDN SwitchRegistry main methods](http://alki.square7.de/zsdn/java_modules.png)
 
