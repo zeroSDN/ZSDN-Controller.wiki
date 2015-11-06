@@ -1,6 +1,6 @@
 # Administration and Logging
 
-![ZeroSDN SwitchRegistry main methods](http://alki.square7.de/zsdn/java_modules.png)
+![ZeroSDN additional modules](http://alki.square7.de/zsdn/java_modules.png)
 
 The Administration and Logging Module consists of these four parts:
 * Logging Module (written in C++)
@@ -25,7 +25,7 @@ Once you have started (and enabled) the Logging Module, it will connect to the A
 
 Below is the flow diagram of the Logging Module: 
 
-![ZeroSDN Administration and Logging Module flow diagram](http://alki.square7.de/zsdn/FlowDiaLoggingModule.png)
+![ZeroSDN Administration and Logging Module flow diagram](http://alki.square7.de/zsdn/FlowDiaLoggingModule1.png)
 
 # Cassandra Database
 
