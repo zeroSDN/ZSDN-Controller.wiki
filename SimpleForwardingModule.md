@@ -42,7 +42,7 @@ The SimpleForwardingModule is a very simple packet forwarding module. It receive
 At the starting point each module get enabled. In this phase the SimpleForwardingModule will request all known devices from the DeviceModule and will store it temporary. It also subscribes to the topics FROM.DEVICE_MODULE.DEVICE_EVENT.ADDED and FROM.DEVICE_MODULE.DEVICE_EVENT.REMOVED to keep the list of devices up to date, the module will also subsribe to the FROM.SWITCH_ADAPTER.OPENFLOW.PACKET_IN.* to receive the packages which need to be forwarded. After the enable phase it will get a reactive module, this means it will react to the subscribed topics. If it receives a device changed event the list will get updated and if it receives a OpenFlow-PacketIn it will look up the device list and if the device is known it will send the payload of the PacketIn directly to the devices connected switch Output port else if the device is unknown it will simply discard the message. A broadcast message will handled like a unknown device.
 
 
-![ZeroSDN SimpleForwardingModule Sequence](SimpleForwardingModule_Sequence.png)
+![ZeroSDN SimpleForwardingModule Sequence](http://alki.square7.de/zsdn/SimpleForwardingModule_Sequence.png)
 
 
 &nbsp;
