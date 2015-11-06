@@ -46,11 +46,11 @@ The SimpleForwardingModule receives PacketIn messages and does layer 2 forwardin
 
 ## Implementation Details
 
-# Put new Topologies into zsdn::NetworkGraph
-# if route already exists (map sourceMac -> targetMac) ignore (simpleForwarding can handle that)
-# when packetIn comes in, do shortestPath from sourceAttachmentPoint to targetAttachmentPoint
-# if path is found, install flow rules accordingly.
-# if no path found, ignore
+1. Put new Topologies into zsdn::NetworkGraph
+2. if route already exists (map sourceMac -> targetMac) ignore (simpleForwarding can handle that)
+3. when packetIn comes in, do shortestPath from sourceAttachmentPoint to targetAttachmentPoint
+4. if path is found, install flow rules accordingly.
+5. if no path found, ignore
 
 
 This module does not have any error handling, neither does it react to topology changes. Flow Rules have an idle timeout, the module itself caches already requested routes in order to avoid multiple install of flows.
