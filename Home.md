@@ -348,6 +348,10 @@ Here an example of a module doing a request:
     }
 </pre>
 
+## Working with Eclipse
+
+As the JMF requires Java 1.8 you should be using Eclipse Luna or newer, since Luna supports Java 1.8 out of the box. The Java parts of the ZSDN should be imported into Eclipse as Maven projects in the following order: JMF -> zsdn-proto -> RESTAdminModule. This will guarantee the dependencies referencing each other properly.
+
 # Support
 
 If you need help, don't hesitate to contact us:
