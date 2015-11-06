@@ -48,7 +48,7 @@ Keyspace: __logging__ Table: __messages__
 
 To start Cassandra, execute following command from shell:
 ```bash
-bin/cassandra -f'
+bin/cassandra -f
 ```
 or, if you have used the link as mentioned before to install Cassandra:
 ```bash
