@@ -29,7 +29,7 @@ Below is the flow diagram of the Logging Module:
 
 # Cassandra Database
 
-As mentioned before, we are using Apache Cassandra DB 2.0.X to store these messages. Cassandra is a high-performance NoSQL-Database. The query language is an SQL look alike called CQL. In a productive system - which creates high traffic - you should run Cassandra on multiple nodes (so called clusters). These nodes could be set at the config file. The config key is: @ZSDN_LOGGING_MODULE_CASSANDRA_URL@
+As mentioned before, we are using Apache Cassandra DB 2.0.X to store these messages. Cassandra is a high-performance NoSQL-Database. The query language is an SQL look alike called CQL. In a productive system - which creates high traffic - you should run Cassandra on multiple nodes (so called clusters). These nodes could be set at the config file. The config key is: ```ZSDN_LOGGING_MODULE_CASSANDRA_URL```
 
 A installation Guide for Debian-based systems can be found here: 
 * http://docs.datastax.com/en/cassandra/2.0/cassandra/install/installDeb_t.html 
@@ -39,9 +39,10 @@ A installation Guide for Debian-based systems can be found here:
 ## Structure
 
 Keyspace: __logging__ Table: __messages__
-| id | messageType | senderType | senderId | timeStamp |
---- | --- | --- | --- | --- 
-|uuid|blob|varint|varint|timestamp|
+
+| id | messageType | senderType | senderId | timeStamp | 
+--- | --- | --- | --- | ---  
+| uuid | blob | varint | varint | timestamp |  
 
 ## How to Start
 
@@ -61,8 +62,8 @@ bin/cqlsh
 
 To insert Data in a fresh Cassandra DB execute the commands below:
 ```sql
-CREATE KEYSPACE IF NOT EXISTS logging WITH REPLICATION = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 };
-CREATE TABLE IF NOT EXISTS logging.messages (id uuid, messageType blob, senderType varint, senderId varint, timeStamp timestamp, PRIMARY KEY (id, timeStamp));
+CREATE KEYSPACE IF NOT EXISTS logging WITH REPLICATION = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 };```<br>```
+CREATE TABLE IF NOT EXISTS logging.messages (id uuid, messageType blob, senderType varint, senderId varint, timeStamp timestamp, PRIMARY KEY (id, timeStamp));```<br>```
 INSERT INTO logging.messages (id, messageType, senderType, senderId, timestamp) VALUES (uuid(), 0x010000000000000000000100, 1, 0, dateOf(now()));
 ```
 
@@ -86,7 +87,10 @@ Shutdown Cassandra:
 sudo service cassandra stop
 ```
 
-To open cqlsh: ```cqlsh```
+To open cqlsh:
+```bash
+cqlsh
+```
 
 To start Tomcat
 ```bash
@@ -118,7 +122,7 @@ JAX-RS provides the base of the REST interface in JAVA while Jersey is a framewo
 ### Dependencies
 
 The following dependencies are included through the projects Maven pom file: asm, gson, cassandra-driver-core, servlet-api, rest-assured, json-schema-validator, junit.
-The only non-maven dependency is jersey-bundle-1.19.jar which is located inside @/RESTAdmin/WebContent/WEB-INF/lib/@ and consist of a bundle of dependencies required for jersey.
+The only non-maven dependency is jersey-bundle-1.19.jar which is located inside ```/RESTAdmin/WebContent/WEB-INF/lib/``` and consist of a bundle of dependencies required for jersey.
 
 As seen above, you don't have to install the cassandra (Java) driver by yourself.
 
@@ -260,7 +264,7 @@ Once you have started (and enabled) the Logging Module, it will connect to the A
 
 ## Cassandra Database
 
-We are using Apache Cassandra DB 2.0.X. Cassandra is a high-performance NoSQL-Database, the query language is an SQL look alike called CQL. A productive system - which creates high traffic - you should run Cassandra on multiple nodes (so called clusters). These nodes could be set in the config file. The config key is: @ZSDN_LOGGING_MODULE_CASSANDRA_URL@
+We are using Apache Cassandra DB 2.0.X. Cassandra is a high-performance NoSQL-Database, the query language is an SQL look alike called CQL. A productive system - which creates high traffic - you should run Cassandra on multiple nodes (so called clusters). These nodes could be set in the config file. The config key is: ```ZSDN_LOGGING_MODULE_CASSANDRA_URL```
 
 To use CQL out of a module, you have to install the driver first!
 
@@ -292,7 +296,7 @@ The following table describes the REST Interface of the REST Admin Module
 
 ## Web GUI
 
-In the REST Admin Module you will find an example implementation for a front end. To get access, just run the REST Admin Module and open the URL @<server url>/RESTAdmin/@ in your Browser.
+In the REST Admin Module you will find an example implementation for a front end. To get access, just run the REST Admin Module and open the URL ```<server url>/RESTAdmin/``` in your Browser.
 
 The Web GUI has three main functions:
 * Logging 
@@ -303,9 +307,9 @@ The Web GUI has three main functions:
 
 Here the user can look at the messages that will be send through the ZMF-Bus as explained before. 
 
-The first field is the @Message Type@ this explains what message that specific message is.
-The second field is the @Sender Type@, which describes the kind of module that has published this message.
-The third field is the @Sender ID@ so you could see which module the message published. 
+The first field is the ```Message Type``` this explains what message that specific message is.
+The second field is the ```Sender Type```, which describes the kind of module that has published this message.
+The third field is the ```Sender ID``` so you could see which module the message published. 
 In the last field you will find the timestamp of the message.
 
 ### Module Administration
