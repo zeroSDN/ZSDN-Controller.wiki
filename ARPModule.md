@@ -68,6 +68,9 @@ The information contained in the packet_ins contains:
 
 **MessageType:** [[REQUEST.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#GetAllDevices]]  
 **Comment:** Initially request all devices to cache them locally in order to answer ARP-requests.  
+
+---
+
 **MessageType:** [[REQUEST.DEVICE_MODULE.GET_DEVICES_BY_FILTER|DeviceModule#GetDevicesByFilter]]  
 **Comment:** Request device by IPv4 address on order to get its MAC address (if [[ARPModule]] does not know about it.)
 
