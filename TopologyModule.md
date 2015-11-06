@@ -8,8 +8,7 @@
 --- | ---
 |*ModuleTypeID (decimal)* |6|
 |*Distribution support* |single instance|
-|*Dependencies* |[[SwitchRegistryModule]]
-[[LinkDiscoveryModule]]|
+|*Dependencies* |[[SwitchRegistryModule]]<br>[[LinkDiscoveryModule]]|
 
 
 &nbsp;
