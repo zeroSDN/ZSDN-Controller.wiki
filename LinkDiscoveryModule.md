@@ -23,9 +23,9 @@ The LinkDiscoveryModule detects and knows all links between switches in the SDN-
 
 The configuration file for this module must define the following variable:
 
-|*Config*|*Type*|*Description*|
---- | --- | ---
-|ZSDN_LINK_DISCOVERY_MODULE_UPDATE_CYCLE|Integer| Frequency of link discovery messages sent to the network (milliseconds). A higher value increases link establish/failure detection rate but may impact performance.|
+**Config variable:** ZSDN_LINK_DISCOVERY_MODULE_UPDATE_CYCLE  
+**Type:** Integer  
+**Description:** Frequency of link discovery messages sent to the network (milliseconds). A higher value increases link establish/failure detection rate but may impact performance.
 
 
 &nbsp;
@@ -44,13 +44,9 @@ Queries all links between switches known to the LinkDiscoveryModule. The Reply c
 | | |
 --- | ---
 | _Request-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REQUEST.LINK_DISCOVERY_MODULE.GET_ALL_SWITCH_LINKS]] |
-| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>```
-message GetAllSwitchLinksRequest {}``` |
+| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetAllSwitchLinksRequest {}``` |
 | _Reply-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REPLY.LINK_DISCOVERY_MODULE.GET_ALL_SWITCH_LINKS]] |
-| _Reply-Payload | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` 
-message GetAllSwitchLinksReply {
-    repeated  SwitchToSwitchLink switch_links = 1;
-}``` |
+| _Reply-Payload | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetAllSwitchLinksReply {```<br>```    repeated  SwitchToSwitchLink switch_links = 1;```<br>```}``` |
 
 ----
 
@@ -63,16 +59,9 @@ Queries all SwitchToSwitchLinks _coming_ from the switch given in the request. I
 | | |
 --- | ---
 | _Request-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REQUEST.LINK_DISCOVERY_MODULE.GET_LINKS_FROM_SWITCH]] |
-| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>```
-message GetLinksFromSwitchRequest {
-    required uint64 switch_dpid = 1;
-}``` |
+| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetLinksFromSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
 | _Reply-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REPLY.LINK_DISCOVERY_MODULE.GET_LINKS_FROM_SWITCH]] |
-| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>```
-message GetLinksFromSwitchReply {
-    required bool switch_exists = 1;
-    repeated SwitchToSwitchLink links_from_switch = 2;
-}``` |
+| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetLinksFromSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch = 2;```<br>```}``` |
 
 ----
 
@@ -88,11 +77,7 @@ message GetLinksToSwitchRequest {
     required uint64 switch_dpid = 1;
 }``` |
 | _Reply-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REPLY.LINK_DISCOVERY_MODULE.GET_LINKS_TO_SWITCH]] |
-| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>```
-message GetLinksToSwitchReply {
-    required bool switch_exists = 1;
-    repeated SwitchToSwitchLink links_to_switch = 2;
-}``` |
+| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetLinksToSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_to_switch = 2;```<br>```}``` |
 
 ----
 
@@ -103,17 +88,9 @@ message GetLinksToSwitchReply {
 Queries all SwitchToSwitchLinks _ending_ at *AND* _coming_ from the switch given in the Request. In other words, this will return all *incoming* AND *outgoing* links of the given switch. If no switch with the given switch_dpid exists, the reply will have the _switchExists_ field set to *false*, and 0 links are returned. If a switch with the given switch_dpid exists, _switchExists_ will be set to *true*, and 0 to n incoming and 0 to n outgoing links are returned.
 
 | _Request-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REQUEST.LINK_DISCOVERY_MODULE.GET_ALL_LINKS_OF_SWITCH]] |
-| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>```
-message GetAllLinksOfSwitchRequest {
-    required uint64 switch_dpid = 1;
-}``` |
+| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetAllLinksOfSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
 | _Reply-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REPLY.LINK_DISCOVERY_MODULE.GET_ALL_LINKS_OF_SWITCH]] |
-| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>```
-message GetAllLinksOfSwitchReply {
-    required bool switch_exists = 1;
-    repeated SwitchToSwitchLink links_from_switch = 2;
-    repeated SwitchToSwitchLink links_to_switch = 3;
-}``` |
+| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetAllLinksOfSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch = 2;```<br>```    repeated SwitchToSwitchLink links_to_switch = 3;```<br>```}``` |
 
 ----
 
@@ -124,18 +101,9 @@ message GetAllLinksOfSwitchReply {
 Queries the LinkDiscoveryModule if there are links between two Switches (Switch_A -> Switch_B and/or Switch_B -> Switch_A). If one or both of the switches do not exist, _both_switches_exist_ will be set to *false*, and 0 links are returned. If both switches exist, 0 to n links from switch a to switch b as well as 0 to n links from switch b to switch a will be returned. Since switches could be connected witch each other by multiple links, the result may contain more than one link in each direction.
 
 | _Request-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REQUEST.LINK_DISCOVERY_MODULE.GET_LINKS_BETWEEN_TWO_SWITCHES]] |
-| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>```
-message GetLinksBetweenTwoSwitchesRequest {
-    required uint64 switch_a_dpid = 1;
-    required uint64 switch_b_dpid = 2;
-}``` |
+| _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetLinksBetweenTwoSwitchesRequest {```<br>```    required uint64 switch_a_dpid = 1;```<br>```    required uint64 switch_b_dpid = 2;```<br>```}``` |
 | _Reply-MessageType_ | [[LinkDiscoveryModule#MessageTypes|REPLY.LINK_DISCOVERY_MODULE.GET_LINKS_BETWEEN_TWO_SWITCHES]] |
-| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>```
-message GetLinksBetweenTwoSwitchesReply {
-    required bool both_switches_exists = 1;
-    repeated SwitchToSwitchLink links_from_switch_a_to_switch_b = 2;
-    repeated SwitchToSwitchLink links_from_switch_b_to_switch_a = 3;
-}``` |
+| _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetLinksBetweenTwoSwitchesReply {```<br>```    required bool both_switches_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch_a_to_switch_b = 2;```<br>```    repeated SwitchToSwitchLink links_from_switch_b_to_switch_a = 3;```<br>```}``` |
 
 ----
 
@@ -148,13 +116,7 @@ message GetLinksBetweenTwoSwitchesReply {
 When a switchLink is added or removed, an event of this type is published.
 
 | _From-MessageType_ | [[LinkDiscoveryModule#MessageTypes|FROM.LINK_DISCOVERY_MODULE.SWITCH_LINK_EVENT.*(ADDED/REMOVED)]] |
-| _From-Payload_ | [[ZSDN_Core-Modules#Container|From-Container]] +<br>```
-message SwitchLinkEvent{
-    oneof SwitchLinkEventType {
-        SwitchToSwitchLink switch_link_added = 1;
-        SwitchToSwitchLink switch_link_removed = 2;
-    }
-}``` |
+| _From-Payload_ | [[ZSDN_Core-Modules#Container|From-Container]] +<br>``` message SwitchLinkEvent{```<br>```    oneof SwitchLinkEventType {```<br>```        SwitchToSwitchLink switch_link_added = 1;```<br>```        SwitchToSwitchLink switch_link_removed = 2;```<br>```    }```<br>```}``` |
 
 
 &nbsp;
@@ -192,7 +154,7 @@ From the info of the payload and the PacketIn message, a link can be figured out
 Further versions may also subscribe to openflow-port-status events sent by switches, which could be used to react very fast to a link down. For now, we wanted a stable, probably slow reacting but reliable solution. 
 
 
-!LinkDiscoveryModule_Sequence.png!
+![ZeroSDN SwitchRegistry main methods](http://alki.square7.de/zsdn/LinkDiscoveryModule_Sequence.png)
 
 ### Subscriptions used (FROM)
 
