@@ -1,0 +1,18 @@
+# ZSDN Additional and Example Modules
+
+## ZSDN C++ Modules
+
+| Name | ModuleTypeID | Summary |
+--- | --- | ---
+| [[ARPModule]]              | 0x0003 HEX <br> 3 decimal | Answers ARP-Requests directly to reduce flooding in the network.                           |
+| [[SimpleForwardingModule]] | 0x0004 HEX <br> 4 decimal | Packets are forwarded to their destinations using PacketOut messages. (Layer 2 forwarding) |
+| [[ForwardingModule]]       | 0x0009 HEX <br> 9 decimal | Installs routes based on layer-2 info(dst-mac). |
+
+## Other Modules
+
+| Name | ModuleTypeID | Summary |
+--- | --- | ---
+| [[Administration_and_Logging_Design|LoggingModule]] | 0x0010 HEX <br> 16 decimal | Logs all zmf pub/sub traffic |
+| [[Administration_and_Logging_Design|RestAdminModule]] | 0x0011 HEX <br> 17 decimal | AAL |
+| Reserved for TeamZero | 0x001* HEX <br> 16-31 decimal | Reserved for TeamZero |
+| Reserved for HPMOM    | 0x002* HEX <br> 32-47 decimal | Reserved for HPMOM |
