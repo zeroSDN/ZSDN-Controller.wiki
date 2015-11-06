@@ -25,7 +25,7 @@ Once you have started (and enabled) the Logging Module, it will connect to the A
 
 Below is the flow diagram of the Logging Module: 
 
-![ZeroSDN SwitchRegistry main methods](http://alki.square7.de/zsdn/FlowDiaLoggingModule.png)
+
 
 # Cassandra Database
 
