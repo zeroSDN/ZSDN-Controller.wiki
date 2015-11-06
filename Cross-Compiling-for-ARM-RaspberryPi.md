@@ -1,8 +1,9 @@
 #  Crosscompiling for ARM-Raspberry Pi 
 
-### Setup on allready :
+### Setup of cross compiling environment:
 
-* run: 
+* run: 17:19:26 
+
 ```bash
 sudo apt-get install git rsync cmake libc6-i386 lib32z1 lib32stdc++6
 mkdir ~/raspberrypi
@@ -12,13 +13,15 @@ cd ~
 echo "export PATH=$PATH:$HOME/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin" >> ~/.bashrc
 source ~/.bashrc
 ```
-* verify the cross-compiler in in the path by running arm-linux-gnueabihf-gcc -v
-* create dir rootfs in the raspberrypi folder
-* copy /lib and /usr from a raspbian wheezy image into the rootfs directory or rsync it from a live pi (see https://raspberrypi.stackexchange.com/a/13138 or https://stackoverflow.com/a/19269715/1944510) (vanilla image might not work as PCAP is missing)
+
+* verify the cross-compiler in in the path by running ```arm-linux-gnueabihf-gcc -v```
+* create dir rootfs in the raspberrypi folder 
+* copy /lib and /usr from a raspbian wheezy image into the rootfs directory or rsync it from a live pi (see https://raspberrypi.stackexchange.com/a/13138 or https://stackoverflow.com/a/19269715/1944510 ) (vanilla image might not work as PCAP is missing)
 * copy the pi.cmake (https://ipvs.informatik.uni-stuttgart.de/redmine/attachments/download/270/pi.cmake) file attached to this article into the raspberrypi directory
 
-If you want to test if the setup works so far you can run 
-```
+If you want to test if the setup works so far you can run
+
+```bash
 git clone https://github.com/jameskbride/cmake-hello-world.git 
 cd cmake-hello-world
 mkdir build
@@ -28,8 +31,9 @@ make
 ```
 
 To verify the compiled binary has the right format, run "file CMakeHelloWorld". The output should be similar to this: 
+
 ```
-17:19:26 zsdn@ubuntu: ~/cmake-hello-world/build $ file CMakeHelloWorld 
+user@server: ~/cmake-hello-world/build $ file CMakeHelloWorld 
 CMakeHelloWorld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.26, BuildID[sha1]=1495242f0dc55f2fe5990fc44a9794b076e4cf0b, not stripped
 ```
 
@@ -41,8 +45,9 @@ So you can either use the init_dependencies.sh script with the -pi flag or run t
 
 For example to cross compile libtins run ./libtins_upgrade.sh -pi 
 you can verify that the created libary has the correct format by checking the shared lib:
+
 ```
-17:49:30 zsdn@ubuntu: ~/zsdn-git/dependencies/lib $ file libtins.so.3.3 
+user@server: ~/zsdn-git/dependencies/lib $ file libtins.so.3.3 
 libtins.so.3.3: ELF 32-bit LSB  shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=30ce2ad7b8879d6ea0cbd256ad44080f297b218c, not stripped
 ```
 
@@ -53,17 +58,17 @@ Make sure that there are no leftovers in your Download folder, as they may mess 
 After all libraries were successfully cross compiled, you can crosscompile the zmf and commons libraries. 
 to crosscompile zmf use the build-zmf-pi.sh script. The unittest compilation will fail atm as the toolfile wont be passed to the cmake of the UT's, but libzmf.so will be build regardless. Check if everything worked by running 
 ```
-18:08:52 zsdn@ubuntu: ~/zsdn-git/dependencies/lib $ file libzmf.so 
+user@server: ~/zsdn-git/dependencies/lib $ file libzmf.so 
 libzmf.so: ELF 32-bit LSB  shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=86187269e263d29ce60439be2fda34528fb79995, not stripped
 ```
 
-to build the commons lib, run build-commons-pi.sh. As for zmf, the unittests will also fail.
+To build the commons lib, run build-commons-pi.sh. As for zmf, the unittests will also fail.
 
 Now the modules can be build by running the build-all-modules-pi.sh script.
 
 Checking the executable binaries should show something like this: 
 ``` 
-18:13:39 zsdn@ubuntu: ~/zsdn-git/modules/SwitchAdapter/build $ file SwitchAdapter 
+user@server: ~/zsdn-git/modules/SwitchAdapter/build $ file SwitchAdapter 
 SwitchAdapter: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.26, BuildID[sha1]=0eac8fd16c33eb3e82748d12a5d59abcac00a403, not stripped
 ```
 
