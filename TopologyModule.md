@@ -39,9 +39,9 @@ Queries the latest consistent topology from the TopologyModule.
 
 | | |
 --- | ---
-| _Request-MessageType_ | [[TopologyModule#MessageTypes|REQUEST.TOPOLOGY_MODULE.GET_TOPOLOGY]] |
+| _Request-MessageType_ | [[REQUEST.TOPOLOGY_MODULE.GET_TOPOLOGY|TopologyModule#MessageTypes]] |
 | _Request-Payload_ | [[ZSDN_Core-Modules#Container|Request-Container]] +<br>``` message GetTopologyRequest {}```|
-| _Reply-MessageType_ | [[TopologyModule#MessageTypes|REPLY.TOPOLOGY_MODULE.GET_TOPOLOGY]] |
+| _Reply-MessageType_ | [[REPLY.TOPOLOGY_MODULE.GET_TOPOLOGY|TopologyModule#MessageTypes]] |
 | _Reply-Payload_ | [[ZSDN_Core-Modules#Container|Reply-Container]] +<br>``` message GetTopologyReply {```<br>```    required Topology topology = 1;```<br>```}``` |
 
 ----
@@ -56,7 +56,7 @@ This event is published when an updated consistent topology is available, which 
  
 | | |
 --- | ---
-| _From-MessageType_ | [[TopologyModule#MessageTypes|FROM.TOPOLOGY_MODULE.TOPOLOGY_CHANGED_EVENT]] |
+| _From-MessageType_ | [[FROM.TOPOLOGY_MODULE.TOPOLOGY_CHANGED_EVENT|TopologyModule#MessageTypes]] |
 | _From-Payload_ | [[From-Container|ZSDN_Core-Modules#Container]] +<br>``` message TopologyChangedEvent{```<br>```   required Topology topology = 1;```<br>```}``` |
 
 
@@ -93,12 +93,12 @@ The TopologyModule ensures that it will only publish a stable (hence valid) Topo
 
 ---
 
-**MessageType:** [[LinkDiscoveryModule#SwitchLinkEvent|FROM.LINK_DISCOVERY_MODULE.SWITCH_LINK_EVENT.*]]  
+**MessageType:** [[FROM.LINK_DISCOVERY_MODULE.SWITCH_LINK_EVENT.*|LinkDiscoveryModule#SwitchLinkEvent]]  
 **Comment:** Update topology based on link events.  
 
 ---
 
-**MessageType:** [[SwitchRegistryModule#SwitchEvent|FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*]]  
+**MessageType:** [[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*|SwitchRegistryModule#SwitchEvent]]  
 **Comment:** Update topology based on switch events.  
 
 ---
