@@ -12,7 +12,7 @@
 
 | Name | ModuleTypeID | Summary |
 --- | --- | ---
-| [[LoggingModule|Administration_and_Logging_Design]] | 0x0010 HEX <br> 16 decimal | Logs all zmf pub/sub traffic |
-| [[RestAdminModule|Administration_and_Logging_Design]] | 0x0011 HEX <br> 17 decimal | AAL |
+| [[LoggingModule|Administration_and_Logging]] | 0x0010 HEX <br> 16 decimal | Logs all zmf pub/sub traffic |
+| [[RestAdminModule|Administration_and_Logging]] | 0x0011 HEX <br> 17 decimal | AAL |
 | Reserved for TeamZero | 0x001* HEX <br> 16-31 decimal | Reserved for TeamZero |
 | Reserved for HPMOM    | 0x002* HEX <br> 32-47 decimal | Reserved for HPMOM |
