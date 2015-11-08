@@ -8,12 +8,12 @@ This protobuffer definition contains data types shared by multiple modules handl
 Simple representation of a specific port of a specific switch.
 switch_dpid = datapathID = switchID = instanceID of a switchAdapter.
  
-<pre>
+```
 message AttachmentPoint{
     required uint64 switch_dpid = 1;
     required uint32 switch_port = 2;
 }
-</pre>
+```
 
 ## PortSpecs
 
