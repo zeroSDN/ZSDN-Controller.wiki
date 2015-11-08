@@ -75,7 +75,7 @@ Queries all devices matching the filters provided in the request. A device has t
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_DEVICES_BY_FILTER | DeviceModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br> ```message GetDevicesByFilterRequest {```<br>```    optional uint64 MAC_address_filter = 1;```<br>```    optional uint32 IPv4_address_filter = 2;```<br>```    optional bytes IPv6_address_filter = 3; // 16 bytes```<br>```    optional uint64 max_millis_since_last_seen_filter = 4;```<br>```    optional uint64 switch_dpid_filter = 5;```<br>```    optional AttachmentPoint attachment_point_filter = 6;```<br>```}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br> ```message GetDevicesByFilterRequest {```<br>```    optional uint64 MAC_address_filter = 1;```<br>```    optional uint32 IPv4_address_filter = 2;```<br>```    optional bytes IPv6_address_filter = 3; // 16 bytes```<br>```    optional uint64 max_millis_since_last_seen_filter = 4;```<br>```    optional uint64 switch_dpid_filter = 5;```<br>```    optional AttachmentPoint attachment_point_filter = 6;```<br>```}``` |
 | _Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_DEVICES_BY_FILTER|DeviceModule#MessageTypes]]|
 | _Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#Container]] +<br>```message GetDevicesByFilterReply {```<br>```    repeated  Device device = 1;```<br>```}``` |
 
