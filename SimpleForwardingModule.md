@@ -6,9 +6,9 @@
 
 | ModuleTypeID (hex) | 0x0004 |
 --- | ---
-| **ModuleTypeID (decimal)** | **4** |
-| **Distribution support** | **multiple, load-balancing instances** |
-| **Dependencies** | **[[DeviceModule]]** |
+| *ModuleTypeID (decimal)* | 4 |
+| *Distribution support* | multiple, load-balancing instances |
+| *Dependencies* | [[DeviceModule]] |
 
 &nbsp;
 
