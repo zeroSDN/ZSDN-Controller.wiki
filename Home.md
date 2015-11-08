@@ -78,7 +78,7 @@ See __[[Crosscompiling_for_ARMRaspberry_Pi|Cross Compiling for ARM RaspberryPi]]
 
 # Quick Start
 
-We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under /util/StartUpSelector
+We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under "util/startup-selector/target".
 Once the program is started you should see the UI with the following functions:
 
 
@@ -88,7 +88,7 @@ Once the program is started you should see the UI with the following functions:
 Here you can specify a path to a folder from which then all executables of ZSDN Modules are loaded into the application recursively (lists also modules in subdirectories).
 
 *2. _Add_*
-If you click the button 'add' you also have the possibility to add another module to the list manually. You need to add the additional information on your own. For details see also how to edit an existing module.
+If you click the button 'add' you also have the possibility to add another module to the list manually. You need to add the additional information, e.g. path to the module, on your own. For details see also how to edit an existing module.
 
 
 ![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/start2.png)
@@ -120,7 +120,14 @@ This shuts down the selected module. You should see a message in the output area
 *_Saving the list_*
 Additionally you can save the current module list over the _File_ menu on top. It will be saved as an xml file which can be loaded again the next time you start the application.
 
-We provide a default list containing all currently available core modules with their configurations named exampleSet.xml.
+*_How to create a set_*
+* Click on "Load Modules" and select a directory containing the modules.
+* Then select the modules in the module list on the left side.
+* Click on "edit"
+** You need to select a config file in order to run a module. We provide a example config file under "/examples/example-configs/zmf_module.config"
+** If needed, also add parameters seperated by a blank (e.g. for SwitchAdapter "1.3 6633" for OpenFlow version and port)
+* If you selected a config file and possible parameters, you now can start the module
+* You can also save the created module list by clicking on "File" at the menu bar. You then can save it as a .xml file
 
 # Working With ZSDN
 
