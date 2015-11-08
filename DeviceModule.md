@@ -45,9 +45,9 @@ Query all Devices known to the DeviceModule. Reply can contain 0 or more devices
 | | |
 --- | --- | ---
 | _Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN_Core-Modules#container]] +<br>```message GetAllDevicesRequest {}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br>```message GetAllDevicesRequest {}``` |
 | _Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_ALL_DEVICES|DeviceModule#MessageTypes]] |
-| _Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#container]] + <br>```message GetAllDevicesReply {```<br>```    repeated  Device devices = 1; ```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] + <br>```message GetAllDevicesReply {```<br>```    repeated  Device devices = 1; ```<br>```}``` |
 
 ----
 
@@ -60,9 +60,9 @@ Query for a single device. Request must contain MAC address of target device. Re
 | | |
 --- | ---
 | _Request-MessageType_ |[[REQUEST.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
-| _Request-Payload_ |[[Request-Container|ZSDN_Core-Modules#container]] +<br>```message GetDeviceByMACaddressRequest{```<br>```    required uint64 mac_address_of_device = 1;```<br>```}```|
+| _Request-Payload_ |[[Request-Container|ZSDN-Core-Modules#container]] +<br>```message GetDeviceByMACaddressRequest{```<br>```    required uint64 mac_address_of_device = 1;```<br>```}```|
 | _Reply-MessageType_ |[[REPLY.DEVICE_MODULE.GET_DEVICE_BY_MAC_ADDRESS|DeviceModule#MessageTypes]]|
-| _Reply-Payload_ |[[Reply-Container|ZSDN_Core-Modules#container]] +<br>```message GetDeviceByMACaddressReply {```<br>```    optional  Device device = 1;```<br>```}```|
+| _Reply-Payload_ |[[Reply-Container|ZSDN-Core-Modules#container]] +<br>```message GetDeviceByMACaddressReply {```<br>```    optional  Device device = 1;```<br>```}```|
 
 ----
 
@@ -77,7 +77,7 @@ Queries all devices matching the filters provided in the request. A device has t
 | _Request-MessageType_ | [[REQUEST.DEVICE_MODULE.GET_DEVICES_BY_FILTER | DeviceModule#MessageTypes]] |
 | _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br> ```message GetDevicesByFilterRequest {```<br>```    optional uint64 MAC_address_filter = 1;```<br>```    optional uint32 IPv4_address_filter = 2;```<br>```    optional bytes IPv6_address_filter = 3; // 16 bytes```<br>```    optional uint64 max_millis_since_last_seen_filter = 4;```<br>```    optional uint64 switch_dpid_filter = 5;```<br>```    optional AttachmentPoint attachment_point_filter = 6;```<br>```}``` |
 | _Reply-MessageType_ | [[REPLY.DEVICE_MODULE.GET_DEVICES_BY_FILTER|DeviceModule#MessageTypes]]|
-| _Reply-Payload_ | [[Reply-Container|ZSDN_Core-Modules#container]] +<br>```message GetDevicesByFilterReply {```<br>```    repeated  Device device = 1;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] +<br>```message GetDevicesByFilterReply {```<br>```    repeated  Device device = 1;```<br>```}``` |
 
 ----
 
@@ -92,7 +92,7 @@ When a device is added, removed, or changed one of its attributes, an event of t
 | | |
 --- | ---
 | _From-MessageType_ |[[FROM.DEVICE_MODULE.DEVICE_EVENT.*(ADDED/REMOVED/CHANGED)|DeviceModule#MessageTypes]]|
-| _From-Payload_ |[[From-Container|ZSDN_Core-Modules#container]] +<br>```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        Device device_added = 1;```<br>```        Device device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        Device device_before = 1;```<br>```        required Device device_now = 2;```<br>```    }```<br>```}```|
+| _From-Payload_ |[[From-Container|ZSDN-Core-Modules#container]] +<br>```message DeviceEvent{```<br>```    oneof DeviceEventType {```<br>```        Device device_added = 1;```<br>```        Device device_removed = 2;```<br>```        DeviceChanged device_changed = 3;```<br>```    }```<br>```    message DeviceChanged {```<br>```        Device device_before = 1;```<br>```        required Device device_now = 2;```<br>```    }```<br>```}```|
 
 
 &nbsp;
