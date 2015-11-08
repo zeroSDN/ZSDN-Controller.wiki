@@ -44,7 +44,7 @@ message Device {
     repeated uint32 IPv4_address = 2;
     repeated bytes IPv6_address = 3; // 16 bytes per address
     required uint64 millis_since_last_seen = 4;
-    required <notextile></notextile>"AttachmentPoint":https://ipvs.informatik.uni-stuttgart.de/redmine/projects/zerosdn/wiki/CommonTopology#AttachmentPoint attachment_point = 5;
+    required [[AttachmentPoint|CommonTopology#attachmentpoint]] attachment_point = 5;
     repeated <notextile></notextile>"AttachmentPoint":https://ipvs.informatik.uni-stuttgart.de/redmine/projects/zerosdn/wiki/CommonTopology#AttachmentPoint additional_attachment_points = 6;
 }
 </pre>
