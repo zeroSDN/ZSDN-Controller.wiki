@@ -124,8 +124,8 @@ Additionally you can save the current module list over the _File_ menu on top. I
 * Click on "Load Modules" and select a directory containing the modules.
 * Then select the modules in the module list on the left side.
 * Click on "edit"
-** You need to select a config file in order to run a module. We provide a example config file under "/examples/example-configs/zmf_module.config"
-** If needed, also add parameters seperated by a blank (e.g. for SwitchAdapter "1.3 6633" for OpenFlow version and port)
+ * You need to select a config file in order to run a module. We provide a example config file under "/examples/example-configs/zmf_module.config"
+ * If needed, also add parameters seperated by a blank (e.g. for SwitchAdapter "1.3 6633" for OpenFlow version and port)
 * If you selected a config file and possible parameters, you now can start the module
 * You can also save the created module list by clicking on "File" at the menu bar. You then can save it as a .xml file
 
