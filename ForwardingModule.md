@@ -7,9 +7,9 @@
 
 | ModuleTypeID (hex) | 0x0009 |
 --- | ---
-| **ModuleTypeID (decimal)** | **9** |
-| **Distribution support** | **multiple, load-balancing instances** |
-| **Dependencies** | **[[TopologyModule]] <br> [[DeviceModule]]** |
+| *ModuleTypeID (decimal)* | 9 |
+| *Distribution support* | multiple, load-balancing instances |
+| *Dependencies* | [[TopologyModule]] <br> [[DeviceModule]] |
 
 &nbsp;
 
