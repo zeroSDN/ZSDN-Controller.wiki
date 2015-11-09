@@ -73,7 +73,7 @@ Make sure that there are no leftovers in your Download folder, as they may mess 
 ### Build ZSDN
 
 After all libraries were successfully cross compiled, you can cross compile the ZMF and commons libraries. 
-to cross compile ZMF use the build-zmf-pi.sh script. The unittest compilation will fail atm as the tool file wont be passed to the cmake of the UT's, but libzmf.so will be build regardless. Check if everything worked by running 
+to cross compile ZMF use the build-zmf-pi.sh script. The unittest compilation will fail atm as the tool file won't be passed to the cmake of the UT's, but libzmf.so will be build regardless. Check if everything worked by running 
 ```
 user@server: ~/zsdn-git/dependencies/lib $ file libzmf.so 
 libzmf.so: ELF 32-bit LSB  shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=86187269e263d29ce60439be2fda34528fb79995, not stripped
