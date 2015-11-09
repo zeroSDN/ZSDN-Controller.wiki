@@ -17,7 +17,24 @@ source ~/.bashrc
 * verify the cross-compiler in in the path by running ```arm-linux-gnueabihf-gcc -v```
 * create dir rootfs in the raspberrypi folder 
 * copy /lib and /usr from a raspbian wheezy image into the rootfs directory or rsync it from a live pi (see https://raspberrypi.stackexchange.com/a/13138 or https://stackoverflow.com/a/19269715/1944510 ) (vanilla image might not work as PCAP is missing)
-* copy the pi.cmake (https://ipvs.informatik.uni-stuttgart.de/redmine/attachments/download/270/pi.cmake) file attached to this article into the raspberrypi directory
+
+### Pi Cmake
+copy the following code and save it as a pi.cmake file into the raspberrypi directory
+```
+SET(CMAKE_SYSTEM_NAME Linux)
+SET(CMAKE_SYSTEM_VERSION 1)
+
+set(CMAKE_SYSROOT $ENV{HOME}/raspberrypi/rootfs)
+SET(CMAKE_FIND_ROOT_PATH $ENV{HOME}/raspberrypi/rootfs)
+
+SET(CMAKE_C_COMPILER $ENV{HOME}/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-gcc)
+SET(CMAKE_CXX_COMPILER $ENV{HOME}/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+```
 
 If you want to test if the setup works so far you can run
 
