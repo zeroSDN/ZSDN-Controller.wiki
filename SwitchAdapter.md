@@ -26,26 +26,11 @@ Note: as the instanceId of a SwitchAdapter is equal to the SwitchId, the creatio
 
 The configuration file for this module must define the following variables:
 
-
-----
-
-**Config variable:** ZSDN_SWITCH_ADAPTER_PACKET_IN_MULTICAST_GROUPS  
-**Type:** Integer  
-**Description:** SwitchAdapters will evenly distribute their packetIns to each multicast group(see [SwitchAdapter#MulticastGroups]. This allows for load balancing (each PacketIn consumer module can subscribe to one or more multicast-groups). There can be 1,256 multicast groups.
-
-----
-
-**Config variable:** ZSDN_SWITCH_ADAPTER_FLUSH_STREAM_AFTER_EVERY_MESSAGE  
-**Type:** Boolean  
-**Description:** If true, the socket to the switches is flushed after every message. may decrease performance but may decrease latency and avoid stuck messages (not enough to auto-flush, remains in buffer indefinitely)
-
-----
-
-**Config variable:** ZSDN_SWITCH_ADAPTER_EXPERIMENTAL_FAST_TOPIC_GENERATION  
-**Type:** Boolean  
-**Description:** If true, the, Switch will use a faster, but untested topic generation method. Should be set false by default.
-
-----
+|Config|Type|Description|
+--- | --- | ---
+|ZSDN_SWITCH_ADAPTER_PACKET_IN<br>_MULTICAST_GROUPS|Integer| SwitchAdapters will evenly distribute their packetIns to each multicast group(see [SwitchAdapter#MulticastGroups]. This allows for load balancing (each PacketIn consumer module can subscribe to one or more multicast-groups). There can be [1,256] multicast groups.|
+|ZSDN_SWITCH_ADAPTER_FLUSH_STREAM<br>_AFTER_EVERY_MESSAGE|Boolean|if true, the socket to the switches is flushed after every message. may decrease performance but may decrease latency and avoid stuck messages (not enough to auto-flush, remains in buffer indefinitely) |
+|ZSDN_SWITCH_ADAPTER_EXPERIMENTAL_<br>FAST_TOPIC_GENERATION|Boolean|if true, the, Switch will use a faster, but untested topic generation method. Should be set false by default. |
 
 &nbsp;
 
@@ -55,27 +40,11 @@ The configuration file for this module must define the following variables:
 
 This enables batch processing of openFlow actions. All openFlow messages contained in the request will be sequentially executed as if they were received by the publish/subscribe api. This allows guaranteed and uninfluenced in-order delivery of the contained messages.
 
-##### Request-MessageType
-<sub>[[REQUEST.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]</sub>
-
-##### Request-Payload
-<sub>[[Request-Container|ZSDN-Modules#container]] + </sub>
-```protobuf
-message HandleOpenflowMessagesRequest {}
-```
-
-##### Reply-MessageType
-<sub>[[REPLY.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]</sub>
-
-##### Reply-Payload
-<sub>[[Reply-Container|ZSDN-Modules#container]] +</sub>
-```protobuf
-message HandleOpenflowMessagesReply {
-    repeated bytes open_flow_message = 1;
-}
-``` 
-
-----
+|Request-MessageType|[[REQUEST.SWITCH_ADAPTER.OPENFLOW.<br>HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]|
+--- | ---
+|Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message HandleOpenflowMessagesRequest {}```|
+|__Reply-MessageType__|[[REPLY.SWITCH_ADAPTER.OPENFLOW.<br>HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]|
+|Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] +<br>```message HandleOpenflowMessagesReply { ```<br>```    repeated bytes open_flow_message = 1;```<br>```}```|
 
 # Publishes Events (FROM)
 
@@ -85,13 +54,9 @@ Any OpenFlow message the SwitchAdapter receives from the actual switch (with the
 
 *IMPORTANT: The OpenFlow frame is published as-is, do not use protobuffers to parse Messages sent to this MessageType.* 
 
-##### From-MessageTyp
-<sub>[[FROM.SWITCH_ADAPTER.OPENFLOW.*|SwitchAdapter#MessageTypes]]</sub>
-
-##### From-Payload
-<sub>raw OpenFlow frame</sub>
-
-&nbsp;
+|From-MessageType|[[FROM.SWITCH_ADAPTER.OPENFLOW.*|SwitchAdapter#MessageTypes]]|
+--- | ---
+|From-Payload| _raw OpenFlow frame_|
 
 # Listens to Events (TO)
 
@@ -101,12 +66,9 @@ The SwitchAdapter will forward any messages received for this MessageType (with 
 
 *IMPORTANT: The payload has to be a raw OpenFlow frame - do not use protobuf to serialize Messages sent to this MessageType.* 
 
-##### To-MessageType:
-<sub>[[TO.SWITCH_ADAPTER.SWITCH_INSTANCE(switchID).OPENFLOW.*|SwitchAdapter#MessageTypes]]</sub>
-
-##### To-Payload:
-<sub>raw OpenFlow frame</sub>
-
+|To-MessageType|[[TO.SWITCH_ADAPTER.<br>SWITCH_INSTANCE(switchID).OPENFLOW.*|SwitchAdapter#MessageTypes]]|
+--- | ---
+|To-Payload| _raw OpenFlow frame_|
 
 &nbsp;
 
