@@ -1,4 +1,4 @@
-_*Welcome to the ZeroSDN wiki!*_
+__**Welcome to the ZeroSDN wiki!**__
 
 # What is ZSDN?
 
