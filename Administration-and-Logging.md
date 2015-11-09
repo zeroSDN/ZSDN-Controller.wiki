@@ -202,7 +202,7 @@ JSON structure for _Module Administration_
 
 ## Topology View
 
-The _Topology View _ will allow you a global view on the network. The links between the nodes will change the color from black to red, depending on the load.
+The _Topology View_ will allow you a global view on the network. The links between the nodes will change the color from black to red, depending on the load.
 
 JSON structure for _Topology View_
 <pre>
