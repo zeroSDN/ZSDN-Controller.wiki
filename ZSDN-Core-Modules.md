@@ -12,7 +12,7 @@
 ## Other Modules
 
 | Name | ModuleTypeID | Summary |
---- | --- | ---
+--- | --- | --- | ---
 | [[LoggingModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module]] | 0x0010 | Logs all zmf pub/sub traffic |
 | [[RestAdminModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#java-rest-admin-module-restadmin]] | 0x0011 | REST Interface and Web UI|
 | [[ARPModule]]              | 0x0003 | Answers ARP-Requests directly to reduce flooding in the network.                           |
