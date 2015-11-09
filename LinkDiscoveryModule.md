@@ -139,10 +139,10 @@ For a detailed list of all supported topics, see the [[LinkDiscoveryModule.topic
 
 ## Implementation Details
 
-Regularily (Once a second default, but configurable) send out custom-packets (Currently uses custom packets with the custom ethertype 0x511, LLDP implementation pending) to all switches, all ports. obtain all switches from SwitchRegistryModule, and subscribe for changesEvents of switches. 
+Regularly (Once a second default, but configurable) send out custom-packets (Currently uses custom packets with the custom ethertype 0x511, LLDP implementation pending) to all switches, all ports. obtain all switches from SwitchRegistryModule, and subscribe for changesEvents of switches. 
 
 
-The packet contains custom payload (prefer protobuffer over custom binary format. containing uinque ID, senderAttachmentPoint, timestamp (can optionally use to measure latency)
+The packet contains custom payload (prefer protobuffer over custom binary format. containing unique ID, senderAttachmentPoint, timestamp (can optionally use to measure latency)
 create LinkDiscoveryModuleInternal.proto, importing CommonTopology.proto,
 
 this has a message, e.g.
@@ -158,7 +158,7 @@ message LinkDiscoveryMessage {
 
 
 Switches will send it back to controller.
-From the info of the payload and the PacketIn message, a link can be figured out. Sends Linkchangeevents accordingly if new results differ from old results. Doesn't immediatly assume a link to be down but declares it down after x unsuccessful tries. 
+From the info of the payload and the PacketIn message, a link can be figured out. Sends Linkchangeevents accordingly if new results differ from old results. Doesn't immediately assume a link to be down but declares it down after x unsuccessful tries. 
 Further versions may also subscribe to openflow-port-status events sent by switches, which could be used to react very fast to a link down. For now, we wanted a stable, probably slow reacting but reliable solution. 
 
 
