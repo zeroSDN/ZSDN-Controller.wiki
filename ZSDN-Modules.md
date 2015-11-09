@@ -105,27 +105,27 @@ Since creating topics like this is not exactly intuitive, the factories generate
 In C++, creating a MessageType looks like this:
 
 ```c++
- MessageType t = TO().module_a().build();
+ModuleATopics<MessageType> moduleATopics;
+ MessageType t = moduleATopics.to().module_a().build();
 ```
 
 which is equivalent of manually building a MessageType like this, if you want to do it manually:
 
 ```
+ModuleATopics<MessageType> moduleATopics;
  MessageType t;
- t.AppendMatch8(0x01);
- t.AppendMatch16(0x0009);
+ moduleATopics.append<uint8_t>(0x01);
+ moduleATopics.append<uint16_t>(0x0009);
 ```
 
 Topic definition is strictly hierarchical. On layer 0 (no indendation) top level topics are declared.
 These are:
 
 ```
- - GENERAL : TODO
  - TO      : Top level topic for all Messages to modules.                       (0x01 -> 1 byte)
  - FROM    : Top level topic for all Messages from modules.                     (0x02 -> 1 byte)
  - REQUEST : All requests a module supports                                     (0x03 -> 1 byte)
  - REPLY   : All reply topics the Module can send back for an incoming request.	(0x04 -> 1 byte)
- - SYSTEM  : TODO
 ```
 
 On the second layer of these types, the name of the module together with its module-type-ID is written in hexadecimal notation.
@@ -135,8 +135,10 @@ since each module type has a unique ID.
 
 ## Data types
 
-It is VERY IMPORTANT to write the numbers in hexadecimal notation -
+For the definitions present in the .topics file of each module, it is VERY IMPORTANT to write the numbers in hexadecimal notation -
 When the code is generated, the number of digits will determine the datatype for this topic part.
+
+### Constants
 
 | Notation | interpreted as | 
 --- | ---
@@ -145,6 +147,8 @@ When the code is generated, the number of digits will determine the datatype for
 | 0x00000000           |  constant uint32_t 	(int) |
 | 0x0000000000000000   |  constant uint64_t 	(long) |
  
+### Wildcards
+
 If, instead of a constant, a variable should be set at a certain point, simply replace a concrete value by question marks:
  
 | Notation | interpreted as |
@@ -154,25 +158,47 @@ If, instead of a constant, a variable should be set at a certain point, simply r
 | 0x????????             | variable uint32_t 	(int) |
 | 0x????????????????     | variable uint64_t 	(long) |
 
-This allows, just for example, the adressing of a specific switch:
+### Default values
+For a wildcard entry, a default value can be set. this can be done like this:
+
+```properties
+TO = 0x01
+	EXAMPLE_MODULE_A = 0x0009
+		SOME_EVENT = 0x?? default=0x42
+```
+
+This will add the option to build the topic using both wildcard, and the given default value:
+
+```c++
+ModuleATopics<MessageType> moduleATopics;
+ MessageType default = moduleATopics.to().example_module_a().some_event_default().build();
+ MessageType custom  = moduleATopics.to().example_module_a().some_event(123).build();
+```
+
+### Example
+
+Adressing of a specific switch:
  
-```java
- MessageType toSwitch = TO().switchadapter().switchId(42).openflow().packetOut().build();
+```c++
+SwitchAdapterTopics<MessageType> swTopics;
+MessageType toSwitch = swTopics.to().switchadapter().switchId(42).openflow().packetOut().build();
 ```
 
 You can also stop at any point in the factory and create a MessageType. instead of doing this:
 
-```java
- MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().IPv4().TCP().build();
+```c++
+ MessageType tcpPacketIns = swTopics.from().switchadapter().openflow().packet_in().multicast_group_default().ipv4().TCP().build();
 ```
 
 You can also simply do this:
 
 ```java
- MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().build();
+ MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().multicast_group_default().ipv4().build();
 ```
 
-which means that you will receive all packet-in messages, not only those of type IPv4+TCP.
+which means that your module will receive all packet-in messages, not only those of type IPv4+TCP.
+
+
 
 ## Comparing MessageTypes
 
