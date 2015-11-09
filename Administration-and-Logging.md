@@ -125,14 +125,49 @@ http://localhost:8080/RESTAdmin/
 
 The REST Admin Module provides a REST Interface. If the user doesn’t want to use the implemented front end, the user can create his own and use the REST Interface of the REST Admin Module.
 
-| Name | Type | URL | Result |
---- | --- | --- | ---
-| Logging | GET | rest/messages | All logging messages |
-| Logging filtered by starttime and endtime | GET | rest/messages/filtered?starttime={time}&endtime={endtime} | Messages filtered by time |
-| Module registry | GET | rest/modules/ | All modules with status |
-| Single Module registry | GET | rest/modules?id={ModuleID}|Module with status |
-| StartStop | PUT | rest/modules/control?id={ModuleID}&action={enable/disable/stop} | |
-| Topology | GET | rest/topo | Topology as JSON |
+
+GET requests:
+
+---
+
+**Name:** Logging  
+**URL:** rest/messages  
+**Result:** All logging messages  
+
+---
+
+**Name:** Logging filtered by starttime and endtime  
+**URL:** rest/messages/filtered?starttime={time}&endtime={endtime}  
+**Result:** Messages filtered by time  
+
+---
+
+**Name:** Module registry  
+**URL:** rest/modules/  
+**Result:** All modules with status  
+
+---
+
+**Name:** Single Module registry  
+**URL:** rest/modules?id={ModuleID}  
+**Result:** Module with status  
+
+---
+
+**Name:** Topology  
+**URL:** rest/topo  
+**Result:** Topology as JSON  
+
+---
+
+PUT requests:
+
+---
+
+**Name:** StartStop  
+**URL:** rest/modules/control?id={ModuleID}&action={enable/disable/stop}  
+
+---
 
 Therefore the REST Interface itself can be separated into the following three classes: RESTModules, RESTMessages, RESTTopology.
 The main application logic itself is inside the AdminModule class, which extends the JMF AbstractModule class and allows access to the functions of the JMF. An instance managing class called ZMFmanager controls the creation and initialization of the AdminModule, as the application is a servlet and cannot be started in the regular way (main method).
