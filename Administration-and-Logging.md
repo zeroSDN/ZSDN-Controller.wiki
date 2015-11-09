@@ -121,7 +121,8 @@ As seen above, you don't have to install the Cassandra (Java) driver by yourself
 
 ## Usage
 
-The REST Admin Module is a WAR file and can be deployed on a tomcat server. Once correctly deployed, it starts automatically and can be accessed at
+The REST Admin Module is a WAR file and can be deployed on a tomcat server. It has been used and tested on tomcat 7 but you might be able to run it on a different version.
+Once correctly deployed, it starts automatically and can be accessed at
 http://localhost:8080/RESTAdmin/
 
 ## REST Interface
