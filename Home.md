@@ -79,7 +79,7 @@ In the picture above you can see the windows that appears if you want to edit ex
 * _Module Name_: The name the module should carry, for example 'SwitchAdapter'.
 * _Description_: Here you may add a description of this module that is displayed in the tool afterwards.
 * _Path_: The path to the folder containing the compiled executable of the module. If you add modules via 'Load Modules', this is filled in automatically.
-* _Config File_: Every modules needs a config text file which contains the specified configuration the module should be started with. You can find a default config file under /examples/example-configs/zmf_module.config.
+* _Config File_: Every modules needs a config text file which contains the specified configuration the module should be started with. You can find a default config file under "/ZSDN-Controller/config/default.config".
 * _Additional Parameters_: Your module may need to be started with some additional parameters. You can add theme here, each separated by ' '(space). If you wish no additional parameters, you can leave this field empty.
 
 *4. _Remove_*  
