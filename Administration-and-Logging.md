@@ -141,6 +141,8 @@ The main application logic itself is inside the AdminModule class, which extends
 
 In the REST Admin Module you will find an example implementation for a web UI. To get access, just run the REST Admin Module and open the URL <server-url>/RESTAdmin/ in your Browser.
 
+The Web UI is written in HTML5 and JavaScript. [AngularJS](https://angularjs.org/) is used to create the tables and send http requests. These requests will be send to the REST Interface of the Java Administration Module. [D3.js](http://d3js.org/) is used to create the topo tree. 
+
 The web UI has three main functions:
 * Logging
 * Module Administration
@@ -154,9 +156,9 @@ The second field is the _Sender Type_, which describes the kind of module that h
 The third field is the _Sender ID_ so you could see which module the message has published. 
 In the last field you will find the _timestamp_ of the message.
 
-The _Logging_ tab is a web page, using HTML 5 and JavaScript which allows displaying and filtering of logged messages. AngularJS is used to create the table and send http requests. These requests will be send to the REST Interface of the Java Administration Module.
 The data in the response is a JSON object which has the following structure:
 
+JSON structure for _Logging_
 <pre>
 { 
     {
@@ -180,7 +182,7 @@ The data in the response is a JSON object which has the following structure:
 According to our module life cycle, not every module that is started once is also enabled. The _Module Administration_ can give you an overview, which module is started and/or enabled. If a module is only started - but not enabled - the user can enable the module here. Also the user can disable a module or stop it. 
 Please notice: you can't restart a module that is stopped via the Web GUI.
 
-Sample JSON for modules:
+JSON structure for _Module Administration_
 <pre>
 [
 	{
@@ -202,7 +204,7 @@ Sample JSON for modules:
 
 The _Topology View _ will allow you a global view on the network. The links between the nodes will change the color from black to red, depending on the load.
 
-Sample JSON for Topology View:
+JSON structure for _Topology View_
 <pre>
 {
 	"nodes" : [{
