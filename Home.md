@@ -41,7 +41,7 @@ An overview of the existing modules can be found here: [[ZSDN Modules]]
  * sudo apt-get install git
 
 * Clone Git Repository
- * git clone https://github.com/zeroSDN/ZSDN-Controller/
+ * git clone https://github.com/zeroSDN/ZSDN-Controller.git
 
 
 ## Setup
