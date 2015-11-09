@@ -13,11 +13,11 @@
 
 | Name | ModuleTypeID | Summary |
 --- | --- | --- | ---
-| [[LoggingModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module]] | 0x0010 | Logs all zmf pub/sub traffic |
-| [[RestAdminModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#java-rest-admin-module-restadmin]] | 0x0011 | REST Interface and Web UI|
 | [[ARPModule]]              | 0x0003 | Answers ARP-Requests directly to reduce flooding in the network.                           |
 | [[SimpleForwardingModule]] | 0x0004 | Packets are forwarded to their destinations using PacketOut messages. (Layer 2 forwarding) |
 | [[ForwardingModule]]       | 0x0009 | Installs routes based on layer-2 info(dst-mac). |
+| [[LoggingModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module]] | 0x0010 | Logs all zmf pub/sub traffic |
+| [[RestAdminModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#java-rest-admin-module-restadmin]] | 0x0011 | REST Interface and Web UI|
 | Reserved | 0x001* | Reserved for new ZSDN modules |
 ### Module dependencies:
 
