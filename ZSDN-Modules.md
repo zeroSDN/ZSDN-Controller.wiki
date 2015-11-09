@@ -1,4 +1,4 @@
-## Core-Modules
+# Core-Modules
 
 |*Name*|*ModuleTypeID*|*Summary*|
 --- | --- | --- | ---
@@ -9,7 +9,7 @@
 |[[TopologyModule]]         |0x0006| Provides a full topology of the network, including switches and links between them.        |
 |[[StatisticsModule]]       |0x0008| Collects port- and tablestatistics from Switches.                                          |
 
-## Other Modules
+# Other Modules
 
 | Name | ModuleTypeID | Summary |
 --- | --- | --- | ---
@@ -37,7 +37,7 @@
 All Modules share a common pattern for MessageTypes and protobuf message formats. This is explained in more detail here:  
 [[MessageType and protobuf format|Message-Type-Identifier]]
 
-## MessageTypes
+# MessageTypes
 
 *These MessageTypes are reserved and all modules define their own MessageTypes as subtypes of these top-level types:* 
 ```protobuf
@@ -47,7 +47,7 @@ REQUEST
 REPLY
 ```
 
-## Container
+# Container
 
 Protobuf messages relating to these top-level types *always use a top-level protobuf message*. for example, all Messages *FROM* a specific module are bundled up like this:
 
