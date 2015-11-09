@@ -17,7 +17,7 @@
 ## Description
 
 
-The StatisticsModule polls table- and port-statistics from each switch in the network. After receiving those statistics, it extracts the important information and publishes that information to everyone that is intressted in it. 
+The StatisticsModule polls table- and port-statistics from each switch in the network. After receiving those statistics, it extracts the important information and publishes that information to everyone that is interested in it. 
 
 
 &nbsp;
