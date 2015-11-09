@@ -169,7 +169,7 @@ In the last field you will find the _timestamp_ of the message.
 The The Logging tab is a JavaScript page which allows displaying and filtering of logged messages. It uses angularJS to create the table and for XHR. These Requests will be send to the REST interface of the JAVA administration module.
 The data in the response is a JSON object which has following structure:
 
-```json
+<pre>json
 { 
     {
         id : '<Unique ID>',
@@ -185,7 +185,7 @@ The data in the response is a JSON object which has following structure:
         timeStamp : '2015-07-14 15:00:00+0200'
     }
 }
-```
+</pre>
 
 ## Module Administration
 
