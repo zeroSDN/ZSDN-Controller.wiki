@@ -120,7 +120,7 @@ This shuts down the selected module. You should see a message in the output area
 *_Saving the list_*  
 Additionally you can save the current module list over the _File_ menu on top. It will be saved as an xml file which can be loaded again the next time you start the application.
 
-*_How to create a module list:_*  
+*_How to create a module list:_*
 * Click on "Load Modules" and select a directory containing the modules.
 * Then select the modules in the module list on the left side.
 * Click on "edit"
