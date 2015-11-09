@@ -52,7 +52,7 @@ Using these factories yields a MessageType. the MessageType denotes the type of 
 
 Example file:
 
-```protobuf
+```properties
 TO = 0x01
 	EXAMPLE_MODULE_A = 0x0009
 		SOME_EVENT = 0x00
