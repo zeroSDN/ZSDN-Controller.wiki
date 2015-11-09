@@ -162,7 +162,7 @@ Currently there exist module implementations for the following [[ZSDN Core-Modul
 |[[TopologyModule]]         |0x0006|6| Provides a full topology of the network, including switches and links between them.        |
 |[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches                                           |
 
-Furthermore we created these [[ZSDN Additional and Example Modules| additional (example-)modules]]:
+Furthermore we created these [[ZSDN Additional and Example Modules| Additional-and-Example-Modules]]:
 
 *ZSDN C++ Modules:*
 
