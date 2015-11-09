@@ -42,9 +42,9 @@ This enables batch processing of openFlow actions. All openFlow messages contain
 
 |Request-MessageType|[[REQUEST.SWITCH_ADAPTER.OPENFLOW.<br>HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]|
 --- | ---
-|Request-Payload|[[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message HandleOpenflowMessagesRequest {}```|
+|Request-Payload|[[Request-Container|ZSDN-Modules#container]] +<br>```message HandleOpenflowMessagesRequest {}```|
 |__Reply-MessageType__|[[REPLY.SWITCH_ADAPTER.OPENFLOW.<br>HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]|
-|Reply-Payload|[[Reply-Container|ZSDN_Core-Modules#Container]] +<br>```message HandleOpenflowMessagesReply { ```<br>```    repeated bytes open_flow_message = 1;```<br>```}```|
+|Reply-Payload|[[Reply-Container|ZSDN-Modules#container]] +<br>```message HandleOpenflowMessagesReply { ```<br>```    repeated bytes open_flow_message = 1;```<br>```}```|
 
 # Publishes Events (FROM)
 
