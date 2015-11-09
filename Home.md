@@ -133,27 +133,26 @@ For further information about ZMF see [ZMF Wiki](https://github.com/zeroSDN/ZMF/
 ## How To Write Your Own Module
 
 All modules are derived from the _AbstractModule_-class. It provides a basic frame for each module.
-In the /util folder you find the script _createNewModule.sh_ which you can run to create a new raw implementation of a module which you can extend afterwards.
-The script will ask you for the name the module should carry and the unique id it should have, which must be given as hex, e.g. 0x0042.
-Afterwards a folder with the provided module name will be created in the /modules/default folder. This folder will already contain a buildable project for your previously created module. 
+In the /util folder you find the script _create-new-cpp-module.sh_ (or the respective java script) which you can run to create a new raw implementation of a module which you can extend afterwards.
+The script will ask you for the name the module should carry and the unique id it should have, which must be given as hex, e.g. 00f2.
+Afterwards a folder with the provided module name will be created in the /modules/cpp(or java) folder. This folder will already contain a buildable project for your previously created module, which you can build using cmake (in case of c++) or maven (in case of java). 
 
-Every module can define prototype-topics, information can be found [[here|Module_Interface]]
+To get a general idea of how modules communicate with each other, please consult: [[here|ZSDN-Modules]]
+Also, the source code of  the Core modules is well documented and serves as example for both trivial and non-trivial module interaction.
 
-There will be some methods you may want to overwrite to achieve a desired behavior.
-Here are some proposals and examples how to do this:
+The next section explains some key concepts regarding Modules.
 
 ### startup (enable())
 
 First there is the enable()-method. This method is called when the module is enabled, meaning here is where code for start-up will have to be inserted.
 Here you can subscribe to another module if you want to react to their (specific) messages. As an example the subscription to an IPV4 message from an SwitchAdapter:
-<pre>
-getZmf()->subscribe(switchadapter_topics::FROM().switch_adapter().openflow().packet_in().multicast_group(
-                    i).ipv4().build(),
+´´´´Java
+getZmf()->subscribe(switchAdapterTopics_.from().switch_adapter().openflow().packet_in().multicast_group_default().ipv4().build(),
                                 [this](const ZmfMessage& message, const ModuleUniqueId& sender) {
                                     // Do something in here (e.g. call a specific method like below)
                                     // handleIPv4SubscriptionMethod(message, sender);
                                 });
-</pre>
+´´´´
 
 Do not forget to include the specific topics file. For example for the switchadapter_topics used above you would have to include
 "#include <zsdn/topics/SwitchAdapter_topics.hpp>".
