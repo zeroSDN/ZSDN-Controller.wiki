@@ -193,10 +193,10 @@ You can also stop at any point in the factory and create a MessageType. instead 
 You can also simply do this:
 
 ```C++
- MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().multicast_group_default().ipv4().build();
+ MessageType tcpPacketIns = swTopics.from().switchadapter().openflow().packet_in().multicast_group_default().ipv4().build();
 ```
 
-which means that your module will receive all packet-in messages, not only those of type IPv4+TCP.
+which means that your module will receive all packet-in messages, not only those of type IPv4.TCP.
 
 
 
