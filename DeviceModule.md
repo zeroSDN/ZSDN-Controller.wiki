@@ -27,7 +27,7 @@ The configuration file for this module must define the following variable:
 
 **Config variable:** ZSDN_DEVICE_MODULE_PROTOCOLS_TO_USE  
 **Type:** comma separated list  
-**Description:** The devicemodule can use ARP, IPv4 and IPv6 packets to learn about devices in the network. If performance is required, enabling only ARP is recommended. possible config value=ARP,IPv4,IPv6 (casing does not matter)
+**Description:** The DeviceModule can use ARP, IPv4 and IPv6 packets to learn about devices in the network. If performance is required, enabling only ARP is recommended. possible config value=ARP,IPv4,IPv6 (casing does not matter)
 
 &nbsp;
 
@@ -133,12 +133,12 @@ All Devices registered by the above describes method are stored in a Map. This M
 
 *Adding / Updating / Removing a Device:*
 
-* If a Device (with its corresponding MAC address) is not already registered at the DeviceModule the device gets added. If a new Device was added the DeviceModule publishs a DEVICE_EVENT ADDED.
-* If the Device is already known to the DeviceModule checks whether this Device needs an update. If values are updated the DeviceModule publishs a DEVICE_EVENT CHANGED.
-* If an added Device is detected as a Switch by the DeviceModule this specific Device will be removed and the DeviceModule publishs a DEVICE_EVENT REMOVED.
+* If a Device (with its corresponding MAC address) is not already registered at the DeviceModule the device gets added. If a new Device was added the DeviceModule publishes a DEVICE_EVENT ADDED.
+* If the Device is already known to the DeviceModule checks whether this Device needs an update. If values are updated the DeviceModule publishes a DEVICE_EVENT CHANGED.
+* If an added Device is detected as a Switch by the DeviceModule this specific Device will be removed and the DeviceModule publishes a DEVICE_EVENT REMOVED.
 
 *Switch Detection:*
-* The DeviceModule validates its known Devices against the known Switches retreived by the [[LinkDiscoveryModule]].
+* The DeviceModule validates its known Devices against the known Switches retrieved by the [[LinkDiscoveryModule]].
 * A Device therefore is not valid if it is detected as a Switch. This Device will then be removed.
 
 *Request handling:*
