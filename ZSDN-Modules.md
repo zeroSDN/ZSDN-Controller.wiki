@@ -94,7 +94,7 @@ MODULE_A is represented by its module type id, which is 2 bytes long - lets assu
 
 The actual messageId will therefore look like this internally:
 
-```
+```C++
  {1,0,9} or {0x01,0x00,0x09}
 ```
 
