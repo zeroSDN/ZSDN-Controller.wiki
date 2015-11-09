@@ -3,7 +3,7 @@ __**Welcome to the ZeroSDN wiki!**__
 # What is ZSDN?
 
 Zero Software Defined Networking (ZSDN) is a component based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
-Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The excecution of each module is controlled by an instance of the *Zero Module Framework*.
+Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The execution of each module is controlled by an instance of the *Zero Module Framework*.
 Currently there exist two versions of this framework: The __ZMF__ which was written in C++ and the __JMF__ which was written in Java.
 Both of them support the OpenFlow versions 1.0 und 1.3.
 
@@ -51,7 +51,7 @@ You can do this by opening an console in this folder and type the following:
 
 <pre>./init-zsdn.sh </pre>
 
-This starts the installation process of ZSDN which may take some time. You will need to confirm several steps and to enter your sudo-password in the second half of the process. When the installation was successfull you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
+This starts the installation process of ZSDN which may take some time. You will need to confirm several steps and to enter your sudo-password in the second half of the process. When the installation was successful you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
 
 ## Cross Compilation
 
@@ -80,7 +80,7 @@ In the picture above you can see the windows that appears if you want to edit ex
 * _Description_: Here you may add a description of this module that is displayed in the tool afterwards.
 * _Path_: The path to the folder containing the compiled executable of the module. If you add modules via 'Load Modules', this is filled in automatically.
 * _Config File_: Every modules needs a config text file which contains the specified configuration the module should be started with. You can find a default config file under /examples/example-configs/zmf_module.config.
-* _Additional Parameters_: Your module may need to be started with some additional parameters. You can add theme here, each seperated by ' '(space). If you wish no additional parameters, you can leave this field empty.
+* _Additional Parameters_: Your module may need to be started with some additional parameters. You can add theme here, each separated by ' '(space). If you wish no additional parameters, you can leave this field empty.
 
 *4. _Remove_*  
 Here you can remove an existing module from the list.
@@ -107,7 +107,7 @@ Additionally you can save the current module list over the _File_ menu on top. I
 * Click on "edit"
  * You need to select a config file in order to run a module. 
 We provide a example config file under "/examples/example-configs/zmf_module.config"
- * If needed, also add parameters seperated by a blank (e.g. for SwitchAdapter "1.3 6633" for OpenFlow version and port)
+ * If needed, also add parameters separated by a blank (e.g. for SwitchAdapter "1.3 6633" for OpenFlow version and port)
 * If you selected a config file and possible parameters, you now can start the module
 * You can also save the created module list by clicking on "File" at the menu bar. 
 You then can save it as a .xml file
@@ -139,7 +139,7 @@ Afterwards a folder with the provided module name will be created in the /module
 
 Every module can define prototype-topics, information can be found [[here|Module_Interface]]
 
-There will be some methods you may want to overwrite to achieve a desired behaviour.
+There will be some methods you may want to overwrite to achieve a desired behavior.
 Here are some proposals and examples how to do this:
 
 ### startup (enable())
