@@ -1,5 +1,4 @@
-# Modules
-
+## Core-Modules
 
 |*Name*|*ModuleTypeID Hex*|*ModuleTypeID Decimal*|*Summary*|
 --- | --- | --- | ---
@@ -12,9 +11,7 @@
 
 &nbsp;
 
-# ZSDN Additional and Example Modules
-
-## ZSDN C++ Modules
+## Additional Modules
 
 | Name | ModuleTypeID | Summary |
 --- | --- | ---
