@@ -1,6 +1,6 @@
 ## Core-Modules
 
-|*Name*|*ModuleTypeID Hex*|*Summary*|
+|*Name*|*ModuleTypeID*|*Summary*|
 --- | --- | --- | ---
 |[[SwitchAdapter]]          |0x0000| Wraps an OpenFlow switch as a module.                                                      |
 |[[SwitchRegistryModule]]   |0x0001| Provides detailed information about all switches in the network.                           |
