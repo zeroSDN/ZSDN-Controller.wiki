@@ -20,11 +20,11 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 ##  Services Provided (REQUEST/REPLY)
 
-| Request-MessageType | [[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|  
+| Request-MessageType | [[REQUEST.SWITCH_REGISTRY_MODULE.<br>GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|  
 --- | ---
-| __Request-Payload__ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetAllSwitchesRequest {}``` |
-| __Reply-MessageType__ | __[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]__ |
-| __Reply-Payload__ | [[Reply-Container|ZSDN_Core-Modules#Container]] +<br>``` message GetAllSwitchesReply {```<br>```    repeated  Switch switches = 1;```<br>```}``` |
+| __Request-Payload__ | [[Request-Container|ZSDN-Modules#container]] +<br>```message GetAllSwitchesRequest {}``` |
+| __Reply-MessageType__ | __[[REPLY.SWITCH_REGISTRY_MODULE.<br>GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]__ |
+| __Reply-Payload__ | [[Reply-Container|ZSDN-Modules#container]] +<br>``` message GetAllSwitchesReply {```<br>```    repeated  Switch switches = 1;```<br>```}``` |
 
 ----
 
@@ -34,11 +34,11 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 Query for a single switch. Request must contain the switchId (datapath id) of the switch. Reply contains the switch with that switchId, or nothing, if the SwitchRegistryModule does not know any switch with that switchId.
 
-| Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
+| Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.<br>GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
 --- | ---
-|__Request-Payload__|[[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}```|
-|__Reply-MessageType__|__[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]__|
-|__Reply-Payload__|[[Reply-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdReply {```<br>```    optional  Switch switch = 1;```<br>```}```|
+|__Request-Payload__|[[Request-Container|ZSDN-Modules#container]] +<br>```message GetSwitchByIdRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}```|
+|__Reply-MessageType__|__[[REPLY.SWITCH_REGISTRY_MODULE.<br>GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]__|
+|__Reply-Payload__|[[Reply-Container|ZSDN-Modules#container]] +<br>```message GetSwitchByIdReply {```<br>```    optional  Switch switch = 1;```<br>```}```|
 
 ----
 
@@ -50,9 +50,9 @@ Query for a single switch. Request must contain the switchId (datapath id) of th
 
 When a switch is added, removed, or changed one of its attributes, an event of this type is published.
 
-|From-MessageType|[[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED) |SwitchRegistryModule#MessageTypes]]|
+|From-MessageType|[[FROM.SWITCH_REGISTRY_MODULE.<br>SWITCH_EVENT.*(ADDED/REMOVED/CHANGED) |SwitchRegistryModule#MessageTypes]]|
 --- | ---
-|__From-Payload__|[[From-Container|ZSDN_Core-Modules#Container]] +<br>```message SwitchEvent{```<br>```    oneof SwitchEventType {```<br>```       Switch switch_added = 1;```<br>```        Switch switch_removed = 2;```<br>```        SwitchChanged switch_changed = 3;```<br>```    }```<br>```    message SwitchChanged {```<br>```        required Switch switch_before = 1;```<br>```        required Switch switch_now = 2;```<br>```    }```<br>```}```|
+|__From-Payload__|[[From-Container|ZSDN-Modules#container]] +<br>```message SwitchEvent{```<br>```    oneof SwitchEventType {```<br>```       Switch switch_added = 1;```<br>```        Switch switch_removed = 2;```<br>```        SwitchChanged switch_changed = 3;```<br>```    }```<br>```    message SwitchChanged {```<br>```        required Switch switch_before = 1;```<br>```        required Switch switch_now = 2;```<br>```    }```<br>```}```|
 
 
 ---
