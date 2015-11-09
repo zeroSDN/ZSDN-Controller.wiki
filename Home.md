@@ -146,13 +146,13 @@ The next section explains some key concepts regarding Modules.
 
 First there is the enable()-method. This method is called when the module is enabled, meaning here is where code for start-up will have to be inserted.
 Here you can subscribe to another module if you want to react to their (specific) messages. As an example the subscription to an IPV4 message from an SwitchAdapter:
-´´´´Java
+````Java
 getZmf()->subscribe(switchAdapterTopics_.from().switch_adapter().openflow().packet_in().multicast_group_default().ipv4().build(),
                                 [this](const ZmfMessage& message, const ModuleUniqueId& sender) {
                                     // Do something in here (e.g. call a specific method like below)
                                     // handleIPv4SubscriptionMethod(message, sender);
                                 });
-´´´´
+````
 
 Do not forget to include the specific topics file. For example for the switchadapter_topics used above you would have to include
 "#include <zsdn/topics/SwitchAdapter_topics.hpp>".
