@@ -12,7 +12,7 @@
 
 | Name | ModuleTypeID | Summary |
 --- | --- | ---
-| [[LoggingModule|Administration_and_Logging]] | 0x0010 HEX <br> 16 decimal | Logs all zmf pub/sub traffic |
+| [[LoggingModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module]] | 0x0010 HEX <br> 16 decimal | Logs all zmf pub/sub traffic |
 | [[RestAdminModule|Administration_and_Logging]] | 0x0011 HEX <br> 17 decimal | AAL |
 | Reserved | 0x001* HEX <br> 16-31 decimal | Reserved for new ZSDN modules |
 | Reserved    | 0x002* HEX <br> 32-47 decimal | Reserved |
