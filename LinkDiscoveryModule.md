@@ -47,9 +47,9 @@ Queries all links between switches known to the LinkDiscoveryModule. The Reply c
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.LINK_DISCOVERY_MODULE.GET_ALL_SWITCH_LINKS|LinkDiscoveryModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br>``` message GetAllSwitchLinksRequest {}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Modules#container]] +<br>``` message GetAllSwitchLinksRequest {}``` |
 | _Reply-MessageType_ | [[REPLY.LINK_DISCOVERY_MODULE.GET_ALL_SWITCH_LINKS|LinkDiscoveryModule#MessageTypes]] |
-| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] +<br>``` message GetAllSwitchLinksReply {```<br>```    repeated  SwitchToSwitchLink switch_links = 1;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Modules#container]] +<br>``` message GetAllSwitchLinksReply {```<br>```    repeated  SwitchToSwitchLink switch_links = 1;```<br>```}``` |
 
 ----
 
@@ -62,9 +62,9 @@ Queries all SwitchToSwitchLinks _coming_ from the switch given in the request. I
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.LINK_DISCOVERY_MODULE.GET_LINKS_FROM_SWITCH|LinkDiscoveryModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br>``` message GetLinksFromSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Modules#container]] +<br>``` message GetLinksFromSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
 | _Reply-MessageType_ | [[REPLY.LINK_DISCOVERY_MODULE.GET_LINKS_FROM_SWITCH|LinkDiscoveryModule#MessageTypes]] |
-| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] +<br>``` message GetLinksFromSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch = 2;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Modules#container]] +<br>``` message GetLinksFromSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch = 2;```<br>```}``` |
 
 ----
 
@@ -77,9 +77,9 @@ Queries all SwitchToSwitchLinks _ending_ at the switch given in the request. In 
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.LINK_DISCOVERY_MODULE.GET_LINKS_TO_SWITCH|LinkDiscoveryModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br>``` message GetLinksToSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Modules#container]] +<br>``` message GetLinksToSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
 | _Reply-MessageType_ | [[REPLY.LINK_DISCOVERY_MODULE.GET_LINKS_TO_SWITCH|LinkDiscoveryModule#MessageTypes]] |
-| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] +<br>``` message GetLinksToSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_to_switch = 2;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Modules#container]] +<br>``` message GetLinksToSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_to_switch = 2;```<br>```}``` |
 
 ----
 
@@ -92,9 +92,9 @@ Queries all SwitchToSwitchLinks _ending_ at *AND* _coming_ from the switch given
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.LINK_DISCOVERY_MODULE.GET_ALL_LINKS_OF_SWITCH|LinkDiscoveryModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br>``` message GetAllLinksOfSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Modules#container]] +<br>``` message GetAllLinksOfSwitchRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}``` |
 | _Reply-MessageType_ | [[REPLY.LINK_DISCOVERY_MODULE.GET_ALL_LINKS_OF_SWITCH|LinkDiscoveryModule#MessageTypes]] |
-| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] +<br>``` message GetAllLinksOfSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch = 2;```<br>```    repeated SwitchToSwitchLink links_to_switch = 3;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Modules#container]] +<br>``` message GetAllLinksOfSwitchReply {```<br>```    required bool switch_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch = 2;```<br>```    repeated SwitchToSwitchLink links_to_switch = 3;```<br>```}``` |
 
 ----
 
@@ -107,9 +107,9 @@ Queries the LinkDiscoveryModule if there are links between two Switches (Switch_
 | | |
 --- | ---
 | _Request-MessageType_ | [[REQUEST.LINK_DISCOVERY_MODULE.GET_LINKS_BETWEEN_TWO_SWITCHES|LinkDiscoveryModule#MessageTypes]] |
-| _Request-Payload_ | [[Request-Container|ZSDN-Core-Modules#container]] +<br>``` message GetLinksBetweenTwoSwitchesRequest {```<br>```    required uint64 switch_a_dpid = 1;```<br>```    required uint64 switch_b_dpid = 2;```<br>```}``` |
+| _Request-Payload_ | [[Request-Container|ZSDN-Modules#container]] +<br>``` message GetLinksBetweenTwoSwitchesRequest {```<br>```    required uint64 switch_a_dpid = 1;```<br>```    required uint64 switch_b_dpid = 2;```<br>```}``` |
 | _Reply-MessageType_ | [[REPLY.LINK_DISCOVERY_MODULE.GET_LINKS_BETWEEN_TWO_SWITCHES|LinkDiscoveryModule#MessageTypes]] |
-| _Reply-Payload_ | [[Reply-Container|ZSDN-Core-Modules#container]] +<br>``` message GetLinksBetweenTwoSwitchesReply {```<br>```    required bool both_switches_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch_a_to_switch_b = 2;```<br>```    repeated SwitchToSwitchLink links_from_switch_b_to_switch_a = 3;```<br>```}``` |
+| _Reply-Payload_ | [[Reply-Container|ZSDN-Modules#container]] +<br>``` message GetLinksBetweenTwoSwitchesReply {```<br>```    required bool both_switches_exists = 1;```<br>```    repeated SwitchToSwitchLink links_from_switch_a_to_switch_b = 2;```<br>```    repeated SwitchToSwitchLink links_from_switch_b_to_switch_a = 3;```<br>```}``` |
 
 ----
 
@@ -124,7 +124,7 @@ When a switchLink is added or removed, an event of this type is published.
 | | |
 --- | ---
 | _From-MessageType_ | [[FROM.LINK_DISCOVERY_MODULE.SWITCH_LINK_EVENT.*(ADDED/REMOVED)|LinkDiscoveryModule#MessageTypes]] |
-| _From-Payload_ | [[From-Container|ZSDN-Core-Modules#container]] +<br>``` message SwitchLinkEvent{```<br>```    oneof SwitchLinkEventType {```<br>```        SwitchToSwitchLink switch_link_added = 1;```<br>```        SwitchToSwitchLink switch_link_removed = 2;```<br>```    }```<br>```}``` |
+| _From-Payload_ | [[From-Container|ZSDN-Modules#container]] +<br>``` message SwitchLinkEvent{```<br>```    oneof SwitchLinkEventType {```<br>```        SwitchToSwitchLink switch_link_added = 1;```<br>```        SwitchToSwitchLink switch_link_removed = 2;```<br>```    }```<br>```}``` |
 
 
 &nbsp;
