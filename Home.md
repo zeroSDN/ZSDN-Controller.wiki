@@ -128,7 +128,7 @@ The _ZMQMessagingService_ provides functionality to modules that can be used for
 
 Module applications call the run method of the ZMF framework (eg. from the main method) to start the ZMF instance.
 
-For further information about ZMF see [[ZMF_Design|ZMF Design]].
+For further information about ZMF see [ZMF Wiki](https://github.com/zeroSDN/ZMF/wiki).
 
 ## How To Write Your Own Module
 
