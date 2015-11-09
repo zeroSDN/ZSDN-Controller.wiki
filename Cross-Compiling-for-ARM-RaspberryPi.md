@@ -94,5 +94,5 @@ SwitchAdapter: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamica
 In order to run ZSDN on a pi first the dependencies/lib folder has to be transfered to the pi, e.g. by using scp or rsync. (move to /home/pi/zsdn/lib)
 Now this lib folder must be registered with ldconfig: 
 Edit /etc/ld.so.conf on the pi and add /home/pi/zsdn/lib
-Then run ldconfig as root
-now the modules can be transfered onto the pi and if everything worked, will execute
+Then run ldconfig as root.
+Now the modules can be transfered onto the pi and if everything worked, will execute.
