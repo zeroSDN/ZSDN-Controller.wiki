@@ -56,12 +56,12 @@ CMakeHelloWorld: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynami
 
 ### Build dependencies
 
-Now after the crosscompilation environment is set up, the libraries used by zsdn need to be crosscompiled for the pi. In the util folder in the zsdn repo a init_dependencies.sh script exists that will invoke the upgrade_XXX.sh scripts, which will download and compile the libraries zsdn uses. If you run those scripts without any parameter they will build the libraries for your local system. If you pass -pi as argument, they will crosscompile the libs for the RaspberryPi. If your dependencies directory already contains the libraries for your local system, you might want to copy it before crosscompiling them. The dependencies folder does not only contain the libraries as the libraries 'make install' step will 'install' them in the dependencies directory using the --prefix option for automake/cmake. 
+Now after the cross compilation environment is set up, the libraries used by ZSDN need to be cross compiled for the pi. In the util folder of the the ZSDN repo, a init_dependencies.sh script exists that will invoke the upgrade_XXX.sh scripts, which will download and compile the libraries ZSDN uses. If you run those scripts without any parameter they will build the libraries for your local system. If you pass -pi as argument, they will cross compile the libs for the RaspberryPi. If your dependencies directory already contains the libraries for your local system, you might want to copy it before cross compiling them. The dependencies folder does not only contain the libraries as the libraries 'make install' step will 'install' them in the dependencies directory using the --prefix option for automake/cmake. 
 
 So you can either use the init_dependencies.sh script with the -pi flag or run the XXX_upgrade.sh scripts with the -pi flag.
 
 For example to cross compile libtins run ./libtins_upgrade.sh -pi 
-you can verify that the created libary has the correct format by checking the shared lib:
+you can verify that the created library has the correct format by checking the shared lib:
 
 ```
 user@server: ~/zsdn-git/dependencies/lib $ file libtins.so.3.3 
@@ -70,16 +70,16 @@ libtins.so.3.3: ELF 32-bit LSB  shared object, ARM, EABI5 version 1 (SYSV), dyna
 
 Make sure that there are no leftovers in your Download folder, as they may mess up the configuration 
 
-### Build zsdn
+### Build ZSDN
 
-After all libraries were successfully cross compiled, you can crosscompile the zmf and commons libraries. 
-to crosscompile zmf use the build-zmf-pi.sh script. The unittest compilation will fail atm as the toolfile wont be passed to the cmake of the UT's, but libzmf.so will be build regardless. Check if everything worked by running 
+After all libraries were successfully cross compiled, you can cross compile the ZMF and commons libraries. 
+to cross compile ZMF use the build-zmf-pi.sh script. The unittest compilation will fail atm as the tool file wont be passed to the cmake of the UT's, but libzmf.so will be build regardless. Check if everything worked by running 
 ```
 user@server: ~/zsdn-git/dependencies/lib $ file libzmf.so 
 libzmf.so: ELF 32-bit LSB  shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=86187269e263d29ce60439be2fda34528fb79995, not stripped
 ```
 
-To build the commons lib, run build-commons-pi.sh. As for zmf, the unittests will also fail.
+To build the commons lib, run build-commons-pi.sh. As for ZMF, the unit tests will also fail.
 
 Now the modules can be build by running the build-all-modules-pi.sh script.
 
@@ -91,7 +91,7 @@ SwitchAdapter: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamica
 
 ### Make it run on the pi
 
-In order to run zsdn on a pi first the dependencies/lib folder has to be transfered to the pi, eg by using scp or rsync. (move to /home/pi/zsdn/lib)
+In order to run ZSDN on a pi first the dependencies/lib folder has to be transfered to the pi, e.g. by using scp or rsync. (move to /home/pi/zsdn/lib)
 Now this lib folder must be registered with ldconfig: 
 Edit /etc/ld.so.conf on the pi and add /home/pi/zsdn/lib
 Then run ldconfig as root
