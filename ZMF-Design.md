@@ -15,13 +15,14 @@ The ZMF framework consists of four major parts: ZmfCore, PeerDiscoveryService, M
 
 ZmfCore connects all internal components and offers a public interface. It controls the module lifecycle and controls and performs the framework startup/shutdown and module enable/disable. A module only enables or disables when enable/disable is initiated by the ZmfCore. It also manages the modules dependencies. A module can only enable if all dependencies are satisfied and it will be disabled when not.
 
-A *ZMF module* is a class implementing _AbstractModule_ and thereby at least the methods _enable_ and _disable_. A *ZMF instance* is an application based on ZMF which is running a module.
+A *ZMF module* is a class implementing _AbstractModule_ and thereby at least the methods __enable__ and __disable__. A *ZMF instance* is an application based on ZMF which is running a module.
 At startup of a ZMF instance, the module instance is passed as parameter to the ZmfCore. Then the ZmfCore takes control over the module and initiates the startup.
 
 All public access goes through the ZmfCore. Therefore it offers two interfaces: IZmfInstanceAccess and IZmfInstanceController.  
 
 IZmfInstanceAccess allows modules to access ZMF functionalities: communication with other modules (publish/subscribe, request/reply) or the PeerRegistry (other modules and their states).
-```
+
+```java
     virtual const std::shared_ptr<zmf::config::IConfigurationProvider>& getConfigurationProvider()
     virtual const std::shared_ptr<zmf::discovery::PeerRegistry>& getPeerRegistry()
     virtual zmf::data::ZmfInReply sendRequest(const zmf::data::ModuleUniqueId& target, const zmf::data::ZmfMessage& msg)
@@ -31,7 +32,8 @@ IZmfInstanceAccess allows modules to access ZMF functionalities: communication w
 ```
 
 IZmfInstanceController allows to initiate module enabling or disabling and shutdown of the whole ZMF instance or other remote instances.
-```
+
+```java
     virtual void requestEnableModule()
     virtual void requestDisableModule()
     virtual void requestStopInstance()
@@ -40,6 +42,7 @@ IZmfInstanceController allows to initiate module enabling or disabling and shutd
     virtual void requestStopRemoteInstance()
     virtual void stopInstance()
 ```
+
 PeerDiscoveryService collects states of other modules in the network and registers them in the PeerRegistry. The PeerRegistry can be accessed by the ZmfCore and the module. MessagingService manages the communication via ZMQ. EventDispatcher dispatches all external events: PeerStatechanges and incoming messages (requests and events).
 PeerDiscoveryService, MessagingService and EventDispatcher are described in detail below.
 
@@ -48,17 +51,18 @@ PeerDiscoveryService, MessagingService and EventDispatcher are described in deta
 ZMF has a built in configuration system. At startup the path of a configuration file can be specified. If not default values will be used.
 A configuration file is a text file in Poco/Java properties format: Line wise key-value pairs (e.g. “ZMF_INMSG_BUFFER_SIZE = 100000”).
 
-At runtime, configuration values can be accessed by the _IConfigurationProvider_ interface. It offers getters for String, Boolean, Integer and Double values.
+At runtime, configuration values can be accessed by the __IConfigurationProvider__ interface. It offers getters for String, Boolean, Integer and Double values.
 
 Users can define their own configuration values in the config file and access them at runtime. 
 
 In addition there are ZMF configuration parameters:
 
-| *Name*                          |  *Type*  | *Unit/Format* | *Default*  | *Description* |
-| ZMF|
+| Name                          |  Type  | Unit/Format | Default | Description |
+--- | --- | --- |--- | ---
+| ZMF| | | | |
 | ZMF_INMSG_BUFFER_SIZE           | Int32    | Messages      |  100,000   | Maximum size of the inbound message buffer of ZMF, 0 for infinite |
 | logging.loggers.root.level      | String   |               |            | Poco loglevel (eg. "INFORMATION") |
-| ZMQ |
+| ZMQ | | | | |
 | ZMF_NETWORK_INTERFACE_NAME      | String   |    IP?        |  ""        | Network interface to be used for ZMQ. Automatically chooses Interface if "" |
 | ZMF_ZMQ_ZMQ_RCVBUF              | Int32    | Bytes         |  0         | Set the ZMQ underlying kernel receive buffe, 0 for system default |
 | ZMF_ZMQ_ZMQ_RCVHWM              | Int32    | Messages      |  100,000   | ZMQ high water mark for inbound messages, 0 for infinite |
@@ -70,13 +74,13 @@ In addition there are ZMF configuration parameters:
 A module's execution is controlled by the ZmfCore. A module can be _active_ or _inactive_. When a module is in the state _active_ it can interact with other modules and all ZMF features are active. 
 When the module is in the _inactive_ state it is in a standby mode. All module threads must be suspended and the ZMF is in a standby mode. The module can then be activated by requesting enable.
 
-!{width:600px}ZMF_Lifecycle.png!
+![ZeroSDN SimpleForwardingModule Sequence](http://alki.square7.de/zsdn/ZMF_Lifecycle.png)
 
 After startup there are three available actions: requestEnable, requestDisable and requestStop. All three can be performed locally by IZmfInstanceController or remote by an other module.
 
 The following diagram shows an example of a ZMF execution:
 
-!{width:600px}Start_of_Module.png!
+![ZeroSDN SimpleForwardingModule Sequence](http://alki.square7.de/zsdn/Start_of_Module.png)
 
 
 ### Startup
@@ -84,27 +88,27 @@ The following diagram shows an example of a ZMF execution:
 When running the ZMF run method, first other basic functionalities (such as ZMQ connections) are initialized. After finishing this, the instance is in the state "inactive". The module will stay inactive as long as not all dependencies are satisfied and no autoenable or enable request active. When the module was started with autoEnable it will start enabling immediately if possible. 
 
 In Short:
-# Starting method (eg. main method) creates module class
-# Starting method starts ZMF run method
-# Basic initalization (ZMQ etc.)
-## Termination if inizialization fails
-# Inactive state - waiting for all dependencies resolved and enable requests
-# Enabling
-## Terminate if Enable fails and exitOnEnableFail flag set
-## Stay inactive when Enable fails and enable requested
-# Enabled state when Enable was successful
+1. Starting method (eg. main method) creates module class
+2. Starting method starts ZMF run method
+3. Basic initalization (ZMQ etc.)
+3. 1. Termination if inizialization fails
+4. Inactive state - waiting for all dependencies resolved and enable requests
+5. Enabling
+5. 1. Terminate if Enable fails and exitOnEnableFail flag set
+5. 2. Stay inactive when Enable fails and enable requested
+6. Enabled state when Enable was successful
 
 
 ### Enable
 
 ZMF tries to enable a module if enable is requested, the module is inactive and all dependencies are satisfied.
 Enable (if no auto enable) can be initiated by calling requestEnableModule. This can be done locally using the IZmfInstanceController interface or remote by an other module.
-After disabling a module will be in the state _active_.
+After disabling a module will be in the state __active__.
 
 ### Disable
 
 A module will be disabled by the ZmfCore when requested - locally by IZmfInstanceController or remote by an other module.
-After disabling a module will be in the state _inactive_.
+After disabling a module will be in the state __inactive__.
 
 ### Stop
 
@@ -113,44 +117,47 @@ Stop is irreversible, after stopping the application will be terminated.
 
 ## PeerDiscovery-Service
 
-!{width:40%}PeerDisco.png!
+![ZeroSDN SimpleForwardingModule Sequence](http://alki.square7.de/zsdn/PeerDisco.png)
 
 The _PeerDiscoveryService_ is an essential part of the ZMF which helps to recognize other ZSDN-modules in the network.
 It is started and stopped from the _ZmfCore_ at the same time the _ZmfInstance_ is started or stopped.
 The class itself initializes a thread which continously sends out so called heart-beats to the network and also receives those of other modules at the same time. These heartbeats contain the actual state of the own module.
 The messages are received by the PeerDiscoveryServices of other modules in the network and tell them about this module. The communication is handled via google protobuffer messages that contain all necessary state information. All messages contain the following information:
 
-*message-format*:
-|*Field Name*|*Description*|*Required*|*Type (protobuf)*|
-|zmq-pub-port|the portnumber used for zmq message publishings|required|uint32|
-|zmq-rep-port|the portnumber used for zmq message replies|required|uint32|
-|/2.sender-unique-ID|16bit module-type-ID|required|uint32|
-|.64bit module-instance-ID |required|uint64|
-|sender-name|the name of the source from where the message was sent|required|string|
-|module-version|the version that the module has|required|uint32|
-|lifecycle-state|8bit lifecycle state (active,inactive,dead)|required|uint32|
-|lifecycle-additional-info|8bit lifecycle additional information, eg. crash (not in use yet)|optional|uint32|
-|additional-state-info|8bit array additional state information for individual needs |optional|bytes|
-|multicast-identifier|large random number, used to recognize messages sent from the own module|required|unit32|
+**message-format**:
+| Field Name | Description | Required | Type (protobuf) |
+--- | --- | --- | ---
+| zmq-pub-port | the portnumber used for zmq message publishings | required | uint32 |
+| zmq-rep-port | the portnumber used for zmq message replies | required | uint32 |
+| /2.sender-unique-ID | 16bit module-type-ID| required | uint32 |
+| .64bit module-instance-ID | required | uint64|
+| sender-name | the name of the source from where the message was sent | required | string |
+| module-version | the version that the module has | required | uint32 |
+| lifecycle-state | 8bit lifecycle state (active,inactive,dead) | required | uint32 |
+| lifecycle-additional-info | 8bit lifecycle additional information, eg. crash (not in use yet) | optional | uint32 |
+| additional-state-info | 8bit array additional state information for individual needs |optional|bytes|
+| multicast-identifier | large random number, used to recognize messages sent from the own module | required  | unit32 |
 
 (listed types are those of google protobuffers, they are converted to and from their equivalents in C++ and Java)
 
-They are sent and received as multicasts over an udp socket since every _PeerDiscoveryService_ subscribes to the same multicast group.
-Every time the multicastThread receives a multicast from the network, the _PeerDiscovery_ is updated with the received information. The _PeerDiscovery_ itself is a data class where all currently known modules are listed with their states. It can be accessed by the own module, for example if it has certain dependencies on other modules which need to be fulfilled before the module itself can be started.
-If a multicast from an unknown module is received, it is added to the _PeerDiscovery_.
+They are sent and received as multicasts over an udp socket since every __PeerDiscoveryService__ subscribes to the same multicast group.
+Every time the multicastThread receives a multicast from the network, the __PeerDiscovery__ is updated with the received information. The __PeerDiscovery__ itself is a data class where all currently known modules are listed with their states. It can be accessed by the own module, for example if it has certain dependencies on other modules which need to be fulfilled before the module itself can be started.
+If a multicast from an unknown module is received, it is added to the __PeerDiscovery__.
 In the same way a module is removed again when either a message is received that tells the module is dead now or no heartbeats were received for a longer time which means that the module timed out and is potentially dead.
 
 ## Messaging-Service
 
-!zmq_architecture.png!
+![ZeroSDN SimpleForwardingModule Sequence](http://alki.square7.de/zsdn/zmq_architecture.png)
 
 IZmfMessagingCoreInterface:
-```
+
+```java
     virtual void onSubMsgReceived(const zmf::data::ZmfMessage& message, const zmf::data::ModuleUniqueId& sender) = 0;
     virtual void onRequestMsgReceived(const zmf::messaging::ExternalRequestIdentity id, const zmf::data::ZmfMessage& message, const zmf::data::ModuleUniqueId& sender) = 0;
 ```
 
 IZmfMessagingService:
+
 ```
     virtual bool start(IZmfMessagingCoreInterface* const corePtr, std::shared_ptr<zmf::data::ModuleHandle> selfHandle, std::shared_ptr<zmf::config::IConfigurationProvider> config) = 0;
     virtual void stop() = 0;
