@@ -4,7 +4,7 @@ _*Welcome to the ZeroSDN wiki!*_
 
 Zero Software Defined Networking (ZSDN) is a component based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
 Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The excecution of each module is controlled by an instance of the *Zero Module Framework*.
-Currently there exist two versions of this framework: The _ZMF_ which was written in C++ and the _JMF_ which was written in Java.
+Currently there exist two versions of this framework: The __ZMF__ which was written in C++ and the __JMF__ which was written in Java.
 Both of them support the OpenFlow versions 1.0 und 1.3.
 
 ZSDN is published under the Apache License Version 2.0.
@@ -224,7 +224,7 @@ The disable()-method is called when the instance is disabled or stopped permanen
 ### publish/subscribe
 
 You can subscribe to certain messages of other modules. The method you define will then be called every time u receive the message type you subscribed to.
-For an example on how to subscribe refer to [[this|Public-Documentation#startup (enable())]].
+For an example on how to subscribe refer to [[this|Home#startup (enable())]].
 The following example will show how to process an IPv4 message:
 <pre>
 void YourModule::handleIPv4SubscriptionMethod(const zmf::data::ZmfMessage& message, const zmf::data::ModuleUniqueId& id) {
