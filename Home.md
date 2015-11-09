@@ -176,8 +176,8 @@ Furthermore we created these [[ZSDN Additional and Example Modules| Additional-a
 
 |*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
 --- | --- | --- | ---
-|[[LoggingModule|Administration_and_Logging]]|0x0010|16| Logs all zmf pub/sub traffic.                                     |
-|[[RestAdminModule|Administration_and_Logging]]|0x0011|17| provides REST-interface for enabling and disabling modules in the network |
+|[[LoggingModule|Administration-and-Logging]]|0x0010|16| Logs all zmf pub/sub traffic.                                     |
+|[[RestAdminModule|Administration-and-Logging]]|0x0011|17| provides REST-interface for enabling and disabling modules in the network |
 | Reserved for TeamZero |0x001*|16-31|Reserved for TeamZero |
 | Reserved for HPMOM    |0x002*|32-47|Reserved for HPMOM |
 
