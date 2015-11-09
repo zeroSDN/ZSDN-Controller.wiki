@@ -152,7 +152,7 @@ There are two possible Requests, that are supported by this module: All-Switches
 If all switches are requested, we send a list with every Switch, which is marked as 'active'(meaning we already have all necassary data for the Switch), back to the requesting module.
 If a specific Switch is requested, we look up, whether it is available and 'active'. If both is true, the Switch will be sent back, if not we send a NO-REPLY-message.
 
-####  available Subscriptions: (FROM this module)
+####  Available Subscriptions: (FROM this module)
 
 ----
 
