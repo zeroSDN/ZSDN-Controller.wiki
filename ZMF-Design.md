@@ -158,7 +158,7 @@ IZmfMessagingCoreInterface:
 
 IZmfMessagingService:
 
-```
+```java
     virtual bool start(IZmfMessagingCoreInterface* const corePtr, std::shared_ptr<zmf::data::ModuleHandle> selfHandle, std::shared_ptr<zmf::config::IConfigurationProvider> config) = 0;
     virtual void stop() = 0;
     virtual void peerJoin(std::shared_ptr<zmf::data::ModuleHandle> module) = 0;
