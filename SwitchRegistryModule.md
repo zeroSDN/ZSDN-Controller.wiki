@@ -25,40 +25,6 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 | __Request-Payload__ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetAllSwitchesRequest {}``` |  | __Reply-MessageType__ | [[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]] |
 | __Reply-Payload__ | [[Reply-Container|ZSDN_Core-Modules#Container]] +<br>``` message GetAllSwitchesReply {```<br>```    repeated  Switch switches = 1;```<br>```}``` |
 
-###########################
-----
-
-&nbsp;
-
-###  GetAllSwitches
-
-Query all Switches known to the SwitchRegistryModule. Reply can contain 0 or more Switches.
-
-##### Request-MessageType:
-
-<sub>[[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]</sub>
-
-##### Request-Payload:
-
-<sub>[[Request-Container|ZSDN-Modules#container]] + </sub>
-```protobuf
-message GetAllSwitchesRequest {}
-```
-
-##### Reply-MessageType:
-
-<sub>[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]</sub>
-
-##### Reply-Payload:
-
-<sub>[[Reply-Container|ZSDN-Modules#container]] + </sub>
-
-```protobuf
-message GetAllSwitchesReply {
-    repeated Switch switches = 1;
-}
-```
-##############################
 ----
 
 &nbsp;
@@ -67,28 +33,11 @@ message GetAllSwitchesReply {
 
 Query for a single switch. Request must contain the switchId (datapath id) of the switch. Reply contains the switch with that switchId, or nothing, if the SwitchRegistryModule does not know any switch with that switchId.
 
-##### Request-MessageType:
-<sub>[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]</sub>
-
-##### Request-Payload:
-<sub>[[Request-Container|ZSDN-Modules#container]] + </sub>
-```protobuf
-message GetSwitchByIdRequest {
-    required uint64 switch_dpid = 1;
-}
-```
-
-##### Reply-MessageType:
-<sub>[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]</sub>
-
-
-##### Reply-Payload:
-<sub>[[Reply-Container|ZSDN-Modules#container]] +</sub>
-```protobuf
-message GetSwitchByIdReply { 
-   optional Switch switch = 1;
-}
-```
+| Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
+--- | ---
+|__Request-Payload___|[[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}```|
+|__Reply-MessageType__|[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
+|__Reply-Payload__|[[Reply-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdReply {```<br>```    optional  Switch switch = 1;```<br>```}```|
 
 ----
 
@@ -100,24 +49,12 @@ message GetSwitchByIdReply {
 
 When a switch is added, removed, or changed one of its attributes, an event of this type is published.
 
-##### From-MessageType
-<sub>[[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED)|SwitchRegistryModule#MessageTypes]]</sub>
+|From-MessageType|[[FROM.SWITCH_REGISTRY_MODULE.SWITCH_EVENT.*(ADDED/REMOVED/CHANGED) |SwitchRegistryModule#MessageTypes]]|
+--- | ---
+|__From-Payload__|[[From-Container|ZSDN_Core-Modules#Container]] +<br>```message SwitchEvent{```<br>```    oneof SwitchEventType {```<br>```       Switch switch_added = 1;```<br>```        Switch switch_removed = 2;```<br>```        SwitchChanged switch_changed = 3;```<br>```    }```<br>```    message SwitchChanged {```<br>```        required Switch switch_before = 1;```<br>```        required Switch switch_now = 2;```<br>```    }```<br>```}```|
 
-##### From-Payload
-<sub>[[From-Container|ZSDN-Modules#container]] +</sub>
-```protobuf
-message SwitchEvent{
-    oneof SwitchEventType {
-        Switch switch_added = 1;
-        Switch switch_removed = 2;
-        SwitchChanged switch_changed = 3;
-    }
-    message SwitchChanged {
-        required Switch switch_before = 1;
-        required Switch switch_now = 2;
-    }
-}
-```
+
+---
 
 &nbsp;
 
