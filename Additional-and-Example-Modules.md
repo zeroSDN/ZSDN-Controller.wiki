@@ -13,5 +13,5 @@
 | Name | ModuleTypeID | Summary |
 --- | --- | ---
 | [[LoggingModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module]] | 0x0010 HEX <br> 16 decimal | Logs all zmf pub/sub traffic |
-| [[RestAdminModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#java-rest-admin-module-restadmin]] | 0x0011 HEX <br> 17 decimal | AAL |
+| [[RestAdminModule|https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#java-rest-admin-module-restadmin]] | 0x0011 HEX <br> 17 decimal | REST Interface and Web UI|
 | Reserved | 0x001* HEX <br> 16-31 decimal | Reserved for new ZSDN modules |
