@@ -68,7 +68,7 @@ message HandleOpenflowMessagesRequest {}
 <sub>[[REPLY.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]</sub>
 
 ##### Reply-Payload
-<sub>[[Reply-Container|ZSDN_Core-Modules#Container]] +</sub>
+<sub>[[Reply-Container|ZSDN-Modules#container]] +</sub>
 ```protobuf
 message HandleOpenflowMessagesReply {
     repeated bytes open_flow_message = 1;
