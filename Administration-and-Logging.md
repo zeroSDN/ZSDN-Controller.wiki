@@ -17,9 +17,9 @@ To run the Logging Module, you have to install the Cassandra C++ Driver, which c
 
 Normal users have to download and install following two files:
 * libuv_1.7.X-X_amd64.deb
-* cassandra-cpp-driver_2.X.X-X_amd64.deb
+* cassandra-cpp-driver-dev_2.X.X-X_amd64.deb
 
-Developer might want to install the developer or debug driver.
+Developer might want to install the debug driver.
 
 Once you have started (and enabled) the Logging Module, it will connect to the Apache Cassandra Database. After this, the module will set a subscription to the messages on the ZMF-Bus. For a better performance in large systems, you could change the subscription topic from all messages to a more specific one. Also you can use multiple instances to log a specific type of message on multiple hosts.
 
