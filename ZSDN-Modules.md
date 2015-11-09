@@ -104,7 +104,7 @@ Since creating topics like this is not exactly intuitive, the factories generate
 
 In C++, creating a MessageType looks like this:
 
-```c++
+```C++
 ModuleATopics<MessageType> moduleATopics;
  MessageType t = moduleATopics.to().module_a().build();
 ```
@@ -179,14 +179,14 @@ ModuleATopics<MessageType> moduleATopics;
 
 Adressing of a specific switch:
  
-```c++
+```C++
 SwitchAdapterTopics<MessageType> swTopics;
 MessageType toSwitch = swTopics.to().switchadapter().switchId(42).openflow().packetOut().build();
 ```
 
 You can also stop at any point in the factory and create a MessageType. instead of doing this:
 
-```c++
+```C++
  MessageType tcpPacketIns = swTopics.from().switchadapter().openflow().packet_in().multicast_group_default().ipv4().TCP().build();
 ```
 
