@@ -2,11 +2,11 @@
 
 ##  Information 
 
-|*ModuleTypeID (hex)* |0x0001|
+| ModuleTypeID (hex) |0x0001|
 --- | --- 
-|*ModuleTypeID (decimal)* |1|
-|*Distribution support* |single instance|
-|*Dependencies* |-|
+| ModuleTypeID (decimal) |1|
+| Distribution support* |single instance|
+| Dependencies* |-|
 
 
 &nbsp;
@@ -20,7 +20,12 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 ##  Services Provided (REQUEST/REPLY)
 
+| Request-MessageType | [[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|  
+--- | ---
+| __Request-Payload__ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetAllSwitchesRequest {}``` |  | __Reply-MessageType__ | [[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]] |
+| __Reply-Payload__ | [[Reply-Container|ZSDN_Core-Modules#Container]] +<br>``` message GetAllSwitchesReply {```<br>```    repeated  Switch switches = 1;```<br>```}``` |
 
+###########################
 ----
 
 &nbsp;
@@ -53,7 +58,7 @@ message GetAllSwitchesReply {
     repeated Switch switches = 1;
 }
 ```
-
+##############################
 ----
 
 &nbsp;
