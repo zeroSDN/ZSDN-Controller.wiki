@@ -59,7 +59,7 @@ This enables batch processing of openFlow actions. All openFlow messages contain
 <sub>[[REQUEST.SWITCH_ADAPTER.OPENFLOW.HANDLE_OPENFLOW_MESSAGE|SwitchAdapter#MessageTypes]]</sub>
 
 ##### Request-Payload
-<sub>[[Request-Container|ZSDN_Core-Modules#Container]] + </sub>
+<sub>[[Request-Container|ZSDN-Modules#Container]] + </sub>
 ```protobuf
 message HandleOpenflowMessagesRequest {}
 ```
