@@ -5,8 +5,8 @@
 | ModuleTypeID (hex) |0x0001|
 --- | --- 
 | ModuleTypeID (decimal) |1|
-| Distribution support* |single instance|
-| Dependencies* |-|
+| Distribution support |single instance|
+| Dependencies |-|
 
 
 &nbsp;
@@ -35,7 +35,7 @@ Query for a single switch. Request must contain the switchId (datapath id) of th
 
 | Request-MessageType|[[REQUEST.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
 --- | ---
-|__Request-Payload___|[[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}```|
+|__Request-Payload__|[[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdRequest {```<br>```    required uint64 switch_dpid = 1;```<br>```}```|
 |__Reply-MessageType__|[[REPLY.SWITCH_REGISTRY_MODULE.GET_SWITCH_BY_ID|SwitchRegistryModule#MessageTypes]]|
 |__Reply-Payload__|[[Reply-Container|ZSDN_Core-Modules#Container]] +<br>```message GetSwitchByIdReply {```<br>```    optional  Switch switch = 1;```<br>```}```|
 
