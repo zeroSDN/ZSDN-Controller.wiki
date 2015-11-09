@@ -169,7 +169,7 @@ TO = 0x01
 
 This will add the option to build the topic using both wildcard, and the given default value:
 
-```c++
+```C++
 ModuleATopics<MessageType> moduleATopics;
  MessageType default = moduleATopics.to().example_module_a().some_event_default().build();
  MessageType custom  = moduleATopics.to().example_module_a().some_event(123).build();
