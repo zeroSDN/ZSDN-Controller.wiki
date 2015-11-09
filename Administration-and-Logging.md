@@ -169,7 +169,7 @@ In the last field you will find the _timestamp_ of the message.
 The The Logging tab is a JavaScript page which allows displaying and filtering of logged messages. It uses angularJS to create the table and for XHR. These Requests will be send to the REST interface of the JAVA administration module.
 The data in the response is a JSON object which has following structure:
 
-<pre>json
+<pre>
 { 
     {
         id : '<Unique ID>',
@@ -191,7 +191,7 @@ The data in the response is a JSON object which has following structure:
 
 According to our "Module Lifecycle", not every module that is started once is also enabled. The Module Administration can give you an overview, which module is started and/or enabled. If a module is only started - but not enabled - the user can enable the module here. Also the user can disable a module or stop it. Please notice: you can't restart a module that is stopped via the Web GUI.
 
-```json
+<pre>
 [
 	{
 		"name" : "<ModuleName>",
@@ -206,14 +206,14 @@ According to our "Module Lifecycle", not every module that is started once is al
 	}
 ]
 
-```
+</pre>
 
 ## Topology View
 
 The Topology View will allow you a global view on the network. The links between the nodes will change the color from black to red, depending on the load.
 
 Sample JSON for Topology View:
-```json
+<pre>
 {
 	"nodes" : [{
 			"name" : "<node name>",
@@ -236,4 +236,4 @@ Sample JSON for Topology View:
 		}
 	]
 }
-```
+</pre>
