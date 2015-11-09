@@ -192,7 +192,7 @@ You can also stop at any point in the factory and create a MessageType. instead 
 
 You can also simply do this:
 
-```java
+```C++
  MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().multicast_group_default().ipv4().build();
 ```
 
@@ -206,15 +206,15 @@ If you want to know whether a Message is of a certain type, you can compare them
 
 If, for example, you get a Message and don't know anything about it (usually you should at least know the general type of messages you are handling), you can do the following:
 
-```java
- MessageType fromSwitch = From().switchadapter().build(); // assume we dont know the exact topic
+```C++
+ MessageType fromSwitch = swTopics.from().switchadapter().build(); // assume we dont know the exact topic
 ```
 
 Now we want to find out what exactly received is.
 Using this notation, you can find out any relationship between two MesageTypes:
 
-```java
- MessageType fromSwitchOpenflow = FROM().switchadapter().openflow().build();
+```C++
+ MessageType fromSwitchOpenflow = swTopics.from().switchadapter().openflow().build();
  
  fromSwitch.containsTopic(fromSwitchOpenflow) ->  false // fromSwitchOpenflow is more specific 
  fromSwitchOpenFlow.containsTopic(fromSwitch) ->  true  // fromSwitch is less specific than fromSwitchOpenFlow
