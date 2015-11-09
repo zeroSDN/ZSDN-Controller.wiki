@@ -8,13 +8,6 @@
 |[[LinkDiscoveryModule]]    |0x0005|5| Finds out about links between switches.                                                    |
 |[[TopologyModule]]         |0x0006|6| Provides a full topology of the network, including switches and links between them.        |
 |[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches.                                          |
-
-&nbsp;
-
-## Additional Modules
-
-| Name | ModuleTypeID | Summary |
---- | --- | ---
 | [[ARPModule]]              | 0x0003 HEX <br> 3 decimal | Answers ARP-Requests directly to reduce flooding in the network.                           |
 | [[SimpleForwardingModule]] | 0x0004 HEX <br> 4 decimal | Packets are forwarded to their destinations using PacketOut messages. (Layer 2 forwarding) |
 | [[ForwardingModule]]       | 0x0009 HEX <br> 9 decimal | Installs routes based on layer-2 info(dst-mac). |
