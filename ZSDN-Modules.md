@@ -44,7 +44,7 @@ The message type identifier is a 32 byte long field to identify a message. It is
 
 .topics files declare what Message Types a module supports.
 
-From this file, factories for creating topics are created in C++.
+From this file, factories for creating topics are created in C++ and Java.
  
 Using these factories yields a MessageType. the MessageType denotes the type of a message sent in ZSDN.
 
