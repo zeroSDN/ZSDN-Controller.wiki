@@ -144,5 +144,3 @@ message SomePayload {
 
 
 ```
-
-NOTE: Currently the controller doesn't handle VLAN tagged packets.
