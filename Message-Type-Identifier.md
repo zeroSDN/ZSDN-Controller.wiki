@@ -67,27 +67,27 @@ Since creating topics like this is not exactly intuitive, the factories generate
 In C++, creating a MessageType looks like this:
 
 ```c++
- MessageType t = TO().module_a().build();
+ModuleATopics<MessageType> moduleATopics;
+ MessageType t = moduleATopics.to().module_a().build();
 ```
 
 which is equivalent of manually building a MessageType like this, if you want to do it manually:
 
 ```
+ModuleATopics<MessageType> moduleATopics;
  MessageType t;
- t.AppendMatch8(0x01);
- t.AppendMatch16(0x0009);
+ moduleATopics.append<uint8_t>(0x01);
+ moduleATopics.append<uint16_t>(0x0009);
 ```
 
 Topic definition is strictly hierarchical. On layer 0 (no indendation) top level topics are declared.
 These are:
 
 ```
- - GENERAL : TODO
  - TO      : Top level topic for all Messages to modules.                       (0x01 -> 1 byte)
  - FROM    : Top level topic for all Messages from modules.                     (0x02 -> 1 byte)
  - REQUEST : All requests a module supports                                     (0x03 -> 1 byte)
  - REPLY   : All reply topics the Module can send back for an incoming request.	(0x04 -> 1 byte)
- - SYSTEM  : TODO
 ```
 
 On the second layer of these types, the name of the module together with its module-type-ID is written in hexadecimal notation.
