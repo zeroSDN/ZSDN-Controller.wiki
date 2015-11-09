@@ -19,7 +19,7 @@ message AttachmentPoint{
 
 Optional additional information about a SwitchPort.
 
-```
+```protobuf
 message PortSpecs {
 	optional uint64 MAC_address = 1; /* mac address of port */
 	optional string port_name = 2; /* Name of port */
@@ -38,7 +38,7 @@ message PortSpecs {
 
 Anything discovered in the network that has a mac_address and is NOT an OpenFlow switch.
 
-```
+```protobuf
 message Device {
     required uint64 MAC_address = 1;
     repeated uint32 IPv4_address = 2;
@@ -55,7 +55,7 @@ message Device {
 A more advanced representation of a specific port of a specific switch.
 This is an AttachmentPoint + optionally additional information about that specific port.
 
-```
+```protobuf
 message SwitchPort {
 	required AttachmentPoint attachment_point = 1;
 	optional PortSpecs port_specs = 2;
@@ -68,7 +68,7 @@ message SwitchPort {
 Simple representation of a directed link between two Attachment points:
 A link from  (source.switch_dpid,source.switch_port)  ----> (target.switch_dpid, target.switch_port) 
 
-```
+```protobuf
 message SwitchToSwitchLink {
 	required AttachmentPoint source = 1;
 	required AttachmentPoint target = 2;
@@ -79,7 +79,7 @@ message SwitchToSwitchLink {
 
 Additional information about the switch
 
-```
+```protobuf
 message SwitchSpecs {
 	optional uint32 n_buffers = 1; /* Max packets buffered at once. */
 	optional uint32 n_tables = 2; /* Number of tables supported by datapath.(8 bit) */
@@ -92,7 +92,7 @@ message SwitchSpecs {
 
 ## Switch
 
-```
+```protobuf
 message Switch {
 	required uint64 switch_dpid = 1;
 	required uint32 openflow_version = 2; // 8bit Value OFP_VERSION
@@ -103,7 +103,7 @@ message Switch {
 
 ## Topology
 
-```
+```protobuf
 message Topology {
 	repeated Switch switches = 1;
 	repeated SwitchToSwitchLink switch_to_switch_links = 2;
