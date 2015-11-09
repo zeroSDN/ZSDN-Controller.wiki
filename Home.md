@@ -130,38 +130,6 @@ Module applications call the run method of the ZMF framework (eg. from the main 
 
 For further information about ZMF see [[ZMF_Design|ZMF Design]].
 
-## Module Implementations
-
-Currently there exist module implementations for the following [[ZSDN Core-Modules]]:
-
-|*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
---- | --- | --- | ---
-|[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
-|[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network                            |
-|[[DeviceModule]]           |0x0002|2| Knows about all devices in the network (excluding switches).                               |
-|[[LinkDiscoveryModule]]    |0x0005|5| Finds out about links between switches.                                                    |
-|[[TopologyModule]]         |0x0006|6| Provides a full topology of the network, including switches and links between them.        |
-|[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches                                           |
-
-Furthermore we created these [[ZSDN Additional and Example Modules| Additional-and-Example-Modules]]:
-
-*ZSDN C++ Modules:*
-
-|*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
---- | --- | --- | ---
-|[[ARPModule]]              |0x0003|3| Answers ARP-Requests directly to reduce flooding in the network.                           |
-|[[SimpleForwardingModule]] |0x0004|4| Packets are forwarded to their destinations using PacketOut messages. (Layer 2 forwarding) |
-|[[ForwardingModule]]       |0x0009|9| Installs routes based on layer-2 info(dst-mac).                                            |
-
-*Other Modules:*
-
-|*Name*|*ModuleTypeID HEX*|*ModuleTypeID Decimal*|*Summary*|
---- | --- | --- | ---
-|[[LoggingModule|Administration-and-Logging]]|0x0010|16| Logs all zmf pub/sub traffic.                                     |
-|[[RestAdminModule|Administration-and-Logging]]|0x0011|17| provides REST-interface for enabling and disabling modules in the network |
-| Reserved for TeamZero |0x001*|16-31|Reserved for TeamZero |
-| Reserved for HPMOM    |0x002*|32-47|Reserved for HPMOM |
-
 ## How To Write Your Own Module
 
 All modules are derived from the _AbstractModule_-class. It provides a basic frame for each module.
