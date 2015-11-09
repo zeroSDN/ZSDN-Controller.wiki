@@ -22,7 +22,8 @@ The SwitchRegistryModule knows about all switches in the SDN-network. This modul
 
 | Request-MessageType | [[REQUEST.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]|  
 --- | ---
-| __Request-Payload__ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetAllSwitchesRequest {}``` |  | __Reply-MessageType__ | [[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]] |
+| __Request-Payload__ | [[Request-Container|ZSDN_Core-Modules#Container]] +<br>```message GetAllSwitchesRequest {}``` |
+| __Reply-MessageType__ | __[[REPLY.SWITCH_REGISTRY_MODULE.GET_ALL_SWITCHES|SwitchRegistryModule#MessageTypes]]__ |
 | __Reply-Payload__ | [[Reply-Container|ZSDN_Core-Modules#Container]] +<br>``` message GetAllSwitchesReply {```<br>```    repeated  Switch switches = 1;```<br>```}``` |
 
 ----
