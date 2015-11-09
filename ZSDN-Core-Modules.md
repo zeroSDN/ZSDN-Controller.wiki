@@ -1,13 +1,13 @@
 ## Core-Modules
 
-|*Name*|*ModuleTypeID Hex*|*ModuleTypeID Decimal*|*Summary*|
+|*Name*|*ModuleTypeID Hex*|*Summary*|
 --- | --- | --- | ---
-|[[SwitchAdapter]]          |0x0000|0| Wraps an OpenFlow switch as a module.                                                      |
-|[[SwitchRegistryModule]]   |0x0001|1| Provides detailed information about all switches in the network.                           |
-|[[DeviceModule]]           |0x0002|2| Knows about all devices in the network (excluding switches).                               |
-|[[LinkDiscoveryModule]]    |0x0005|5| Finds out about links between switches.                                                    |
-|[[TopologyModule]]         |0x0006|6| Provides a full topology of the network, including switches and links between them.        |
-|[[StatisticsModule]]       |0x0008|8| Collects port- and tablestatistics from Switches.                                          |
+|[[SwitchAdapter]]          |0x0000| Wraps an OpenFlow switch as a module.                                                      |
+|[[SwitchRegistryModule]]   |0x0001| Provides detailed information about all switches in the network.                           |
+|[[DeviceModule]]           |0x0002| Knows about all devices in the network (excluding switches).                               |
+|[[LinkDiscoveryModule]]    |0x0005| Finds out about links between switches.                                                    |
+|[[TopologyModule]]         |0x0006| Provides a full topology of the network, including switches and links between them.        |
+|[[StatisticsModule]]       |0x0008| Collects port- and tablestatistics from Switches.                                          |
 
 ## Other Modules
 
