@@ -2,7 +2,7 @@
 
 ### Setup of cross compiling environment:
 
-* run: 17:19:26 
+* run:
 
 ```bash
 sudo apt-get install git rsync cmake libc6-i386 lib32z1 lib32stdc++6
