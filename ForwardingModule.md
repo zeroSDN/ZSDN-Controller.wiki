@@ -17,7 +17,7 @@
 
 **Note: This is a demo module demonstrating the possibility to install flows on switches for OpenFlow 1.0 and 1.3.**
 
-The SimpleForwardingModule receives PacketIn messages and does layer 2 forwarding (looking up the destination MAC adress of the ethernet frame and installing flows in the network from the source of the packet to the desired target, if the target is known).
+The SimpleForwardingModule receives PacketIn messages and does layer 2 forwarding (looking up the destination MAC address of the Ethernet frame and installing flows in the network from the source of the packet to the desired target, if the target is known).
 
 &nbsp;
 
