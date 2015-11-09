@@ -56,7 +56,9 @@ MODULE_A is represented by its module type id, which is 2 bytes long - lets assu
 
 The actual messageId will therefore look like this internally:
 
+```
  {1,0,9} or {0x01,0x00,0x09}
+```
 
 - the first byte beeing "TO" and the next 2 bytes "MODULE_A".
  
@@ -64,14 +66,17 @@ Since creating topics like this is not exactly intuitive, the factories generate
 
 In C++, creating a MessageType looks like this:
 
+```c++
  MessageType t = TO().module_a().build();
+```
 
 which is equivalent of manually building a MessageType like this, if you want to do it manually:
 
+```
  MessageType t;
  t.AppendMatch8(0x01);
  t.AppendMatch16(0x0009);
-
+```
 
 Topic definition is strictly hierarchical. On layer 0 (no indendation) top level topics are declared.
 These are:
@@ -94,30 +99,40 @@ since each module type has a unique ID.
 
 It is VERY IMPORTANT to write the numbers in hexadecimal notation -
 When the code is generated, the number of digits will determine the datatype for this topic part.
- 
- 0x00                   is interpreted as a constant uint8_t 	(byte)
- 0x0000                 is interpreted as a constant uint16_t 	(short) 
- 0x00000000             is interpreted as a constant uint32_t 	(int)
- 0x0000000000000000     is interpreted as a constant uint64_t 	(long)
+
+| Notation | interpreted as | 
+--- | ---
+| 0x00                 |  constant uint8_t 	(byte) |
+| 0x0000               |  constant uint16_t 	(short) |
+| 0x00000000           |  constant uint32_t 	(int) |
+| 0x0000000000000000   |  constant uint64_t 	(long) |
  
 If, instead of a constant, a variable should be set at a certain point, simply replace a concrete value by question marks:
  
- 0x??                   is interpreted as a variable uint8_t 	(byte)
- 0x????                 is interpreted as a variable uint16_t 	(short) 
- 0x????????             is interpreted as a variable uint32_t 	(int)
- 0x????????????????     is interpreted as a variable uint64_t 	(long)
+| Notation | interpreted as |
+--- | ---
+| 0x??                   | variable uint8_t 	(byte) |
+| 0x????                 | variable uint16_t 	(short) |
+| 0x????????             | variable uint32_t 	(int) |
+| 0x????????????????     | variable uint64_t 	(long) |
 
 This allows, just for example, the adressing of a specific switch:
  
+```java
  MessageType toSwitch = TO().switchadapter().switchId(42).openflow().packetOut().build();
+```
 
 You can also stop at any point in the factory and create a MessageType. instead of doing this:
 
+```java
  MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().IPv4().TCP().build();
+```
 
 You can also simply do this:
 
+```java
  MessageType tcpPacketIns = FROM().switchadapter().openflow().packet_in().build();
+```
 
 which means that you will receive all packet-in messages, not only those of type IPv4+TCP.
 
@@ -133,6 +148,7 @@ If, for example, you get a Message and don't know anything about it (usually you
 
 Now we want to find out what exactly received is.
 Using this notation, you can find out any relationship between two MesageTypes:
+
 ```java
  MessageType fromSwitchOpenflow = FROM().switchadapter().openflow().build();
  
