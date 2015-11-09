@@ -77,8 +77,7 @@ If the received message is a *Table_stats_reply* message, the StatisticsModule g
 | active_count | Number of active entries. |
 | lookup_count | Number of packets looked up in table. |
 | matched_count | Number of packets that hit table. |
-| table_id|Identifier of table.  Lower numbered tables
-are consulted first. |
+| table_id|Identifier of table.  Lower numbered tables are consulted first. |
 | max_entries | Max number of entries supported. (only available in open flow version 1.0) |
 
 If the received message is a *Port_stats_reply* message, the StatisticsModule gathers the following information:
@@ -93,8 +92,7 @@ If the received message is a *Port_stats_reply* message, the StatisticsModule ga
 | rx_dropped | Number of packets dropped by RX. |
 | tx_dropped | Number of packets dropped by TX. |
 | rx_errors | Number of receive errors.  This is a super-set of more specific receive errors and should be greater than or equal to the sum of all rx_*_err values. |
-| tx_errors | Number of transmit errors.  This is a super-set of more specific transmit errors and should be greater than or equal to the sum of all
-tx_*_err values (none currently defined.) |
+| tx_errors | Number of transmit errors.  This is a super-set of more specific transmit errors and should be greater than or equal to the sum of all tx_*_err values (none currently defined.) |
 | collisions | Number of collisions. |
 
 **Data Management:**
