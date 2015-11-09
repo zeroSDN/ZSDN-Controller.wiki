@@ -35,7 +35,7 @@
 # Brief Architectural Summary
 
 All Modules share a common pattern for MessageTypes and protobuf message formats. This is explained in more detail here:  
-[[MessageType and protobuf format|Design_Document#Topics]]
+[[MessageType and protobuf format|Message-Type-Identifier]]
 
 ## MessageTypes
 
