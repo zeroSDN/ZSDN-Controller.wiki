@@ -64,6 +64,85 @@ message From {
 ```
 The same is true for TO, REQUEST and REPLY. This pattern allows easy extensions which can be handled at runtime - modules can depend on parsing the respective top-level message first, then check the actual Message they are interested in.
 
-**ALL COMMUNICATION BASED ON PROTOBUFFERS IS HANDLED THIS WAY. NEVER TRY TO DIRECTLY PARSE A SUBMESSAGE!**
+Third party Modules are free to send their data in any format they want - however, all standard components of ZSDN use google protocol buffers for communication. 
+
+Each ZSDN module has its own .proto file containing all messages belonging to the module.
+The top level messages are equal to the top level topics - To, From, Request, Reply.
+Using a top level message as container for exactly one subtype of message allows easy runtime checks on the type of a message - for example, a Module a can parse *all its messages* it receives as a request as a "Request" msg - and then look up the specific subtype.
+
+IMPORTANT: Not every topic (see .topics / MessageType) has to have an associated protobuf message - there is no point in having hundreds of submessages for something that can be expressed as a single integer in a top level message, for example. Modules have to specify the kind of protobuf message expected/sent out for each topic in the topics file. 
+
+```protobuf
+package ExampleModuleA_Proto;
+
+// Main message type for messages TO ExampleModuleA
+
+message To {
+
+    oneof ToMsg {
+        SomeEvent someEvent = 1;
+        AnotherEvent anotherEvent = 2;
+        SomeRequest someRequest = 3;
+    }
+
+    // SubMessage definition of ExampleModuleA
+
+    message SomeEvent {
+        required string foo = 1;
+        optional uint32 bar = 2;
+    }
+
+    message AnotherEvent {
+        required string foo = 1;
+        optional uint32 bar = 2;
+    }
+
+    message SomeRequest {
+        repeated uint64 bar = 1;
+        repeated SomePayload payload = 2;
+    }
+}
+
+// Main message type for messages FROM ExampleModuleA
+
+message From {
+
+    oneof FromMsg {
+        RandomNumber randomNumbers = 1;
+    }
+
+    message RandomNumber {
+        required uint64 randomNumber = 1; 
+        optional SomePayload payload = 2;
+    }
+}
+
+message Request {
+    oneof Req {
+        SomeRequest request = 1;
+    }
+    message SomeRequest {}
+}
+
+message Reply {
+    oneof Rep {
+         SomeReply reply = 1;
+    }
+    message SomeReply{}
+}
+
+
+
+
+// Message types used in both FROM and TO messages
+
+message SomePayload {
+    required string something = 1;
+    required bytes payload = 2;
+}
+
+
+
+```
 
 NOTE: Currently the controller doesn't handle VLAN tagged packets.
