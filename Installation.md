@@ -19,6 +19,9 @@ The folling commands assume apt-get to be installed, however, you should be able
 * Install Mininet
  * sudo apt-get install mininet
 
+* Install libpcap
+ * sudo apt-get install flex byacc
+
 * Install Git
  * sudo apt-get install git
 
