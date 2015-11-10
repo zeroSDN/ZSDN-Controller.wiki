@@ -1,4 +1,4 @@
-**Installation/Deployment**
+**Installation**
 * [[Binary Releases]]
 * [[Virtual Machines]]
 * [[Build System]]
