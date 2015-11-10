@@ -141,7 +141,7 @@ Note that - just like with publish subscribe, Request Reply also uses additional
 
 ### Communicating with other modules
 
-#### Publish/subscribe
+#### Publish/Subscribe
 
 You can publish messages through the ZMF. Every module that is subscribed to your message type under which the message is published will automatically receive the message. For sending OpenFlow packet to a Switch, you would publish to a SwitchAdapter (_to_ SwitchAdapter). If you module publishes events, you would publish them as beeing _from_ you.
 Here an example of a module publishing a message:
@@ -159,7 +159,7 @@ getZmf()->publish(
 );
 ````
 
-#### Request/reply
+#### Request/Reply
 
 You can use requests to get information directly from a specific other module. Therefore you have to create a request and check read the data from the reply, which you receive.
 Here an example of a module doing a request:
