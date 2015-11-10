@@ -5,7 +5,7 @@
 The Administration and Logging Module consists of these four parts:
 * Logging Module (written in C++)
 * Apache Cassandra Database
-* REST Admin Module (written in JAVA)
+* Web Admin Module (written in JAVA)
 * Web GUI
 
 # C++ Logging Module
@@ -95,15 +95,17 @@ To open cqlsh:
 cqlsh
 ```
 
-# JAVA REST Admin Module (RESTAdmin)
+# JAVA Web Admin Module (WebAdmin)
 
-The Java Administration Module provides a REST interface which provides data and allows module control. It is a Java web application archive (WAR) which runs on the tomcat server.
+The Java Administration Module provides a Web GUI and a REST interface which provides data and allows module control. 
+It is a Java web application archive (WAR) which runs on the tomcat server or standalone with embedded tomcat server.
 The project itself is a Maven web project, which uses the Apache Maven build automation tool for the projects dependencies and build life cycles. 
+
 
 
 ## Technology
 
-The RESTAdmin is utilizing the following packages:
+The WebAdmin is utilizing the following packages:
 
 * javax.servlet
 * JAX-RS: Java API for RESTful Web Services
@@ -115,19 +117,35 @@ JAX-RS provides the base of the REST interface in JAVA while Jersey is a framewo
 ### Dependencies
 
 The following dependencies are included through the projects Maven pom file: asm, gson, cassandra-driver-core, servlet-api, rest-assured, json-schema-validator, junit.
-The only non-maven dependency is jersey-bundle-1.19.jar which is located inside ```/RESTAdmin/WebContent/WEB-INF/lib/``` and consist of a bundle of dependencies required for jersey.
 
 As seen above, you don't have to install the Cassandra (Java) driver by yourself.
 
+
 ## Usage
 
-The REST Admin Module is a WAR file and can be deployed on a tomcat server. It has been used and tested on tomcat 7 but you might be able to run it on a different version.
-Once correctly deployed, it starts automatically and can be accessed at
-http://localhost:8080/RESTAdmin/
+The WebAdmin can be deployed on a webserver or started as standalone jar with embedded Apache Tomcat 7.
+The maven build will build both, the war file and the standalone jar.
+
+Once correctly started the Web GUI can be accessed at
+http://localhost:8080/
+
+The REST interface is available under
+http://localhost:8080/rest
+
+
+### Standalone jar
+
+To start the WebAdmin module as standalone jar you can simply run the web-admin-standalone.jar. This will start the embedded tomcat server and deploy the WebAdmin application automatically.
+
+### Webserver Deployment
+
+The Web Admin Module is available as WAR file and can be deployed on a tomcat server. It has been used and tested on tomcat 7 but you might be able to run it on a different version.
+The WebAdmin Module should be deployed as root application.
+
 
 ## REST Interface
 
-The REST Admin Module provides a REST Interface. If the user doesn’t want to use the implemented front end, the user can create his own and use the REST Interface of the REST Admin Module.
+The Web Admin Module provides a REST Interface. If the user doesn’t want to use the implemented front end, the user can create his own and use the REST Interface of the REST Admin Module.
 
 
 GET requests:
@@ -178,7 +196,7 @@ The main application logic itself is inside the AdminModule class, which extends
 
 # Web GUI
 
-In the REST Admin Module you will find an example implementation for a web UI. To get access, just run the REST Admin Module and open the URL <server-url>/RESTAdmin/ in your Browser.
+In the Web Admin Module you will find an example implementation for a web UI. To get access, just run the Web Admin Module and open the URL <server-url>/ in your Browser.
 
 The Web UI is written in HTML5 and JavaScript. [AngularJS](https://angularjs.org/) is used to create the tables and send http requests. These requests will be send to the REST Interface of the Java Administration Module. [D3.js](http://d3js.org/) is used to create the topo tree. 
 
