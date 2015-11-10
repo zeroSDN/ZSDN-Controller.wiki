@@ -142,10 +142,10 @@ Also, the source code of  the Core modules is well documented and serves as exam
 
 The next section explains some key concepts regarding Modules.
 
-### startup (enable())
+### Startup (enable())
 
 First there is the enable()-method. This method is called when the module is enabled, meaning here is where code for start-up will have to be inserted.
-Here you can subscribe to another module if you want to react to their (specific) messages. As an example the subscription to an IPV4 message from an SwitchAdapter:
+Here you can subscribe to another module if you want to react to their (specific) messages. As an example the subscription to an IPV4 message from all OpenFlow Switches (SwitchAdapters):
 ````C++
 getZmf()->subscribe(
 	switchAdapterTopics_.from().switch_adapter().openflow().packet_in().multicast_group_default().ipv4().build(),
@@ -155,28 +155,30 @@ getZmf()->subscribe(
 	});
 ````
 
-Do not forget to include the specific topics file. For example for the switchadapter_topics used above you would have to include
-"#include <zsdn/topics/SwitchAdapter_topics.hpp>".
+Do not forget to include the specific topics file. For example for the switchAdapterTopics used above you would have to include
+"#include <zsdn/topics/SwitchAdapterTopics.hpp>".
 
 Another possibility is to request all existing modules of a certain kind that are enabled within ZMF, e.g. all SwitchAdapter-Instances
-<pre>
-std::list<std::shared_ptr<zmf::data::ModuleHandle>> moduleList = getZmf()->getPeerRegistry()->getPeersWithType(
+````C++
+list<shared_ptr<ModuleHandle>> moduleList = getZmf()->getPeerRegistry()->getPeersWithType(
             zsdn::MODULE_TYPE_ID_SwitchAdapter, true);
-</pre>
+````
+Will return a list of all currently active SwitchAdapters.
 
-### stopping the module (disable())
+### Stopping the module (disable())
 
-The disable()-method is called when the instance is disabled or stopped permanently. Every used memory space should be released in this method and running threads should be terminated for a clean shutdown.
+The disable()-method is called when the instance is disabled (or before beeing stopped permanently). Every action taken in enable should be undone here so that the module can cleanly enable again afterwards.
 
-## reacting to other modules
+## Reacting to other modules
 
-### publish/subscribe
+### Publish/Subscribe
 
-You can subscribe to certain messages of other modules. The method you define will then be called every time u receive the message type you subscribed to.
+You can subscribe to certain messages of other modules. The method you define will then be called every time you receive the message type you subscribed to.
 For an example on how to subscribe refer to [[this|Home#startup (enable())]].
 The following example will show how to process an IPv4 message:
-<pre>
-void YourModule::handleIPv4SubscriptionMethod(const zmf::data::ZmfMessage& message, const zmf::data::ModuleUniqueId& id) {
+
+````C++
+void YourModule::handleIPv4SubscriptionMethod(const ZmfMessage& message, const ModuleUniqueId& id) {
     // Unpack ZmfMessage which contains OpenFlow packet
     of_object_t* ofPacketIn = zsdn::of_object_new_from_data_string_copy(message.getData());
 
@@ -203,53 +205,61 @@ void YourModule::handleIPv4SubscriptionMethod(const zmf::data::ZmfMessage& messa
      }
 }
 
-</pre>
+````
 
-#### state changes (handleModuleStateChange())
+Note that in ZSDN, all Modules communicate using google protocol buffers, with the exception of the SwitchAdapter, which communicates using OpenFlow messages. Custom modules are free to use any communication protocol they want. 
+
+#### State changes (handleModuleStateChange())
 
 The handleModuleStateChange()-method is called, when an other modules changes LifecycleState (meaning it is disabled, enabled or stopped). In this method one can define how to react to other modules.
 As an example we print a message every time any instance of SwitchAdapter changes its LifecycleState.
-<pre>
-void YourModule::handleModuleStateChange(std::shared_ptr<zmf::data::ModuleHandle> changedModule,
-                                                   zmf::data::ModuleState newState,
-                                                   zmf::data::ModuleState lastState) {
-    if (changedModule.get()->UniqueId.TypeId == zsdn::MODULE_TYPE_ID_SwitchAdapter) {
-            printf("A SwitchAdapter changed State")
-     }
+````C++
+void YourModule::handleModuleStateChange(
+	std::shared_ptr<zmf::data::ModuleHandle> changedModule,
+	zmf::data::ModuleState newState,
+	zmf::data::ModuleState lastState) 
+{
+	if (changedModule.get()->UniqueId.TypeId == zsdn::MODULE_TYPE_ID_SwitchAdapter) {
+		printf("A SwitchAdapter changed State")
+	}
 }
-</pre>
+````
 
-#### request/reply (handleRequest())
+#### Request/Reply (handleRequest())
 
-The handleRequest()-method is called when an other module sends a request to your module. Here you have to parse the request and act depending on the request type.
+The handleRequest()-method is called when an other module sends a request to your module.  In the case of ZSDN, all requests and replies are google protocol buffer messages. Request/Reply always involves only two modules, the requesting and the replying module. You have to parse the request and act depending on the request type.
 As an example here the processing of a dummy request:
-<pre>
-zmf::data::ZmfOutReply YourModule::handleRequest(const zmf::data::ZmfMessage& message,
-                                                           const zmf::data::ModuleUniqueId& sender) {
-    YourModule_Proto::Request request;
-    bool parseSuccess = request.ParseFromArray(message.getDataRaw(), message.getDataLength());
-    if (!parseSuccess) {
-        return zmf::data::ZmfOutReply::createNoReply();
-    }
-    switch (request.RequestMsg_case()) {
-        case YourModule_Proto::Request::kThisIsARequest: {
-            YourModule_Proto::Reply reply;
-            //set the reply-data if necessary
-            zmf::data::MessageType topicsdReply_ = yourmodule_topics::REPLY().your_module().this_is_a_request().build();
-            return zmf::data::ZmfOutReply::createImmediateReply(
-                    zmf::data::ZmfMessage(topicsReply_, reply.SerializeAsString()));
-            break;
-        }
-    }
-    return zmf::data::ZmfOutReply::createNoReply();
+
+````C++
+zmf::data::ZmfOutReply YourModule::handleRequest(
+	const zmf::data::ZmfMessage& message,
+	const zmf::data::ModuleUniqueId& sender) 
+{
+	YourModule_Proto::Request request;
+	bool parseSuccess = request.ParseFromArray(message.getDataRaw(), message.getDataLength());
+	if (!parseSuccess) {
+		return zmf::data::ZmfOutReply::createNoReply();
+	}
+	switch (request.RequestMsg_case()) {
+		case YourModule_Proto::Request::kThisIsARequest: {
+			YourModule_Proto::Reply reply;
+			//set the reply-data if necessary
+			zmf::data::MessageType topicsdReply_ = yourModuleTopics_reply().your_module().this_is_a_request().build();
+			return zmf::data::ZmfOutReply::createImmediateReply(
+				zmf::data::ZmfMessage(topicsReply_, reply.SerializeAsString()));
+			break;
+		}
+	}
+	return zmf::data::ZmfOutReply::createNoReply();
 }
-</pre>
+````
+Note that - just like with publish subscribe, Request Reply also uses additional message identifiers (MessageType/Topics), in this case, _your_module().this_is_a_request().build();_. While not necessary, this feature can be used to know what type of request was received without having to know how to parse it (essentially meaning that this is a label for the request). 
 
 ### communicating with other modules
 
 #### publish/subscribe
 
-You can publish messages through the ZMF. Every module that is subscribed to your message type under which the message is published will automatically receive the message.
+You can publish messages through the ZMF. Every module that is subscribed to your message type under which the message is published will automatically receive the message. For sending OpenFlow packet to a Switch, you would publish to a SwitchAdapter (_to_ SwitchAdapter). If you module publishes events, you would publish them as beeing _from_ you.
 Here an example of a module publishing a message:
 
 <pre>
