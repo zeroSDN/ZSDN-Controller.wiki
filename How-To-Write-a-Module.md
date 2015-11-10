@@ -23,6 +23,8 @@ vector<ModuleDependency> deps =
 }
 ````
 
+The dependencies are supplied to the constructor of the Abstract module.
+
 
 ### Startup (enable())
 
