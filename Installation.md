@@ -35,4 +35,4 @@ You can do this by opening an console in this folder and type the following:
 
 This starts the installation process of ZSDN which may take some time. When the installation was successful you may run also the _build-modules.sh_ script at any time, which rebuilds the executables of selected and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
 
-For more details see [Build System]
+For more details about building modules see [[Build System]]
