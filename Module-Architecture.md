@@ -12,8 +12,11 @@ Module applications call the run method of the ZMF framework (eg. from the main 
 
 For further information about ZMF see [ZMF Wiki](https://github.com/zeroSDN/ZMF/wiki).
 
-# MessageTypes
-## General Information
+# Communication
+
+## MessageTypes
+
+### General Information
 
 The message type identifier is a 32 byte long field to identify a message. It is used for matching for pub/sub messages.
 
