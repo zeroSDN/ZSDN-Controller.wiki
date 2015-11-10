@@ -53,10 +53,6 @@ You can do this by opening an console in this folder and type the following:
 
 This starts the installation process of ZSDN which may take some time. When the installation was successful you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
 
-## How to write a Module
-
-See [[How-To-Write-a-Module]]
-
 # Quick Start
 
 We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under "util/startup-selector/target".
@@ -129,6 +125,12 @@ The _ZMQMessagingService_ provides functionality to modules that can be used for
 Module applications call the run method of the ZMF framework (eg. from the main method) to start the ZMF instance.
 
 For further information about ZMF see [ZMF Wiki](https://github.com/zeroSDN/ZMF/wiki).
+
+
+## How to write a Module
+
+See [[How-To-Write-a-Module]]
+
 
 ## Working with Eclipse
 
