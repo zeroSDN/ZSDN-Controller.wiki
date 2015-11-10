@@ -5,7 +5,7 @@ In the /util folder you find the script **create-new-cpp-module.sh** (or the res
 The script will ask you for the name the module should carry and the unique id it should have, which must be given as hex, e.g. _00f2_.
 
 Afterwards a folder with the provided module name will be created in the **/modules/cpp**(or java) folder. This folder will already contain a buildable project for your previously created module, which you can build using cmake (in case of C++) or maven (in case of java). 
-The folder also contains the [[.topics file|odule-Architecture#messagetypes]] (Communication topics/categories for your module) and a .proto file (Protocol buffer file describing the data exchange format for you module).
+The folder also contains the [[.topics file|module-Architecture#messagetypes]] (Communication topics/categories for your module) and a .proto file (Protocol buffer file describing the data exchange format for you module).
 
 To get a general idea of how modules communicate with each other, please consult: [[here|ZSDN-Modules]]
 Also, the source code of  the Core modules is well documented and serves as example for both trivial and non-trivial module interaction.
