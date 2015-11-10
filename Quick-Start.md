@@ -1,5 +1,3 @@
-# Quick Start
-
 We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under "util/startup-selector/target".
 Once the program is started you should see the UI with the following functions:
 
