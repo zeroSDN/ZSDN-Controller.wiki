@@ -1,4 +1,6 @@
 **Installation/Deployment**
+* [[Binary Releases]]
+* [[Virtual Machines]]
 * [[Build System]]
 * [[Quick Start]]
 * [[Cross Compilation]]
