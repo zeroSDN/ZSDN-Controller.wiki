@@ -25,6 +25,8 @@ This is why we created a controller that:
 
 * Filters events on the sender side: Using hierarchical topic-based subscriptions, we **avoid unecessary event-delivery**. This includes the Switch itself. If no one wants to receive e.g. UDP packets, the Switch will not even forward them anymore.
 
+* Outperforms other SDN-controllers - given 
+
 # Overview
 
 The *ZSDN ModuleFramework* controls the execution of a ZSDN module and connects it to the ZSDN system via ZMQ.
