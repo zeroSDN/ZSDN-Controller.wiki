@@ -14,9 +14,11 @@ The next section explains some key concepts regarding Modules, and is focussed o
 ### Dependencies on other Modules
 
 You can specify what modules must be enabled before your module is enabled. If a dependency goes missing, your module will be shut down as well.
-{{zsdn::MODULE_TYPE_ID_SwitchRegistryModule, switchRegistryModuleDependencyVersion_},
-                           {zsdn::MODULE_TYPE_ID_LinkDiscoveryModule,  linkDiscoveryModuleDependencyVersion_}}
 
+````C++
+vector<ModuleDependency> deps = {{zsdn::MODULE_TYPE_ID_SwitchRegistryModule, switchRegistryModuleDependencyVersion_},
+                           {zsdn::MODULE_TYPE_ID_LinkDiscoveryModule,  linkDiscoveryModuleDependencyVersion_}}
+````
 
 ### Startup (enable())
 
