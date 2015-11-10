@@ -43,7 +43,7 @@ An overview of the existing modules can be found here: [[ZSDN Modules]]
 
 The folling commands assume apt-get to be installed, however, you should be able to acquire the same packages on other linux distributions as well.
 
-* Install cmake
+* Install cmake 3
  * sudo apt-get install software-properties-common
  * sudo add-apt-repository ppa:george-edison55/cmake-3.x
  * sudo apt-get update
