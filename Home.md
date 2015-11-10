@@ -132,7 +132,7 @@ For further information about ZMF see [ZMF Wiki](https://github.com/zeroSDN/ZMF/
 
 ## How to write a Module
 
-See [How-To-Write-a-Module#general-information]
+See [[How-To-Write-a-Module]]
 
 ## Working with Eclipse
 
