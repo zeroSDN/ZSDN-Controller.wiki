@@ -2,8 +2,11 @@
 * [[Binary Releases]]
 * [[Virtual Machines]]
 * [[Manual Installation]]
-* [[Build System]]
+
+---
+**Deployment**
 * [[Cross Compilation (ARM)|Cross-Compiling-for-ARM-RaspberryPi]]
+* [[Build System]]
 * [[Quick Start]]
 
 ---
