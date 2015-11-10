@@ -5,7 +5,7 @@
 The Administration and Logging Module consists of these four parts:
 * Logging Module (written in C++)
 * Apache Cassandra Database
-* Web Admin Module (written in JAVA)
+* REST Admin Module (written in JAVA)
 * Web GUI
 
 # C++ Logging Module
