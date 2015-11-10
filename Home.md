@@ -9,6 +9,10 @@ Both of them support the OpenFlow versions 1.0 und 1.3.
 
 ZSDN is published under the Apache License Version 2.0.
 
+# Why another SDN-Controller?
+
+Our goal was to create a performant, distributed SDN-controller that can run on any hardware (Raspberry Pi to Cloud environment), is language independent, and can be easily understood and extended. Every functionality in ZSDN is a single artifact running independently, no matter if on the same machine or distributed: there is no huge monolithic controller instance. Events between Modules are filtered on the sender side, so there is no long chain of processing happening which could 
+
 # Overview
 
 The *ZSDN ModuleFramework* controls the execution of a ZSDN module and connects it to the ZSDN system via ZMQ.
@@ -174,3 +178,7 @@ Right now, the SwitchAdapter deduces the packet type (and therefore, the topic i
 
 * **Java packet inspection and OpenFlow libraries:**<br>
 Currently, the java modules do not come with any packet inspection or OpenFlow libraries. For OpenFlow Java support, we highly recommend the [Loxigen API](https://github.com/floodlight/loxigen) - it is very easy to use. We use the C-variant of this API for all OpenFlow related tasks. [Floodlight](https://github.com/floodlight/floodlight) itself also has Code for packet inspection in Java, which would also be a good place to start if you do not want to use your own Java packet inspection library. (For C++, we currently use [Libtins](http://libtins.github.io/))
+
+* **Event Chains**<br>
+By defining topics in a certain way, chain processing can be achieved - modules could republish events, ever-increasing a certain number in the topic, and other modules would listen to their position in that chain,e.g.
+ModuleA.event().chain_position(0) -> ModuleB.event().chain_position(1) etc.
