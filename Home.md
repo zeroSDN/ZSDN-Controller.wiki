@@ -8,5 +8,5 @@ Instead it consists of multiple modules that are connected via ZMQ (see http://z
 The *ZSDN ModuleFramework* controls the execution of a ZSDN module and connects it to the ZSDN system via ZMQ.
 The ZMF is used by controller modules and switch adapter modules. 
 
-**The sidebar to the right contains all further information necessary to work with ZSDN. **
+**The sidebar to the right contains all further information necessary to work with ZSDN.**
 
