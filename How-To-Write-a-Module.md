@@ -10,6 +10,12 @@ Also, the source code of  the Core modules is well documented and serves as exam
 
 The next section explains some key concepts regarding Modules, and is focussed on the C++ implementation. However, it would look very similar if written for Java, as the concepts are identical.
 
+### Dependencies on other Modules
+
+You can specify what modules must be enabled before your module is enabled. If a dependency goes missing, your module will be shut down as well.
+
+
+
 ### Startup (enable())
 
 First there is the enable()-method. This method is called when the module is enabled, meaning here is where code for start-up will have to be inserted.
