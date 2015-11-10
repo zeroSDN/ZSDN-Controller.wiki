@@ -144,29 +144,6 @@ See __[[Crosscompiling_for_ARMRaspberry_Pi|Cross Compiling for ARM RaspberryPi]]
 
 
 
-# Support
-
-If you need help, don't hesitate to contact us:
-contact.zsdn@gmail.com
-
-# Participate
-
-You have own ideas or plans concerning ZSDN? Share them with us!
-Under the following links you may commit your pull requests:
-
-ZMF:
-https://github.com/zeroSDN/ZMF/compare
-
-JMF:
-https://github.com/zeroSDN/JMF/compare
-
-ZeroSDN:
-https://github.com/zeroSDN/ZSDN-Controller/compare
-
-If you are new to github, read here about how to use a pull request:
-
-https://help.github.com/articles/using-pull-requests/
-
 # Future Work
 
 ZSDN was created from the ground up in 6 Months. Not all features present in other Controllers are implemented for ZSDN yet.
