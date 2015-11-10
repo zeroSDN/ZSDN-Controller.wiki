@@ -1,5 +1,3 @@
-__**Welcome to the ZeroSDN wiki!**__
-
 # Overview
 
 Zero Software Defined Networking (ZSDN) is a modular based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
