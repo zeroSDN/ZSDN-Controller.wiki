@@ -1,7 +1,7 @@
 ## General Information
 
 All modules are derived from the _AbstractModule_-class. It provides a basic frame for each module.
-In the /util folder you find the script _create-new-cpp-module.sh_ (or the respective java script) which you can run to create a new raw implementation of a module which you can extend afterwards.
+In the /util folder you find the script **create-new-cpp-module.sh** (or the respective java script) which you can run to create a new raw implementation of a module which you can extend afterwards.
 The script will ask you for the name the module should carry and the unique id it should have, which must be given as hex, e.g. _00f2_.
 Afterwards a folder with the provided module name will be created in the /modules/cpp(or java) folder. This folder will already contain a buildable project for your previously created module, which you can build using cmake (in case of C++) or maven (in case of java). 
 The folder also contains the .topics file (Communication topics/categories for your module) and a .proto file (Protocol buffer file describing the data exchange format for you module).
