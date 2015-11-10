@@ -12,7 +12,7 @@
 ---
 **Modules**
 * [[Module Architecture]]
-* [[Existing ZSDN Modules|ZSDN Modules]]
+* [[ZSDN Modules Overview|ZSDN Modules]]
 * [[How to create a new Module|How-to-write-a-Module]]
 
 ---
