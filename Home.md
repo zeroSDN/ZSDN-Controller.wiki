@@ -25,7 +25,10 @@ This is why we created a controller that:
 
 * Filters events on the sender side: Using hierarchical topic-based subscriptions, we **avoid unecessary event-delivery**. This includes the Switch itself. If no one wants to receive e.g. UDP packets, the Switch will not even forward them anymore.
 
-* Outperforms other SDN-controllers - given 
+* Outperforms other SDN-controllers - ZSDN won't beat every controller when running on the same machine, however, we were able to outperform all controllers available to us when scaling out:
+
+![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/throughput_4_node.png)
+
 
 # Overview
 
