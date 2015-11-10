@@ -16,10 +16,14 @@ We felt  that many controllers are either too monolithic, too hard to understand
 This is why we created a controller that:
 
 * Can run on any hardware (Raspberry Pi to Cloud environment)
-* Is language independent (currently Java and C++ supported)
-* Can be easily understood and extended. 
-* Is highly modularized: every functionality in ZSDN is a single artifact running independently, no matter if on the same machine or distributed: **there is no huge monolithic controller instance**.<br> 
-* Filters events on the sender side: Using hierarchical topic-based subscriptions, we avoid unecessary event-delivery.
+
+* Is **language independent** (currently Java and C++ supported)
+
+* Can be easily **understood and extended**. 
+
+* Is** highly modularized**: every functionality in ZSDN is a single artifact running independently, no matter if on the same machine or distributed: **there is no huge monolithic controller instance**.<br> 
+
+* Filters events on the sender side: Using hierarchical topic-based subscriptions, we** avoid unecessary event-delivery**.
 
 # Overview
 
