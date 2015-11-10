@@ -1,5 +1,3 @@
-ZSDN was created from the ground up in 6 Months. Not all features present in other Controllers are implemented for ZSDN yet.
-
 ## Support for VLAN tags
 
 Right now, the SwitchAdapter deduces the packet type (and therefore, the topic it will publish the packet on) by looking at specific fields in the packet. Right now, VLAN-tagged packets confuse this system, as they come before the Ethernet frame, which is the position where the SwitchAdapter normally looks for the Ethertype of an EthernetII frame. Additionally, if the SwitchAdapter would publish packets having VLAN tags prepended, all packet-receiving modules would have to take VLAN-tags into account.
