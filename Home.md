@@ -244,7 +244,7 @@ zmf::data::ZmfOutReply YourModule::handleRequest(
 		case YourModule_Proto::Request::kThisIsARequest: {
 			YourModule_Proto::Reply reply;
 			//set the reply-data if necessary
-			zmf::data::MessageType topicsdReply_ = yourModuleTopics_reply().your_module().this_is_a_request().build();
+			zmf::data::MessageType topicsReply_ = yourModuleTopics_reply().your_module().this_is_a_request().build();
 			return zmf::data::ZmfOutReply::createImmediateReply(
 				zmf::data::ZmfMessage(topicsReply_, reply.SerializeAsString()));
 			break;
