@@ -8,7 +8,7 @@ Afterwards a folder with the provided module name will be created in the **/modu
 The folder also contains the [[.topics file|module-Architecture#messagetypes]] (Communication topics/categories for your module) and a [[.proto file|Module-Architecture#google-protocol-buffer-communication]] (Protocol buffer file describing the data exchange format for you module).
 
 To get a general idea of how modules communicate with each other, please consult: [[here|ZSDN-Modules]]
-Also, the source code of  the Core modules is well documented and serves as example for both trivial and non-trivial module interaction.
+Also, the source code of  the Core modules is well documented and serves as example for both simple and more complex module interaction.
 
 The next section explains some key concepts regarding Modules, and is focussed on the C++ implementation. However, it would look very similar if written for Java, as the concepts are identical.
 
