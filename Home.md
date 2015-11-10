@@ -1,4 +1,4 @@
-# ZeroSDN
+# ZeroSDN Wiki
 
 Welcome to the Wiki of ZeroSDN.
 
