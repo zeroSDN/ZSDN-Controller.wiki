@@ -1,7 +1,3 @@
-## Structure Of The Framework
-
-
-
 ![ZeroSDN StartUpSelector initial screen](http://alki.square7.de/zsdn/ZMF.png)
 
 As the figure shows, the framework consists of several units: the _ZMFCore_, which encapsulates the main functionality of the framework such as starting and stopping of modules. Also it provides an interface that modules can use for accessing the framework and for connecting to other modules through it. These modules are always derived from the _AbstractModule_-class.
