@@ -4,10 +4,10 @@
 * [[Manual Installation]]
 
 ---
-**Deployment**
-* [[Cross Compilation (ARM)|Cross-Compiling-for-ARM-RaspberryPi]]
+**Build and Deploy**
 * [[Build System]]
 * [[Quick Start]]
+* [[Cross Compilation (ARM)|Cross-Compiling-for-ARM-RaspberryPi]]
 
 ---
 **Modules**
