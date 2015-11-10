@@ -23,7 +23,7 @@ This is why we created a controller that:
 
 * Is **highly modularized**: every functionality in ZSDN is a single artifact running independently, no matter if on the same machine or distributed: **there is no huge monolithic controller instance**.<br> 
 
-* Filters events on the sender side: Using hierarchical topic-based subscriptions, we** avoid unecessary event-delivery**.
+* Filters events on the sender side: Using hierarchical topic-based subscriptions, we **avoid unecessary event-delivery**.
 
 # Overview
 
