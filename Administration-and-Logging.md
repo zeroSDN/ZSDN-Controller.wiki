@@ -140,7 +140,7 @@ To start the WebAdmin module as standalone jar you can simply run the web-admin-
 ### Webserver Deployment
 
 The Web Admin Module is available as WAR file and can be deployed on a tomcat server. It has been used and tested on tomcat 7 but you might be able to run it on a different version.
-The WebAdmin Module should be deployed as root application.
+The WebAdmin Module should be deployed as root application (e.g. by naming it ROOT.war and deploy).
 
 
 ## REST Interface
