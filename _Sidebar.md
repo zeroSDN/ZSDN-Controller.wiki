@@ -1,5 +1,6 @@
 **Installation/Deployment**
 * [[Build System]]
+* [[Quick Start]]
 
 ---
 **Modules**
