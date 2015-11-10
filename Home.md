@@ -262,17 +262,18 @@ Note that - just like with publish subscribe, Request Reply also uses additional
 You can publish messages through the ZMF. Every module that is subscribed to your message type under which the message is published will automatically receive the message. For sending OpenFlow packet to a Switch, you would publish to a SwitchAdapter (_to_ SwitchAdapter). If you module publishes events, you would publish them as beeing _from_ you.
 Here an example of a module publishing a message:
 
-<pre>
-    YourModule_Proto::From messageContainer;
-    YouryModule_Proto::From_YourModuleMessage* yourModuleMessage = new YourModule_Proto::From_YourModuleMessage();
+````C++
+YourModule_Proto::From messageContainer;
+YouryModule_Proto::From_YourModuleMessage* yourModuleMessage = new YourModule_Proto::From_YourModuleMessage();
 
-    //set the data in yourModuleMessage if necessary
-    messageContainer.set_allocated_your_module_message(yourModuleMessage);
+//set the data in yourModuleMessage if necessary
+messageContainer.set_allocated_your_module_message(yourModuleMessage);
 
-    zmf::data::MessageType topic_ = yourmodule_topics::FROM().your_module().your_module_message().build();
-    getZmf()->publish(
-            zmf::data::ZmfMessage(topic_, messageContainer.SerializeAsString()));
-</pre>
+MessageType topic_ = yourModuleTopics.from().your_module().your_module_message().build();
+getZmf()->publish(
+	ZmfMessage(topic_, messageContainer.SerializeAsString())
+);
+````
 
 #### request/reply
 
