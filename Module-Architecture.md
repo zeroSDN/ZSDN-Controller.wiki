@@ -14,6 +14,8 @@ For further information about ZMF see [ZMF Wiki](https://github.com/zeroSDN/ZMF/
 
 # Communication
 
+![Communication](http://alki.square7.de/zsdn/MessageBus_udp.png)
+
 ## MessageTypes
 
 ### General Information
