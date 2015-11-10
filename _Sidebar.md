@@ -18,5 +18,7 @@
 * [[How to create a new Module|How-to-write-a-Module]]
 
 ---
-**Other**
+**General**
 * [[Future Work]]
+* [[Support]]
+* [[Contribute]]
