@@ -2,14 +2,11 @@ __**Welcome to the ZeroSDN wiki!**__
 
 # What is ZSDN?
 
-Zero Software Defined Networking (ZSDN) is a component based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
-Instead it consists of multiple modules that are connected by a ZMQ (see http://zeromq.org) message BUS. The communication between modules is handled with google protobuffers. The execution of each module is controlled by an instance of the *Zero Module Framework*.
-Currently there exist two versions of this framework: The __ZMF__ which was written in C++ and the __JMF__ which was written in Java.
-Both of them support the OpenFlow versions 1.0 und 1.3.
-
-ZSDN is published under the Apache License Version 2.0.
 
 # Overview
+
+Zero Software Defined Networking (ZSDN) is a modular based SDN controller. The software is fully distributed which means there are no central instances that control the whole network.
+Instead it consists of multiple modules that are connected via ZMQ (see http://zeromq.org). The communication between modules is handled using google protobuffers. The execution of each module is controlled by an instance of the *Zero Module Framework*.
 
 The *ZSDN ModuleFramework* controls the execution of a ZSDN module and connects it to the ZSDN system via ZMQ.
 The ZMF is used by controller modules and switch adapter modules. 
