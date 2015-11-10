@@ -206,4 +206,4 @@ switch (requestResult) {
 
 ## Starting the module
 
-Your module is ready to be started from the get-go - just run the main.cpp (or Main.java). This will create a module instance and then give the control over to ZMF / JMF.
+Your module is ready to be started from the get-go; just run the main.cpp (or Main.java). This will create a module instance and then give the control over to ZMF / JMF.
