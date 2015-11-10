@@ -16,45 +16,6 @@ The ZMF is used by controller modules and switch adapter modules.
 
 An overview of the existing modules can be found here: [[ZSDN Modules]]
 
-# Installation
-
-## Prerequisites
-
-The folling commands assume apt-get to be installed, however, you should be able to acquire the same packages on other linux distributions as well.
-
-* Install cmake 3
- * sudo apt-get install software-properties-common
- * sudo add-apt-repository ppa:george-edison55/cmake-3.x
- * sudo apt-get update
- * sudo apt-get install cmake build-essential
-
-* Install Java 8
- * sudo add-apt-repository ppa:webupd8team/java
- * sudo apt-get update
- * sudo apt-get install oracle-java8-installer
-
-* Install Maven
- * sudo apt-get install maven
-
-* Install Mininet
- * sudo apt-get install mininet
-
-* Install Git
- * sudo apt-get install git
-
-* Clone Git Repository
- * git clone https://github.com/zeroSDN/ZSDN-Controller.git
-
-
-## Setup
-
-Once you have downloaded or cloned the ZSDN repository to your local machine, switch to its root directory and run the _init-zsdn.sh_ script.
-You can do this by opening an console in this folder and type the following:
-
-<pre>./init-zsdn.sh </pre>
-
-This starts the installation process of ZSDN which may take some time. When the installation was successful you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
-
 # Quick Start
 
 We provide a start-up tool with which you can easily start and stop instances of ZSDN modules. You can find the executable under "util/startup-selector/target".
