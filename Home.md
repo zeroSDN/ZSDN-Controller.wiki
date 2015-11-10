@@ -51,7 +51,7 @@ You can do this by opening an console in this folder and type the following:
 
 <pre>./init-zsdn.sh </pre>
 
-This starts the installation process of ZSDN which may take some time. You will need to confirm several steps and to enter your sudo-password in the second half of the process. When the installation was successful you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
+This starts the installation process of ZSDN which may take some time. When the installation was successful you may run also the _build-all.sh_ script at any time, which rebuilds the executables of the most important project and stores them to the _/build_ directory. They can be used afterwards either by starting them manually via console oder by using our quick start tool.
 
 ## How to write a Module
 
