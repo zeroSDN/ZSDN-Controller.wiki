@@ -11,7 +11,7 @@ ZSDN is published under the Apache License Version 2.0.
 
 # Why another SDN-Controller?
 
-We felt  that many controllers are either _too monolithic_, _too hard to understand:, or _not scalable_ enough.
+We felt  that many controllers are either _too monolithic_, _too hard to understand_:, or _not scalable_ enough.
 
 This is why we created a controller that:
 
