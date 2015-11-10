@@ -26,7 +26,7 @@ From this file, factories for creating topics are created in C++ and Java.
  
 Using these factories yields a MessageType. the MessageType denotes the type of a message sent in ZSDN.
 
-## Format of the File
+### Format of the File
 
 Example file:
 
@@ -61,7 +61,7 @@ REPLY = 0x04
 - All Topics with the same parent require a unique value or alternatively a variable value (using question marks).
 - All Topics with the same parent should use the same length - otherwise multiple factory paths may result in the same MessageType.
 
-## Details
+### Details
 
 If you are a Module of Type A and want to receive messages adressed at you, you have to create a Message Type that looks something like this:
 
@@ -111,12 +111,12 @@ On the second layer of these types, the name of the module together with its mod
 Everything beyond that is *module defined* - no other module can have conflicting messages from here on, 
 since each module type has a unique ID.
 
-## Data types
+### Data types
 
 For the definitions present in the .topics file of each module, it is VERY IMPORTANT to write the numbers in hexadecimal notation -
 When the code is generated, the number of digits will determine the datatype for this topic part.
 
-### Constants
+#### Constants
 
 | Notation | interpreted as | 
 --- | ---
@@ -125,7 +125,7 @@ When the code is generated, the number of digits will determine the datatype for
 | 0x00000000           |  constant uint32_t 	(int) |
 | 0x0000000000000000   |  constant uint64_t 	(long) |
  
-### Wildcards
+#### Wildcards
 
 If, instead of a constant, a variable should be set at a certain point, simply replace a concrete value by question marks:
  
@@ -136,7 +136,7 @@ If, instead of a constant, a variable should be set at a certain point, simply r
 | 0x????????             | variable uint32_t 	(int) |
 | 0x????????????????     | variable uint64_t 	(long) |
 
-### Default values
+#### Default values
 For a wildcard entry, a default value can be set. this can be done like this:
 
 ```properties
@@ -178,7 +178,7 @@ which means that your module will receive all packet-in messages, not only those
 
 
 
-## Comparing MessageTypes
+### Comparing MessageTypes
 
 If you want to know whether a Message is of a certain type, you can compare them to other MessageTypes.
 
@@ -198,7 +198,9 @@ Using this notation, you can find out any relationship between two MesageTypes:
  fromSwitchOpenFlow.containsTopic(fromSwitch) ->  true  // fromSwitch is less specific than fromSwitchOpenFlow
 ```
 
-# Container
+## Google Protocol Buffer Communication
+
+### Container
 
 Protobuf messages relating to these top-level types *always use a top-level protobuf message*. for example, all Messages *FROM* a specific module are bundled up like this:
 
