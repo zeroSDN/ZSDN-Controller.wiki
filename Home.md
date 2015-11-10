@@ -255,9 +255,9 @@ zmf::data::ZmfOutReply YourModule::handleRequest(
 ````
 Note that - just like with publish subscribe, Request Reply also uses additional message identifiers (MessageType/Topics), in this case, _your_module().this_is_a_request().build();_. While not necessary, this feature can be used to know what type of request was received without having to know how to parse it (essentially meaning that this is a label for the request). 
 
-### communicating with other modules
+### Communicating with other modules
 
-#### publish/subscribe
+#### Publish/subscribe
 
 You can publish messages through the ZMF. Every module that is subscribed to your message type under which the message is published will automatically receive the message. For sending OpenFlow packet to a Switch, you would publish to a SwitchAdapter (_to_ SwitchAdapter). If you module publishes events, you would publish them as beeing _from_ you.
 Here an example of a module publishing a message:
@@ -275,47 +275,50 @@ getZmf()->publish(
 );
 ````
 
-#### request/reply
+#### Request/reply
 
 You can use requests to get information directly from a specific other module. Therefore you have to create a request and check read the data from the reply, which you receive.
 Here an example of a module doing a request:
 
-<pre>
-    zmf::data::MessageType topic_ = othermodule_topics::REQUEST().ther_module().a_request_type().build();
-    OtherModule_Proto::Request request;
+````C++
+MessageType topic_ = otherModuleTopics.request().other_module().a_request_type().build();
+OtherModule_Proto::Request request;
 
-    OtherModule_Proto::Request_ARequestType* aRequestType = new OtherModule_Proto::Request_ARequestType();
-    request.set_allocated_a_request_type(aRequestType);
+OtherModule_Proto::Request_ARequestType* aRequestType = new OtherModule_Proto::Request_ARequestType();
+request.set_allocated_a_request_type(aRequestType);
 
 
-    OtherModule_Proto::Reply reply;
-    zsdn::RequestUtils::RequestResult requestResult =
-            zsdn::RequestUtils::sendRequest(*getZmf(), request, reply, topic_,
-                                            zsdn::MODULE_TYPE_ID_OtherModule,
-                                            0);
+OtherModule_Proto::Reply reply;
+zsdn::RequestUtils::RequestResult requestResult =
+		zsdn::RequestUtils::sendRequest(*getZmf(), 
+										request, 
+										reply, 
+										topic_,
+										zsdn::MODULE_TYPE_ID_OtherModule,
+										0);
 
-    switch (requestResult) {
-        case zsdn::RequestUtils::SUCCESS: 
-            // read data from reply and process it however needed
-            break;
+switch (requestResult) {
+	case zsdn::RequestUtils::SUCCESS: 
+		// read data from reply and process it however needed
+		break;
 
-        case zsdn::RequestUtils::NO_MODULE_INSTANCE_FOUND:
-            //what you want to do on this failure type
-            break;
+	case zsdn::RequestUtils::NO_MODULE_INSTANCE_FOUND:
+		// no module found to which the request could be sent to
+		break;
 
-        case zsdn::RequestUtils::TIMEOUT:
-            //what you want to do on this failure type
-            break;
+	case zsdn::RequestUtils::TIMEOUT:
+		//request time out (no response received)
+		break;
 
-        case zsdn::RequestUtils::REQUEST_SERIALIZATION_FAILED:
-            //what you want to do on this failure type
-            break;
+	case zsdn::RequestUtils::REQUEST_SERIALIZATION_FAILED:
+		//message construction problem on your side
+		break;
 
-        case zsdn::RequestUtils::RESPONSE_PARSE_FAILED:
-            //what you want to do on this failure type
-            break;
-    }
-</pre>
+	case zsdn::RequestUtils::RESPONSE_PARSE_FAILED:
+		// could not parse response
+		break;
+}
+````
 
 ## Working with Eclipse
 
