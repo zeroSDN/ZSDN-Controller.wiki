@@ -11,7 +11,15 @@ ZSDN is published under the Apache License Version 2.0.
 
 # Why another SDN-Controller?
 
-Our goal was to create a performant, distributed SDN-controller that can run on any hardware (Raspberry Pi to Cloud environment), is language independent, and can be easily understood and extended. Every functionality in ZSDN is a single artifact running independently, no matter if on the same machine or distributed: there is no huge monolithic controller instance. Events between Modules are filtered on the sender side, so there is no long chain of processing happening which could 
+We felt  that many controllers are either too monolithic, too hard to understand, or not scalable enough.
+
+This is why we created a controller that:
+
+* Can run on any hardware (Raspberry Pi to Cloud environment)
+* Is language independent (currently Java and C++ supported)
+* Can be easily understood and extended. 
+* Is highly modularized: every functionality in ZSDN is a single artifact running independently, no matter if on the same machine or distributed: **there is no huge monolithic controller instance**.<br> 
+* Filters events on the sender side: Using hierarchical topic-based subscriptions, we avoid unecessary event-delivery.
 
 # Overview
 
