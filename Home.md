@@ -15,7 +15,7 @@ We felt  that many controllers are either too monolithic, too hard to understand
 
 This is why we created a controller that:
 
-* Can run on **any hardware** (Raspberry Pi to Cloud environment)
+* Can run on **any hardware** (Raspberry Pi, Cloud environment, Even on SDN switches themselves)
 
 * Is **language independent** (currently Java and C++ supported)
 
