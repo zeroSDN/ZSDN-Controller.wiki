@@ -2,8 +2,8 @@
 * [[Binary Releases]]
 * [[Virtual Machines]]
 * [[Build System]]
-* [[Quick Start]]
 * [[Cross Compilation (ARM)|Cross-Compiling-for-ARM-RaspberryPi]]
+* [[Quick Start]]
 
 ---
 **Modules**
