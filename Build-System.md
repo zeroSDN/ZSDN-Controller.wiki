@@ -22,3 +22,5 @@ A module set defines a set of controller modules. The definition consists of two
       # Run module starter
       java -jar $1/module-starter.jar "${modulStarts[@]}"
     </pre>
+
+The script _run-modules.sh_ will run a given module set using its module run script. You can also start single modules directly or use your own custom run scripts.
