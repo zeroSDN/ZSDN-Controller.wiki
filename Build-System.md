@@ -15,9 +15,7 @@ A module set defines a set of controller modules. The definition consists of two
   * Example _custom.sh_:
     <pre>
       ...
-       modulStarts=(
-	"$1/MyCppModule $2"
-	"java -jar $1/MyJavaModule.jar")
+       modulStarts=("$1/MyCppModule $2" "java -jar $1/MyJavaModule.jar")
 
       # Run module starter
       java -jar $1/module-starter.jar "${modulStarts[@]}"
