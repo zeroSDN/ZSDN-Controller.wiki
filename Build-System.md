@@ -11,4 +11,14 @@ A module set defines a set of controller modules. The definition consists of two
       cpp/MyCppModule
       java/MyJavaModule
     </pre>
-* Moddule Run Script <name.sh>:
+* Module Run Script <name.sh>: Script define how to run the modules. This is useful for running modules on a single node. You can define which modules to run. You can define the module run parameters and start modules one or multiple times. The parameter _$1_ defines the module executable folder and the parameter _$2_ the configuration file.
+  * Example _custom.sh_:
+    <pre>
+      ...
+       modulStarts=(
+	"$1/MyCppModule $2"
+	"java -jar $1/MyJavaModule.jar")
+
+      # Run module starter
+      java -jar $1/module-starter.jar "${modulStarts[@]}"
+    </pre>
