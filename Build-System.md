@@ -2,6 +2,10 @@ ZSDN provides a module build system, based on CMake, to build the controller mod
 
 ## Building
 
+For building zeroSDN modules you need a initialized clone of the zeroSDN repository. You can either install it manually [[TODO]] or use a provided VM Image [[TODO]].
+
+[[Build-System#module-sets}}
+
 
 ## Exporting
 
