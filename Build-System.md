@@ -4,13 +4,14 @@ ZSDN provides a module build system, based on CMake, to build the controller mod
 
 For building zeroSDN modules you need a initialized clone of the zeroSDN repository. You can either install it manually [[TODO]] or use a provided VM Image [[TODO]].
 
+In your zeroSDN folder you can run the script _build-modules.sh_. 
 [[Build-System#module-sets]]
 
 
 ## Exporting
 
 
-## Module Sets
+## Module Set Definition
 
 A module set defines a set of controller modules. The definition consists of two files:
 * Module File List <name>.txt: Defines a list of all module types in this module set. The first line contains the module description, followed by the list of modules, one in each line. C++ modules with the prefix "cpp/", Java modules with the prefix "java/".
