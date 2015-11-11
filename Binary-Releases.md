@@ -8,6 +8,8 @@ https://github.com/zeroSDN/ZSDN-Controller/releases
 
 The folling commands assume apt-get to be installed, however, you should be able to acquire the same packages on other linux distributions as well.
 
+ZeroSDN was developed and tested at Ubuntu 14.04.
+
 * Install Java 8
  * sudo add-apt-repository ppa:webupd8team/java
  * sudo apt-get update
