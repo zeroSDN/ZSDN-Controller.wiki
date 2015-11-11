@@ -28,6 +28,9 @@ The folling commands assume apt-get to be installed, however, you should be able
 * Clone Git Repository
  * git clone https://github.com/zeroSDN/ZSDN-Controller.git
 
+* For WebAdmin logging module: Apache Casandra
+  * see https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module
+
 
 ## Setup
 
