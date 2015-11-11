@@ -2,10 +2,19 @@ ZSDN provides a module build system, based on CMake, to build the controller mod
 
 ## Building
 
-For building zeroSDN modules you need a initialized clone of the zeroSDN repository. You can either install it manually [[TODO]] or use a provided VM Image [[TODO]].
+For building zeroSDN modules you need a initialized clone of the zeroSDN repository. You can either install it manually as described in [[Manual-Installation]] or use a provided VM Image from here [[Virtual-Machines]].
 
-In your zeroSDN folder you can run the script _build-modules.sh_. 
-[[Build-System#module-sets]]
+*In your zeroSDN folder you can run the script _build-modules.sh_. The script needs the _-m_ parameter defining which set of modules to build.*
+
+ZeroSDN has the following predefined module sets:
+* zsdn-core: Module set of all ZSDN core modules. This is the controller with all it's core functionality. Will not do much on it's own. One instance of each module type.
+* zsdn-default: Core controller functionality as well as forwarding-by-controller, Layer-2-flow-installation, and ARP-handling. One instance of each module type.
+* zsdn-webadmin: Module set zsdn-default + WebAdmin (REST interface and Web GUI)
+* zsdn-webadmin-logging: Module set zsdn-webadmin + LoggingModule logging controller messages (requires Apache Cassandra)
+
+Module sets can be individually defined as explained in section [[Build-System#module-set-definition]].
+
+
 
 
 ## Exporting
