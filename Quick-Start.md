@@ -9,3 +9,7 @@ Please make sure that all of the modules to start have been built. You can use t
 ## Run Modules Individually
 
 You can run modules individually as each module is a separate executable file. All built module executables will be placed in the build folder.
+
+## Graphical Startup Tool (experimental)
+
+For running modules you can also use the experimental JavaFX based graphical tool, as described at [[Quick-Start-JavaFX-Tool]]
