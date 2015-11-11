@@ -14,6 +14,7 @@
 * [[Module Architecture]]
 * [[ZSDN Modules Overview|ZSDN Modules]]
 * [[How to create a new Module|How-to-write-a-Module]]
+* [[ZSDN Modules Doxygen|http://zerosdn.github.io/doku/Doxygen/Modules/html/index.html]]
 
 ---
 **General**
