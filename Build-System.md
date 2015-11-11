@@ -21,7 +21,9 @@ Then you can run modules individually or using the run script as describe in [[Q
 
 ## Exporting
 
-Coming soon
+You can export a module set build by using the _export-modules.sh_ script. Its usage is similar to the build-modules.sh script.
+
+The script will first build all modules of the set and export the builds, including all necessary libraries and the run script of the module set. All files will be packed into a tar.gz file and stored at the export folder.
 
 
 ## Module Set Definition
