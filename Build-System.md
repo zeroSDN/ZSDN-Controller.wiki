@@ -14,6 +14,8 @@ ZeroSDN has the following predefined module sets:
 
 Module sets can be individually defined as explained in section [[Build-System#module-set-definition]].
 
+**When the build finished successfully the builded modules will be stored in the _build_ folder**
+
 
 
 
