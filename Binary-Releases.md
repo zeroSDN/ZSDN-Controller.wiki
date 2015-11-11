@@ -10,8 +10,5 @@ The folling commands assume apt-get to be installed, however, you should be able
 * (optional, for testing) Install Mininet
  * sudo apt-get install mininet
 
-* Install libpcap
- * sudo apt-get install flex byacc
-
 * (optional, for logging module) Install Apache Casandra
   * see https://github.com/zeroSDN/ZSDN-Controller/wiki/Administration-and-Logging#c-logging-module
