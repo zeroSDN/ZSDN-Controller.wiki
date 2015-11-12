@@ -10,3 +10,6 @@ Currently, the java modules do not come with any packet inspection or OpenFlow l
 
 By defining topics in a certain way, chain processing can be achieved - modules could republish events, ever-increasing a certain number in the topic, and other modules would listen to their position in that chain,e.g.
 ModuleA.event().chain_position(0) -> ModuleB.event().chain_position(1) etc.
+
+## Testing
+More extensive testing would be necessary to verify the controller works as intended in all usage scenarios. We would appreciate any help in finding usage scenarios where the controller does not do what it is supposed to do.
