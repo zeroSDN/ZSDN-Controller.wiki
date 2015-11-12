@@ -5,6 +5,7 @@ We provice a ready to use VM image based on Ubuntu 14.04 LTS.
 **You can download it here: [ZSDN-VM-Image](http://www.jonas-grunert.de/wp-content/uploads/zsdn/zerosdn-vm-image.zip)**
 
 User: "zsdn"
+</br>
 Password: "sdn"
 
 The image is available as _Open Virtualization Format_, tested on VMware Player 7.1.0 and VMware Workstation 11.1.0.
