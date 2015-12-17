@@ -8,6 +8,7 @@ User: "zsdn"
 Password: "sdn"
 
 The image is available as _Open Virtualization Format_, tested on VMware Player 7.1.0 and VMware Workstation 11.1.0.
+There were issues when opening with VirtualBox.
 
 
 ## Notes
